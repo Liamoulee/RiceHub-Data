@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-hyprland-nord-9257292a",
+  "wm": "Hyprland",
+  "author": "berthosefin",
+  "title": "Hyprland + Nord",
+  "description": "Hyprland desktop running on Arch. The repository gathers the configuration files, themes and helper scripts behind this setup, so you can see how every piece fits together, borrow the parts you like or adapt the whole thing to your own machine.",
+  "fallbackDescription": true,
+  "repoUrl": "https://github.com/berthosefin/dots",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/berthosefin-hyprland-nord-c5ede7",
+  "configs": "configs"
+}

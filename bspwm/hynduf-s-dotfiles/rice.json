@@ -1,0 +1,12 @@
+{
+  "id": "bspwm-hynduf-s-dotfiles-55e2fdb0",
+  "wm": "bspwm",
+  "author": "HynDuf",
+  "title": "HynDuf's dotfiles",
+  "description": "Beautiful, lovely, and warm dotfile, the best dotfile you can find—beautiful, clean, and customizable. Use it now!",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/HynDuf/dotfiles",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/hynduf-hynduf-s-dotfiles-e33exs",
+  "configs": "configs"
+}

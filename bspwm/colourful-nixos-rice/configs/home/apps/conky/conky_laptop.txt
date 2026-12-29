@@ -1,0 +1,32 @@
+
+${goto 24}${color1}${font1}󰉖 File system ${voffset 8}${font}  
+${goto 24}${color1}root:  ${color2}${fs_used /}/${fs_size /} ${alignr} ${fs_used_perc /}% ${color3}${fs_bar 6, 124 /}  
+
+${goto 24}${color1}${font1}󰄷 Processes ${voffset 8}${font}  
+${goto 24}${color1}All: ${color2}$processes${alignr}${color1}Running: ${color2}$running_processes ${color1}Threads: ${color2}$running_threads  
+
+${goto 24}${color1}${font1}󰋊 Memory ${voffset 8}${font}  
+${goto 24}${color1}RAM:  ${color2}$mem/$memmax ${alignr}$memperc% ${color3}${membar 4, 124}  
+${goto 24}${color1}Swap: ${color2}$swap/$swapmax ${alignr}$swapperc% ${color3}${swapbar 4, 124}${voffset 8}  
+${goto 24}${color1}${alignr}PID    CPU    MiB${voffset 8}  
+${goto 24}${color1}  ${top_mem name 1}${color2}${alignr}${top_mem pid 1} ${top_mem cpu 1} ${top_mem mem 1}  
+${goto 24}${color1}  ${top_mem name 2}${color2}${alignr}${top_mem pid 2} ${top_mem cpu 2} ${top_mem mem 2}  
+${goto 24}${color1}  ${top_mem name 3}${color2}${alignr}${top_mem pid 3} ${top_mem cpu 3} ${top_mem mem 3}${voffset 8}  
+${goto 24}${color3}${memgraph 16, 364}  
+
+${goto 24}${color1}${font1}󰆧 CPU ${voffset 8}${font}  
+${goto 24}${color1}0: ${freq_g 1}GHz ${color2}${alignr}${cpu cpu0}% ${color3}${cpubar cpu0 4, 124}  
+${goto 24}${color1}1: ${freq_g 2}GHz ${color2}${alignr}${cpu cpu1}% ${color3}${cpubar cpu1 4, 124}  
+${goto 24}${color1}2: ${freq_g 3}GHz ${color2}${alignr}${cpu cpu2}% ${color3}${cpubar cpu2 4, 124}  
+${goto 24}${color1}3: ${freq_g 4}GHz ${color2}${alignr}${cpu cpu3}% ${color3}${cpubar cpu3 4, 124}${voffset 8}  
+${goto 24}${color1}${alignr}PID    MiB    CPU${voffset 8}  
+${goto 24}${color1}󰄷  ${top name 1}${color2}${alignr}${top pid 1} ${top mem 1} ${top cpu 1}  
+${goto 24}${color1}󰄷  ${top name 2}${color2}${alignr}${top pid 2} ${top mem 2} ${top cpu 2}  
+${goto 24}${color1}󰄷  ${top name 3}${color2}${alignr}${top pid 3} ${top mem 3} ${top cpu 3}${voffset 8}  
+${goto 24}${color3}${cpugraph 16, 364}  ${goto 24}${color1}${font1}
+
+${goto 24} Network:  
+${goto 24}${color1}SSID: ${color2}${wireless_essid wlo1}${alignr}${color1}IP: ${color2}${addr wlo1}  
+${goto 24}${color1}Total Up: ${color2}${totalup wlo1} ${alignr}${color1}Total Down: ${color2}${totaldown wlo1}  
+${goto 24}${color1}Speed Up: ${color2}${upspeed wlo1} ${alignr}${color1}Speed Down: ${color2}${downspeed wlo1}${voffset 8}  
+${goto 24}${color3}${upspeedgraph wlo1 30, 200} ${alignr}${downspeedgraph wlo1 30, 200} 

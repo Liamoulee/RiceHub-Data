@@ -1,0 +1,21 @@
+/* tokyonight-day: generated from [theme.tokyonight-day] in themes.toml */
+* {
+    bg0: #E1E2E7;
+    bg1: #D0D0D5;
+    fg0: #3760BF;
+    fg1: #728ECD;
+    red: #F52A65;
+    red-trans: #F52A6515;
+    green: #587539;
+    green-trans: #58753915;
+    yellow: #8C6C3E;
+    yellow-trans: #8C6C3E15;
+    blue: #2E7DE9;
+    blue-trans: #2E7DE915;
+    purple: #9854F1;
+    purple-trans: #9854F115;
+    aqua: #007197;
+    aqua-trans: #00719715;
+    accent: #3760BF;
+    accent-trans: #3760BF15;
+}

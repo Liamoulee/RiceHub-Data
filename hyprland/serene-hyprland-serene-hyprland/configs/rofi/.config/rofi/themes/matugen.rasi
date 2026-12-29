@@ -1,0 +1,33 @@
+@import "colors.rasi"
+
+configuration {
+    modi: "run,drun";
+    show-icons: true;
+    terminal: "ghostty";
+    font: "Iosevka Nerd Font Mono 18";
+}
+
+window {
+    background-color: @surface;
+    border-radius: 10px;
+}
+
+mainbox {
+    background-color: @surface;
+}
+
+listview {
+    background-color: @surface;
+}
+
+element {
+    background-color: @surface-container;
+    text-color:       @on-surface;
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+element selected {
+    background-color: @surface-container-highest;
+    text-color:       @on-surface;
+}

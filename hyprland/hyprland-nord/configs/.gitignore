@@ -1,0 +1,24 @@
+# Secrets
+.secrets
+
+# Generated files
+**/__pycache__/
+home/.config/Kvantum/matugen
+home/.config/gtk-3.0/colors.css
+home/.config/gtk-4.0/colors.css
+home/.config/hypr/colors.lua
+home/.config/hypr/colors.conf
+home/.config/kitty/themes
+home/.config/kitty/current-theme.conf
+home/.config/kitty/kitty.conf.bak
+home/.config/nvim/generated.lua
+home/.config/rofi/themes/colors.rasi
+home/.config/waybar/colors.css
+home/.config/zathura/zathurarc
+home/.config/tmux/generated.conf
+home/.config/yazi/plugins
+home/.config/yazi/theme.toml
+home/.config/opencode/themes/matugen.json
+home/.config/zed/themes/matugen.json
+home/.config/btop/themes/matugen.theme
+home/.config/tmux/plugins/

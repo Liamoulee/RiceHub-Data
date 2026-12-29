@@ -1,0 +1,19 @@
+{
+"network": {
+    "interval": 3,
+    "format-wifi": "{icon}",
+    "format-ethernet": "󰈀  {ipaddr}",
+    "format-linked": "󰈁  {ifname} (not IP)",
+    "format-disconnected": "󰖪",
+    "tooltip-format-wifi": "{icon}  {essid}\n  {ipaddr}/{cidr}\n󰓅  {signalStrength}% signal\n↓  {bandwidthDownBytes} ↑  {bandwidthUpBytes}",
+    "tooltip-format-ethernet": "󰈀  {ifname}\n{ipaddr}/{cidr}\nGateway: {gwaddr}",
+    "tooltip-format-disconnected": "󰖪  Offline",
+    "on-click": "qs -p ~/BlackNode/Configs/.config/quickshell/bn ipc call wifi toggle",
+    "on-click-right": "nm-connection-editor",
+    "format-icons": {
+        "wifi": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "ethernet": ["󰈀"],
+        "disconnected": ["󰖪"]
+    }
+}
+}

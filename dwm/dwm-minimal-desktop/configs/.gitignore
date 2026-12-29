@@ -1,0 +1,12 @@
+# build output
+/dwm
+/dwm-lock
+*.o
+/config.h
+*.orig
+*.rej
+/release/
+
+# runtime junk
+nohup.out
+*.bak-dwm-tudor

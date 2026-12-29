@@ -1,0 +1,20 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+
+[username]
+show_always = true
+format = "[$user](bold green)"
+
+[hostname]
+ssh_only = false
+format = " on [$hostname](bold green) "
+
+[character]
+success_symbol = '(bold green)'
+error_symbol = '(bold green)'
+
+[package]
+disabled = true
+
+

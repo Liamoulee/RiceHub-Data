@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-lazerbar-41fb8e4f",
+  "wm": "Hyprland",
+  "author": "plutonyumm",
+  "title": "lazerbar",
+  "description": "it's cool, and it has a lot of features",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/plutonium-sh/lazerbar",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/plutonyumm-lazerbar-dfx4ob",
+  "configs": "configs"
+}

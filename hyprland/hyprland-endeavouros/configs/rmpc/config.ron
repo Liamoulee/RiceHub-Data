@@ -1,0 +1,367 @@
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+    address: "/run/user/1001/mpd/socket",
+    password: None,
+    theme: Some("/home/beyonder/.config/rmpc/theme.ron"),
+    cache_dir: Some("/home/beyonder/.cache/rmpc"),
+    on_song_change: ["/home/beyonder/.config/rmpc/on_song_change.sh"],
+    lyrics_dir: Some("/home/beyonder/Music/lyrics"),
+    volume_step: 5,
+    max_fps: 30,
+    scrolloff: 0,
+    wrap_navigation: false,
+    enable_mouse: true,
+    scroll_amount: 1,
+    enable_config_hot_reload: true,
+    enable_lyrics_hot_reload: true,
+    status_update_interval_ms: 1000,
+    rewind_to_start_sec: None,
+    keep_state_on_song_change: true,
+    reflect_changes_to_playlist: false,
+    select_current_song_on_change: false,
+    ignore_leading_the: false,
+    browser_song_sort: [Disc, Track, Artist, Title],
+    directories_sort: SortFormat(group_by_type: true, reverse: false),
+    auto_open_downloads: true,
+    album_art: (
+        method: Auto,
+        max_size_px: (width: 1200, height: 1200),
+        disabled_protocols: ["http://", "https://"],
+        vertical_align: Center,
+        horizontal_align: Center,
+    ),
+    cava: (
+        input: (
+            method: Fifo,
+            source: "/tmp/mpd.fifo",
+            sample_rate: 44100,
+            sample_bits: 16,
+        ),
+        bars: (
+            amount: 48,
+            width: 2,
+            spacing: 1,
+            bar_type: Bars,
+            direction: CenterOut,
+            mode: Normal,
+            sensitivity: 100,
+            reverse: 1,
+            channels: Stereo,
+            color: (
+                gradient: 1,
+                gradient_count: 4,
+                gradient_color_1: "#d4a76a",
+                gradient_color_2: "#c47d5a",
+                gradient_color_3: "#a85a5a",
+                gradient_color_4: "#8a6a8a",
+            ),
+        ),
+    ),
+    keybinds: (
+        global: {
+            "q":          Quit,
+            "<C-y>": ExternalCommand(command: ["wezterm", "start", "--class", "rmpc-download", "--", "/home/beyonder/.config/rmpc/yt-download.sh"]),
+            "?":          ShowHelp,
+            ":":          CommandMode,
+            "oI":         ShowCurrentSongInfo,
+            "oo":         ShowOutputs,
+            "op":         ShowDecoders,
+            "od":         ShowDownloads,
+            "oP":         Partition(),
+            "z":          ToggleRepeat,
+            "x":          ToggleRandom,
+            "c":          ToggleConsume,
+            "v":          ToggleSingle,
+            "p":          TogglePause,
+            "s":          Stop,
+            ">":          NextTrack,
+            "<":          PreviousTrack,
+            "f":          SeekForward,
+            "b":          SeekBack,
+            ".":          VolumeUp,
+            ",":          VolumeDown,
+            "<Tab>":      NextTab,
+            "gt":         NextTab,
+            "<S-Tab>":    PreviousTab,
+            "gT":         PreviousTab,
+            "1":          SwitchToTab("Queue"),
+            "2":          SwitchToTab("Directories"),
+            "3":          SwitchToTab("Artists"),
+            "4":          SwitchToTab("Album Artists"),
+            "5":          SwitchToTab("Albums"),
+            "6":          SwitchToTab("Playlists"),
+            "7":          SwitchToTab("Search"),
+            "<C-u>":      Update,
+            "<C-U>":      Rescan,
+            "R":          AddRandom,
+        },
+        navigation: {
+            "<C-c>":      Close,
+            "<Esc>":      Close,
+            "<CR>":       Confirm,
+            "k":          Up,
+            "<Up>":       Up,
+            "j":          Down,
+            "<Down>":     Down,
+            "h":          Left,
+            "<Left>":     Left,
+            "l":          Right,
+            "<Right>":    Right,
+            "<C-w>k":     PaneUp,
+            "<C-Up>":     PaneUp,
+            "<C-w>j":     PaneDown,
+            "<C-Down>":   PaneDown,
+            "<C-w>h":     PaneLeft,
+            "<C-Left>":   PaneLeft,
+            "<C-w>l":     PaneRight,
+            "<C-Right>":  PaneRight,
+            "K":          MoveUp,
+            "J":          MoveDown,
+            "<C-u>":      UpHalf,
+            "<C-d>":      DownHalf,
+            "<C-b>":      PageUp,
+            "<PageUp>":   PageUp,
+            "<C-f>":      PageDown,
+            "<PageDown>": PageDown,
+            "gg":         Top,
+            "G":          Bottom,
+            "<Space>":    Select,
+            "<C-Space>":  InvertSelection,
+            "/":          EnterSearch,
+            "n":          NextResult,
+            "N":          PreviousResult,
+            "a":          Add,
+            "A":          AddAll,
+            "D":          Delete,
+            "<C-r>":      Rename,
+            "i":          FocusInput,
+            "oi":         ShowInfo,
+            "<C-z>":      ContextMenu(),
+            "<C-s>s":     Save(kind: Modal(all: false, duplicates_strategy: Ask)),
+            "<C-s>a":     Save(kind: Modal(all: true, duplicates_strategy: Ask)),
+            "r":          Rate(),
+        },
+        queue: {
+            "d":          Delete,
+            "D":          DeleteAll,
+            "<CR>":       Play,
+            "C":          JumpToCurrent,
+            "X":          Shuffle,
+        },
+    ),
+    search: (
+        case_sensitive: false,
+        ignore_diacritics: false,
+        search_button: false,
+        mode: Contains,
+        tags: [
+            (value: "any",         label: "Any Tag"),
+            (value: "artist",      label: "Artist"),
+            (value: "album",       label: "Album"),
+            (value: "albumartist", label: "Album Artist"),
+            (value: "title",       label: "Title"),
+            (value: "filename",    label: "Filename"),
+            (value: "genre",       label: "Genre"),
+        ],
+    ),
+    artists: (
+        album_display_mode: SplitByDate,
+        album_sort_by: Date,
+        album_date_tags: [Date],
+    ),
+    tabs: [
+            (
+            name: "Queue",
+            pane: Split(
+                direction: Horizontal,
+                panes: [
+                    // LEFT COLUMN (35% width)
+                    (
+                        size: "30%",
+                        pane: Split(
+                            direction: Vertical,
+                            panes: [
+                                // 1. Album Art (Top) - Independent Box
+                                (
+                                    size: "80%",
+                                    borders: "ALL",
+                                    border_symbols: Rounded,
+                                    border_title: [(kind: Text(" Album Art "))],
+                                    border_title_alignment: Center,
+                                    pane: Pane(AlbumArt)
+                                ),
+                                // 2. Playing Info (Bottom) - Single Box, inner split
+                                (
+                                    size: "20%",
+                                    borders: "ALL",
+                                    border_symbols: Rounded,
+                                    border_title: [(kind: Text(" Playing "))],
+                                    border_title_alignment: Center,
+                                    pane: Split(
+                                        direction: Vertical,
+                                        panes: [
+                                            // Top Spacer to push text to vertical center
+                                            (
+                                                size: "15%",
+                                                borders: "NONE",
+                                                pane: Pane(Empty())
+                                            ),
+                                            // Song Title (Left aligned)
+                                            (
+                                                size: "15%",
+                                                borders: "NONE",
+                                                pane: Pane(Property(
+                                                    content: [
+                                                        (kind: Property(Song(Title)), style: (fg: "white", modifiers: "Bold"),
+                                                            default: (kind: Text("No Song"), style: (fg: "gray", modifiers: "Bold")))
+                                                    ], align: Center, scroll_speed: 1
+                                                ))
+                                            ),
+                                            // Artist (Left aligned, no Album)
+                                            (
+                                                size: "15%",
+                                                borders: "NONE",
+                                                pane: Pane(Property(
+                                                    content: [
+                                                        (kind: Property(Song(Artist)), style: (fg: "gray"),
+                                                            default: (kind: Text("Unknown Artist"), style: (fg: "gray")))
+                                                    ], align: Center, scroll_speed: 1
+                                                ))
+                                            ),
+                                            // Status & Bitrate (Left aligned)
+                                            (
+                                                size: "15%",
+                                                borders: "NONE",
+                                                pane: Pane(Property(
+                                                    content: [
+                                                        (kind: Property(Status(StateV2(on_label: "Playing", off_label: "Stopped"))), style: (fg: "gray", modifiers: "Bold")),
+                                                        (kind: Text(" | ")),
+                                                        (kind: Property(Status(Bitrate)), style: (fg: "dark_gray")),
+                                                        (kind: Text(" kbps"))
+                                                    ], align: Center
+                                                ))
+                                            ),
+                                            // Bottom Spacer to push text to vertical center
+                                            (
+                                                size: "40%",
+                                                borders: "NONE",
+                                                pane: Pane(Empty())
+                                            ),
+                                        ]
+                                    )
+                                ),
+                            ]
+                        ),
+                    ),
+
+                    // RIGHT COLUMN (65% width)
+                    (
+                        size: "70%",
+                        pane: Split(
+                            direction: Vertical,
+                            panes: [
+                                // Top Right: Queue and Lyrics (Split horizontally 60/40)
+                                (
+                                    size: "100%",
+                                    pane: Split(
+                                        direction: Horizontal,
+                                        panes: [
+                                            // Queue (60% of the Right Column) - Completely separate box
+                                            (
+                                                size: "60%",
+                                                borders: "ALL",
+                                                border_symbols: Rounded,
+                                                border_title: [(kind: Text(" Queue "))],
+                                                border_title_alignment: Center,
+                                                pane: Pane(Queue)
+                                            ),
+                                            // Lyrics (40% of the Right Column) - Completely separate box
+                                            (
+                                                size: "40%",
+                                                borders: "ALL",
+                                                border_symbols: Rounded,
+                                                border_title: [(kind: Text(" Lyrics "))],
+                                                border_title_alignment: Center,
+                                                pane: Pane(Lyrics)
+                                            )
+                                        ]
+                                    )
+                                ),
+                                // Bottom Right: Cava Visualizer - Completely separate box
+                                (
+                                    size: "12",
+                                    borders: "ALL",
+                                    border_symbols: Rounded,
+                                    border_title: [(kind: Text(" Visualizer "))],
+                                    border_title_alignment: Center,
+                                    pane: Pane(Cava)
+                                ),
+                            ]
+                        ),
+                    ),
+                ],
+            ),
+        ),    (
+            name: "Directories",
+            borders: "ALL",
+            border_symbols: Rounded,
+            pane: Split(
+                size: "100%",
+                direction: Vertical,
+                panes: [(pane: Pane(Directories), size: "100%", borders: "ALL", border_symbols: Rounded)],
+            )
+        ),
+        (
+            name: "Artists",
+            borders: "ALL",
+            border_symbols: Rounded,
+            pane: Split(
+                size: "100%",
+                direction: Vertical,
+                panes: [(pane: Pane(Artists), size: "100%", borders: "ALL", border_symbols: Rounded)],
+            )
+        ),
+        (
+            name: "Album Artists",
+            borders: "ALL",
+            border_symbols: Rounded,
+            pane: Split(
+                size: "100%",
+                direction: Vertical,
+                panes: [(pane: Pane(AlbumArtists), size: "100%", borders: "ALL", border_symbols: Rounded)],
+            )
+        ),
+        (
+            name: "Albums",
+            borders: "ALL",
+            border_symbols: Rounded,
+            pane: Split(
+                size: "100%",
+                direction: Vertical,
+                panes: [(pane: Pane(Albums), size: "100%", borders: "ALL", border_symbols: Rounded)],
+            )
+        ),
+        (
+            name: "Playlists",
+            borders: "ALL",
+            border_symbols: Rounded,
+            pane: Split(
+                size: "100%",
+                direction: Vertical,
+                panes: [(pane: Pane(Playlists), size: "100%", borders: "ALL", border_symbols: Rounded)],
+            )
+        ),
+        (
+            name: "Search",
+            borders: "ALL",
+            border_symbols: Rounded,
+            pane: Split(
+                size: "100%",
+                direction: Vertical,
+                panes: [(pane: Pane(Search), size: "100%", borders: "ALL", border_symbols: Rounded)],
+            )
+        ),
+    ],
+)

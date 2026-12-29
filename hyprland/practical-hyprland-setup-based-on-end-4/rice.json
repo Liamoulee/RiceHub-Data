@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-practical-hyprland-setup-based-on-end-4-999b6136",
+  "wm": "Hyprland",
+  "author": "Aktyn",
+  "title": "Practical Hyprland setup based on end_4",
+  "description": "It's a comprehensive, feature-rich Hyprland configuration with Quickshell integration, custom SDDM theme, and carefully selected applications for an optimal desktop experience. This project is made for personal use although I'm happy to implement additional features upon request.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/Aktyn/hyprland-setup",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/aktyn-practical-hyprland-setup-based-on-end-4-2acc40",
+  "configs": "configs"
+}

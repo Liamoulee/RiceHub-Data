@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+
+gov_file="/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor"
+[[ -r "$gov_file" ]] || { echo "cpufreq not available" >&2; exit 1; }
+cat "$gov_file"

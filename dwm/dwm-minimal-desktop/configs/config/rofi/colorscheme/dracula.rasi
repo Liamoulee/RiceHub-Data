@@ -1,0 +1,21 @@
+/* dracula: generated from [theme.dracula] in themes.toml */
+* {
+    bg0: #282A36;
+    bg1: #44475A;
+    fg0: #F8F8F2;
+    fg1: #AFB0B0;
+    red: #FF5555;
+    red-trans: #FF555515;
+    green: #50FA7B;
+    green-trans: #50FA7B15;
+    yellow: #F1FA8C;
+    yellow-trans: #F1FA8C15;
+    blue: #BD93F9;
+    blue-trans: #BD93F915;
+    purple: #FF79C6;
+    purple-trans: #FF79C615;
+    aqua: #8BE9FD;
+    aqua-trans: #8BE9FD15;
+    accent: #BD93F9;
+    accent-trans: #BD93F915;
+}

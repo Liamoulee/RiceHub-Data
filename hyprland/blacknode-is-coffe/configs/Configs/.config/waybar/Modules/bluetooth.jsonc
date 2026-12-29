@@ -1,0 +1,10 @@
+{
+    "custom/bluetooth": {
+        "exec": "~/.config/waybar/Scripts/System/bluetoothModule.sh",
+        "return-type": "json",
+        "interval": 5,
+        "on-click": "qs -p ~/BlackNode/Configs/.config/quickshell/bn ipc call bluetooth toggle",
+        "tooltip": true,
+        "format": "{}"
+    }
+}

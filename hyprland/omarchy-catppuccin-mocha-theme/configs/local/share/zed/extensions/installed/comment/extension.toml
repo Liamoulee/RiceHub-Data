@@ -1,0 +1,23 @@
+id = "comment"
+name = "Comments Highlighter"
+version = "0.6.8"
+schema_version = 1
+description = "Comment language extension for highlighting special comments"
+repository = "https://github.com/thedadams/zed-comment"
+authors = ["Donnie Adams <donnie@thedadams.com>"]
+themes = []
+icon_themes = []
+languages = ["languages/comment"]
+capabilities = []
+
+[lib]
+
+[grammars.comment]
+repository = "https://github.com/thedadams/tree-sitter-comment"
+rev = "d6c715fa37c6086030875ae20adaec399441a45c"
+
+[language_servers]
+
+[context_servers]
+
+[slash_commands]

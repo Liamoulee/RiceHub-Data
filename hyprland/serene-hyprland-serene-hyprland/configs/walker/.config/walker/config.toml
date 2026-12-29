@@ -1,0 +1,29 @@
+# Walker Config - Чисто и понятно
+app_launch_prefix = ""
+terminal = "ghostty" # Ваш терминал для выполнения команд
+show_initial_entries = true
+theme = "matugen"
+
+[search]
+placeholder = "Search"
+delay = 0
+
+# Список активных модулей (включайте только то, что нужно)
+[[modules]]
+name = "applications"
+prefix = ""
+
+[[modules]]
+name = "runner" # Быстрые команды вроде "reboot" или "pkill"
+prefix = "!"
+
+[[modules]]
+name = "commands" # Управление Walker-ом
+prefix = "w"
+
+[ui]
+fullscreen = false
+width = 400
+height = 300
+fly_in = true # Приятная анимация появления
+

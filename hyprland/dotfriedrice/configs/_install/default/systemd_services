@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Customize these in the config file instead of editing them here.
+
+export DEFAULT_SYSTEMD_ENABLED_SERVICES=(
+  "lactd.service"
+  "libvirtd.socket"
+  "paccache.timer --now"
+  "virtlogd.socket"
+  "docker.service"
+  "docker-desktop.service --user"
+)

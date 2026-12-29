@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# Directory containing images
+IMAGE_DIR="$HOME/Изображения/Обои"
+
+# Check if the directory exists
+if [ ! -d "$IMAGE_DIR" ]; then
+    yad --text-info < $HOME/.local/bin/error-wall-dir.txt
+  exit 1
+fi
+
+# Use Zenity to display a file selection dialog
+img=$(yad --file --add-preview --large-preview --title="Select wallpaper" --file-filter="JPEG Images | *.jpg" --file-filter="PNG Images | *.png" --file-filter="Animated GIFs | *.gif" --filename="$IMAGE_DIR/")
+
+# Check if an image was selected
+if [ -n "$img" ]; then
+  matugen -m dark -c $HOME/.config/matugen/config-niri.toml image "$img" && wallust run "$img" && awww img --resize crop --transition-type center "$img"
+  echo -e '$img' = "$img" > $HOME/.config/hypr/image.conf
+  notify-send --app-name="Wallpaper selector" "Changed wallpaper and color scheme"
+else
+  yad --text-info < $HOME/.local/bin/error-wallpaper.txt
+fi

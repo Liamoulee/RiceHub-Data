@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-omarchy-catppuccin-mocha-theme-ced2ecfa",
+  "wm": "Hyprland",
+  "author": "Eshayat Al-Wasiu",
+  "title": "Omarchy + Catppuccin Mocha Theme",
+  "description": "Minimal Omarchy rice",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/ESHAYAT102/dotfiles",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/eshayat-al-wasiu-omarchy-catppuccin-mocha-theme-c16705",
+  "configs": "configs"
+}

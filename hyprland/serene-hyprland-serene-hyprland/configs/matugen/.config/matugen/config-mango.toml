@@ -1,0 +1,42 @@
+[config.wallpaper]
+command = "awww"
+arguments = ["img", "--resize", "cut", "--transition-type", "center"]
+set = true
+
+[templates.waybar]
+input_path = "./colors-nonadw.css"
+output_path = "~/.config/waybar/colors.css"
+post_hook = "pkill -SIGUSR2 waybar &"
+
+[templates.mango]
+input_path = './mango-colors.conf'
+output_path = '~/.config/mango/colors.conf'
+post_hook = 'mmsg -d reload_config'
+
+[templates.fuzzel]
+input_path = "./colors.ini"
+output_path = "~/.config/fuzzel/colors.ini"
+
+[templates.syshud]
+pre_hook = "killall syshud"
+input_path = "./colors-nonadw.css"
+output_path = "~/.config/sys64/hud/colors.css"
+post_hook = "syshud &"
+
+[templates.gtk3]
+input_path = "./colors.css"
+output_path = "~/.config/gtk-3.0/colors.css"
+post_hook = 'gsettings set org.gnome.desktop.interface gtk-theme ""; gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark'
+
+[templates.gtk4]
+input_path = "./colors.css"
+output_path = "~/.config/gtk-4.0/colors.css"
+
+[templates.swaync]
+input_path = "./colors-nonadw.css"
+output_path = "~/.config/swaync/colors.css"
+post_hook = "swaync-client -rs"
+
+[templates.zed]
+input_path = "./zed-colors.json"
+output_path = "~/.config/zed/themes/matugen.json"

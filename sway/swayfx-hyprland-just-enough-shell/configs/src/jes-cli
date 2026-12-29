@@ -1,0 +1,793 @@
+#!/usr/bin/env bash
+
+# --- резолвим реальный путь скрипта (через симлинки) ---
+SOURCE="${BASH_SOURCE[0]}"
+while [ -h "$SOURCE" ]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ $SOURCE != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+SCRIPT_DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+
+helper_script() {
+    local name="$1" dir
+    for dir in "$SCRIPT_DIR/scripts" "$SCRIPT_DIR/../share/my-widget/scripts" \
+               "$SCRIPT_DIR/../build/share/my-widget/scripts" "$SCRIPT_DIR/../result/share/my-widget/scripts"; do
+        if [[ -f "$dir/$name" && -x "$dir/$name" ]]; then
+            printf '%s\n' "$dir/$name"
+            return
+        fi
+    done
+    printf '%s\n' "$SCRIPT_DIR/scripts/$name"
+}
+
+BRIGHTNESS_SCRIPT="$(helper_script brightness.sh)"
+MUSIC_SCRIPT="$(helper_script music)"
+PLUGIN_LIST_SCRIPT="$(helper_script plugin_list.sh)"
+
+BLACKLIST_FILE="$HOME/.cache/JES/blacklist"
+
+# Only for migration of a previously launched standalone listener.
+CORE_PID_FILE="${XDG_RUNTIME_DIR:-/tmp}/coreaura.pid"
+
+source "$(helper_script plugin_api.sh)" || exit 1
+SHELL_PID_FILE="${XDG_RUNTIME_DIR:-/tmp}/jes-shell.pid"
+
+find_binary() {
+    local override="$1" name="$2" candidate
+    if [[ -n "$override" ]]; then
+        type -P -- "$override"
+        return
+    fi
+    for candidate in "$SCRIPT_DIR/$name" "$SCRIPT_DIR/../result/bin/$name" \
+                     "$SCRIPT_DIR/../build/$name" "$SCRIPT_DIR/build/$name"; do
+        if [[ -f "$candidate" && -x "$candidate" ]]; then
+            printf '%s\n' "$candidate"
+            return
+        fi
+    done
+    type -P -- "$name"
+}
+
+find_shell_binary() { find_binary "${JES_BIN:-}" jes-daemon; }
+
+call_method() {
+    local ipc
+    ipc=$(find_binary "${JES_IPC_BIN:-}" jes-ipc) || {
+        echo "jes-ipc not found. Build or install jes-daemon, or set JES_IPC_BIN." >&2
+        return 1
+    }
+    "$ipc" "$@"
+}
+call_method_str() { call_method "$@"; }
+call_method_int() { call_method "$@"; }
+
+wallShader()       { call_method_str "wallShader" "$1"; }
+toggleWallPicker() { call_method "toggleWallPicker"; }
+wallType()         { call_method_int "wallType" "$1"; }
+togglePlayer()     { call_method "togglePlayer"; }
+toggleNetwork()    { call_method "toggleNetwork"; }
+toggleBluetooth()  { call_method "toggleBluetooth"; }
+togglePlugin()     { call_method "togglePlugin"; }
+toggleAudio()      { call_method "toggleAudio"; }
+toggleWeather()    { call_method "toggleWeather"; }
+toggleCal()        { call_method "toggleCal"; }
+togglePower()      { call_method "togglePower"; }
+toggleLaunch()     { call_method "toggleLaunch"; }
+toggleJwindow()    { call_method "toggleJwindow" "$@"; }
+toggleMap()        { call_method "toggleMap"; }
+screenpicker()     { call_method "screenpicker"; }
+lockScreen() {
+    local locker
+    locker=$(find_binary "${JES_LOCK_BIN:-}" jes-lock) || {
+        echo "jes-lock not installed; use your existing locker." >&2
+        return 1
+    }
+    exec "$locker"
+}
+
+ping()             { call_method "ping"; }
+
+# ---------- helpers ----------
+
+owns_shell_lock() {
+    local pid="$1" lock="${XDG_RUNTIME_DIR:-/tmp}/jes.sock.lock" fd label seq kind advisory mode owner rest
+    [[ -f "$lock" && -O "$lock" && ! -L "$lock" ]] || return 1
+    for fd in "/proc/$pid/fd/"*; do
+        [[ "$fd" -ef "$lock" ]] || continue
+        while read -r label seq kind advisory mode owner rest; do
+            if [[ "$label" == lock: && "$kind" == FLOCK && "$mode" == WRITE && "$owner" == "$pid" ]]; then
+                return 0
+            fi
+        done 2>/dev/null < "/proc/$pid/fdinfo/${fd##*/}"
+    done
+    return 1
+}
+
+find_shell_pids() {
+    local pid bin exe wrapped
+    [[ -f "$SHELL_PID_FILE" && -O "$SHELL_PID_FILE" && ! -L "$SHELL_PID_FILE" ]] || return 0
+    read -r pid < "$SHELL_PID_FILE" || return 0
+    [[ "$pid" =~ ^[1-9][0-9]{0,9}$ && -O "/proc/$pid" ]] || return 0
+    exe=$(readlink -- "/proc/$pid/exe") || return 0
+    exe=${exe% (deleted)}
+    if bin=$(find_shell_binary) && bin=$(readlink -f -- "$bin"); then
+        wrapped="$(dirname -- "$bin")/.$(basename -- "$bin")-wrapped"
+        if [[ "$exe" == "$bin" || "$exe" == "$wrapped" ]]; then
+            printf '%s\n' "$pid"
+            return
+        fi
+    fi
+    # After a Nix rebuild the old executable is still running. Trust it only
+    # if it owns this runtime's actual JES IPC lock, not just a matching name.
+    local old_nix='^/nix/store/[0123456789abcdfghijklmnpqrsvwxyz]{32}-jes-shell(-[^/]+)?/bin/(jes-daemon|\.jes-daemon-wrapped)$'
+    if [[ -n "${XDG_RUNTIME_DIR:-}" && "$exe" =~ $old_nix ]] && owns_shell_lock "$pid"; then
+        printf '%s\n' "$pid"
+    fi
+}
+
+shell_start_time() {
+    local stat
+    local -a fields
+    IFS= read -r stat 2>/dev/null < "/proc/$1/stat" || return 1
+    read -ra fields <<< "${stat##*) }"
+    [[ "${fields[0]:-}" != Z && "${fields[19]:-}" =~ ^[0-9]+$ ]] || return 1
+    printf '%s\n' "${fields[19]}"
+}
+
+get_plugin_dir() {
+    "$PLUGIN_LIST_SCRIPT" --directory
+}
+
+# ---------- plugin CLI ----------
+
+getPlugin() {
+    if [[ "${1:-}" == "--json" ]]; then
+        exec "$PLUGIN_LIST_SCRIPT" "$JES_PLUGIN_API_VERSION" list-json
+    else
+        exec "$PLUGIN_LIST_SCRIPT" "$JES_PLUGIN_API_VERSION" list
+    fi
+}
+
+getLog() { cat "$HOME/.cache/JES/jes.log"; }
+
+# Only stop a verified old JES helper, never an unrelated PID from a stale file.
+stop_legacy_coreaura() {
+    local pid exe
+    [[ -n "${XDG_RUNTIME_DIR:-}" ]] || return 0
+    read -r pid 2>/dev/null < "$CORE_PID_FILE" || return 0
+    [[ "$pid" =~ ^[0-9]+$ && "$pid" -gt 1 && -O "/proc/$pid" ]] || return 0
+    exe=$(readlink -- "/proc/$pid/exe") || return 0
+    case "$exe" in
+        "$HOME/.local/JES/quickshell/CoreAura/CoreAura"|/etc/nixos/CoreAura|/nix/store/*-jes-shell*/JES/quickshell/CoreAura/CoreAura) ;;
+        *) return 0 ;;
+    esac
+    local -a argv=()
+    mapfile -d '' -t argv < "/proc/$pid/cmdline" || return 0
+    [[ "${argv[1]:-}" == "-config" && "${argv[2]:-}" == "$HOME/.config/JES/config.toml" ]] || return 0
+    [[ "$(readlink -- "/proc/$pid/exe")" == "$exe" ]] || return 0
+    kill -TERM "$pid" 2>/dev/null && rm -f -- "$CORE_PID_FILE"
+    return 0
+}
+
+# ---------- daemon control ----------
+
+start_daemon() {
+    local log_mode="${1:-}" pid bin rc log="${HOME:?HOME is not set}/.cache/JES/jes.log"
+    if ping >/dev/null 2>&1 || [[ -n $(find_shell_pids) ]]; then
+        echo "JES daemon is already running."
+        return 0
+    fi
+    if ! mkdir -p -- "${log%/*}" || { [[ -e "$log" ]] && ! mv -fT -- "$log" "$log.1"; } || ! : > "$log"; then
+        printf 'Cannot create JES startup log: %s\n' "$log" >&2
+        return 1
+    fi
+    bin=$(find_shell_binary) || {
+        echo "jes-daemon not found. Run nix build, build into ./build, or set JES_BIN." | tee -a "$log" >&2
+        return 1
+    }
+    find_binary "${JES_IPC_BIN:-}" jes-ipc >/dev/null || {
+        echo "jes-ipc not found. Build or install jes-daemon, or set JES_IPC_BIN." | tee -a "$log" >&2
+        return 1
+    }
+    printf '[start] wayland=%s executable=%s\n' "${WAYLAND_DISPLAY:-<unset>}" "$bin" >>"$log"
+    if ! init_config --quiet 2>>"$log"; then
+        tail -n 25 -- "$log" >&2
+        return 1
+    fi
+    stop_legacy_coreaura
+    if [[ "$log_mode" == -l || "$log_mode" == --log ]]; then
+        "$bin" </dev/null > >(tee -a --output-error=warn-nopipe "$log") 2>&1 &
+    else
+        "$bin" </dev/null >>"$log" 2>&1 &
+    fi
+    pid=$!
+    echo "$pid" > "$SHELL_PID_FILE"
+    for _ in {1..30}; do
+        if ping >/dev/null 2>&1; then
+            disown "$pid" 2>/dev/null || true
+            return 0
+        fi
+        kill -0 "$pid" 2>/dev/null || break
+        sleep 0.1
+    done
+    if kill -0 "$pid" 2>/dev/null; then
+        disown "$pid" 2>/dev/null || true
+        printf 'JES did not become ready in time. Log: %s\n' "$log" >&2
+    else
+        wait "$pid"; rc=$?
+        rm -f -- "$SHELL_PID_FILE"
+        printf 'JES exited before becoming ready (code %s). Log: %s\n' "$rc" "$log" >&2
+    fi
+    if [[ "$log_mode" != -l && "$log_mode" != --log ]]; then tail -n 25 -- "$log" >&2; fi
+    return 1
+}
+
+reload_daemon() { stop_shell && start_daemon "${1:-}"; }
+
+stop_shell() {
+    local pid started current saved
+    pid=$(find_shell_pids)
+    if [[ -n "$pid" ]]; then
+        started=$(shell_start_time "$pid") || started=""
+        if [[ -n "$started" && "$(find_shell_pids)" == "$pid" && "$(shell_start_time "$pid")" == "$started" ]]; then
+            kill -TERM "$pid" || return 1
+            # The daemon may release its IPC lock before exiting. Wait for
+            # this process, not for the new package's executable or socket.
+            for _ in {1..30}; do
+                current=$(shell_start_time "$pid") || break
+                [[ "$current" == "$started" ]] || break
+                sleep 0.1
+            done
+            [[ "$(shell_start_time "$pid")" != "$started" ]] || { echo "JES shutdown timeout" >&2; return 1; }
+        elif ping >/dev/null 2>&1; then
+            echo "JES process changed during shutdown; retry reload-daemon" >&2
+            return 1
+        fi
+        if read -r saved < "$SHELL_PID_FILE" && [[ "$saved" != "$pid" ]]; then return 0; fi
+    elif ping >/dev/null 2>&1; then
+        echo "JES was started outside jes-cli; stop it manually" >&2
+        return 1
+    fi
+    rm -f -- "$SHELL_PID_FILE"
+}
+
+stop_daemon() { stop_shell && stop_legacy_coreaura; }
+
+config_template() {
+    local file="$1" dir
+    for dir in "$SCRIPT_DIR/config-defaults" "$SCRIPT_DIR/../share/my-widget/config-defaults" \
+               "$SCRIPT_DIR/../build/share/my-widget/config-defaults" \
+               "$SCRIPT_DIR/../result/share/my-widget/config-defaults"; do
+        if [[ -f "$dir/$file" && -r "$dir/$file" ]]; then
+            printf '%s\n' "$dir/$file"
+            return 0
+        fi
+    done
+    printf 'JES config template is missing: %s\n' "$file" >&2
+    return 1
+}
+
+config_reference() {
+    local file
+    case "${1:-config}" in
+        config|config.toml) file=config.toml ;;
+        plugins|plugins.toml) file=plugins.toml ;;
+        wallpaper|wallpaper.toml) file=wallpaper.toml ;;
+        *) printf 'Usage: jes-cli configRef [config|plugins|wallpaper]\n' >&2; return 2 ;;
+    esac
+    config_template "$file"
+}
+
+has_wallpaper_engine_config() {
+    grep -Eq '^[[:space:]]*\[wallpaper-engine\][[:space:]]*(#.*)?$' "$HOME/.config/JES/config.toml"
+}
+
+install_missing_config() {
+    local dir="$1" file="$2" mode="${3:-}" dest template tmp
+    dest="$dir/$file"
+    [[ ! -e "$dest" && ! -L "$dest" ]] || return 0
+    template=$(config_template "$file") || return
+    tmp=$(mktemp "$dir/.init-XXXXXX") || return
+    if ! cat -- "$template" > "$tmp"; then
+        rm -f -- "$tmp"
+        return 1
+    fi
+    if ln -T -- "$tmp" "$dest" 2>/dev/null; then
+        [[ "$mode" == "--quiet" ]] || printf 'Created %s\n' "$dest"
+    elif [[ ! -e "$dest" && ! -L "$dest" ]]; then
+        printf 'Could not create %s\n' "$dest" >&2
+        rm -f -- "$tmp"
+        return 1
+    fi
+    rm -f -- "$tmp"
+}
+
+init_config() {
+    local dir="${HOME:?HOME is not set}/.config/JES" mode="${1:-}" plugin_dir
+    mkdir -p -- "$dir" || return
+    if [[ ! -e "$dir/config.toml" && ! -L "$dir/config.toml" ]]; then
+        plugin_dir="${XDG_CONFIG_HOME:-}"
+        [[ "$plugin_dir" == /* ]] || plugin_dir="$HOME/.config"
+        mkdir -p -- "$plugin_dir/JES/plugins" || return
+        install_missing_config "$dir" plugins.toml "$mode" || return
+        install_missing_config "$dir" config.toml "$mode" || return
+    fi
+    if ! has_wallpaper_engine_config; then
+        install_missing_config "$dir" wallpaper.toml "$mode" || return
+    fi
+    if [[ "$mode" != "--quiet" ]]; then
+        printf 'Installed references: jes-cli configRef [config|plugins|wallpaper]\n'
+    fi
+}
+
+edit_config() {
+    local file choice cmd
+    local -a editor
+    case "${1:-config}" in
+        config|config.toml) file=config.toml ;;
+        wallpaper|wallpaper.toml) file=wallpaper.toml ;;
+        plugins|plugins.toml) file=plugins.toml ;;
+        *) printf 'Usage: jes-cli editConf [config|wallpaper|plugins]\n' >&2; return 2 ;;
+    esac
+    init_config --quiet || return
+    if [[ "$file" == wallpaper.toml ]] && has_wallpaper_engine_config; then file=config.toml; fi
+    if [[ "$file" == plugins.toml ]]; then
+        file=$("$PLUGIN_LIST_SCRIPT" --config-path) || {
+            printf 'Set [plugins].config in config.toml first.\n' >&2
+            return 1
+        }
+    else
+        file="$HOME/.config/JES/$file"
+    fi
+    if [[ ! -f "$file" ]]; then
+        printf 'Not a config file: %s\n' "$file" >&2
+        return 1
+    fi
+    for choice in "${VISUAL:-}" "${EDITOR:-}" micro nano nvim vim vi; do
+        [[ -n "$choice" ]] || continue
+        if cmd=$(type -P -- "$choice"); then
+            exec "$cmd" "$file"
+        fi
+        # Accept ordinary options without interpreting shell syntax.
+        read -r -a editor <<< "$choice"
+        if (( ${#editor[@]} )) && cmd=$(type -P -- "${editor[0]}"); then
+            exec "$cmd" "${editor[@]:1}" "$file"
+        fi
+    done
+    printf 'No text editor found. Set VISUAL or EDITOR, or edit this file yourself:\n%s\n' "$file" >&2
+    return 1
+}
+
+# ---------- plugin build ----------
+
+init_plugin() {
+    local name="$1" pdir uuid
+    if [[ ! "$name" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]{0,79}$ ]]; then
+        echo "Usage: jes-cli initPlugin <name> (letters, digits, _, -, .)" >&2
+        return 1
+    fi
+
+    pdir=$(get_plugin_dir) || return 1
+    pdir="$pdir/$name"
+    mkdir -p -- "$(dirname "$pdir")" && mkdir -- "$pdir" || return 1
+    uuid=$(cat /proc/sys/kernel/random/uuid) || return 1
+
+    cat > "$pdir/manifest.json" << EOF_INIT
+{
+    "api_version": "$JES_PLUGIN_API_VERSION",
+    "plugin_version": "1.0",
+    "name": "$name",
+    "uuid": "$uuid",
+    "api_request": [],
+    "main_source": "Main.facet"
+}
+EOF_INIT
+    cat > "$pdir/center.plugin.json" << EOF_CENTER
+{
+    "api": 1,
+    "api_version": "$JES_PLUGIN_API_VERSION",
+    "name": "$name",
+    "uuid": "$uuid",
+    "enabled": true,
+    "tiles": [{"id": "main", "title": "$name", "source": "Main.facet", "view": "Panel"}]
+}
+EOF_CENTER
+    cat > "$pdir/Main.facet" << 'EOF_FACET'
+let [ JES.spectralium as S, JES.dycon as D ] in
+view Panel(width,height,pad,gap,font) {
+  S.Rectangle(width: width, height: height, color: "bg2") {
+    D.Icon(name: "plug", size: 18, place: { x: pad, y: pad })
+    S.Text(text: "Hello from JES", size: font, max_width: width - 2 * pad - 18 - gap,
+           max_lines: 1, place: { x: pad + 18 + gap, y: pad })
+  }
+}
+EOF_FACET
+}
+
+make_plugin() {
+    local name="$1"
+    local level="${2:-6}"
+
+    [ -z "$name" ] && { echo "Usage: jes-cli makePlugin <name> [0-9]" >&2; return 1; }
+
+    case "$level" in
+        [0-9]) ;;
+        *) echo "Compression level must be 0-9 (got: '$level')" >&2; return 1 ;;
+    esac
+
+    local plugins_dir
+    plugins_dir=$(get_plugin_dir) || return 1
+    [ -d "$plugins_dir/$name" ] || { echo "Plugin '$name' not found in $plugins_dir" >&2; return 1; }
+
+    local uuid
+    uuid=$(jq -er '.uuid | strings' "$plugins_dir/$name/manifest.json" 2>/dev/null) || uuid=''
+    if [[ ! "$uuid" =~ ^[[:xdigit:]]{8}(-[[:xdigit:]]{4}){3}-[[:xdigit:]]{12}$ ]]; then
+        echo "Plugin '$name' needs a permanent UUID in manifest.json before packaging." >&2
+        return 1
+    fi
+
+    (
+        cd "$plugins_dir/$name" || exit 1
+        rm -f "../$name.jes.pb"
+        zip "-$level" -D -r -q "../$name.jes.pb" .
+    )
+    echo "Packed: $plugins_dir/$name.jes.pb (level $level)"
+}
+
+debuild_plugin() {
+    local name="$1"
+    [ -z "$name" ] && { echo "Usage: jes-cli debuildPlugin <name>" >&2; return 1; }
+    name="${name%.jes.pb}"
+
+    local plugins_dir
+    plugins_dir=$(get_plugin_dir) || return 1
+    local archive="$plugins_dir/$name.jes.pb"
+    [ -f "$archive" ] || { echo "Archive '$archive' not found" >&2; return 1; }
+
+    local out_dir="$plugins_dir/$name"
+    [ -e "$out_dir" ] && out_dir="$plugins_dir/$name.unpacked.$(date +%s)" \
+                      && echo "Existing '$plugins_dir/$name' found, extracting to '$out_dir'" >&2
+
+    mkdir -p "$out_dir" || return 1
+    unzip -q "$archive" -d "$out_dir"
+    echo "Extracted to: $out_dir"
+}
+
+# ---------- blacklist ----------
+
+blacklist_add() {
+    local name="$1"
+    [[ -z "$name" ]] && { echo "Usage: jes-cli blacklistAdd <name>" >&2; return 1; }
+
+    mkdir -p "$(dirname "$BLACKLIST_FILE")"
+    touch "$BLACKLIST_FILE"
+
+    if grep -qxF "$name" "$BLACKLIST_FILE"; then
+        echo "Already blacklisted: $name"
+        return 0
+    fi
+
+    echo "$name" >> "$BLACKLIST_FILE"
+    echo "Blacklisted: $name"
+
+    "$PLUGIN_LIST_SCRIPT" "$JES_PLUGIN_API_VERSION" list-json >/dev/null 2>&1 &
+}
+
+blacklist_remove() {
+    local name="$1"
+    [[ -z "$name" ]] && { echo "Usage: jes-cli blacklistRemove <name>" >&2; return 1; }
+    [[ ! -f "$BLACKLIST_FILE" ]] && { echo "Blacklist is empty"; return 0; }
+
+    local tmp
+    tmp=$(mktemp)
+    grep -vxF "$name" "$BLACKLIST_FILE" > "$tmp" || true
+    mv "$tmp" "$BLACKLIST_FILE"
+    echo "Removed from blacklist: $name"
+
+    "$PLUGIN_LIST_SCRIPT" "$JES_PLUGIN_API_VERSION" list-json >/dev/null 2>&1 &
+}
+
+blacklist_list() {
+    if [[ ! -s "$BLACKLIST_FILE" ]]; then
+        echo "Blacklist is empty"
+        return 0
+    fi
+    echo "Blacklisted plugins:"
+    sed 's/^/  - /' "$BLACKLIST_FILE"
+}
+
+blacklist_clear() {
+    : > "$BLACKLIST_FILE"
+    echo "Blacklist cleared"
+    "$PLUGIN_LIST_SCRIPT" "$JES_PLUGIN_API_VERSION" list-json >/dev/null 2>&1 &
+}
+
+# ---------- completion (read-only; never refresh plugin cache or call the daemon) ----------
+
+completion_plugin_ids() {
+    local dir plugin
+    dir=$(get_plugin_dir) || return 0
+    for plugin in "$dir"/*/manifest.json "$HOME/.cache/JES/cached_plugins"/*/manifest.json; do
+        [[ -r "$plugin" ]] && printf '%s\0' "$plugin"
+    done | xargs -0r jq -r '
+        def clean: strings | select(length > 0 and (test("[[:cntrl:]]") | not));
+        . as $p | [$p.name | clean] + [($p.uuid | clean) // ""] | select(length == 2) | join("\t")
+    ' 2>/dev/null
+}
+
+completion_plugin_paths() {
+    local dir path name
+    dir=$(get_plugin_dir) || return 0
+    [[ -d "$dir" ]] || return 0
+    case "$1" in
+        folders)
+            for path in "$dir"/*/; do
+                [[ -d "$path" ]] || continue
+                path=${path%/}
+                printf '%s\n' "${path##*/}"
+            done ;;
+        archives)
+            for path in "$dir"/*.jes.pb; do
+                [[ -f "$path" ]] || continue
+                name=${path##*/}
+                printf '%s\n' "${name%.jes.pb}"
+            done ;;
+    esac
+}
+
+completion_shaders() {
+    local custom path name
+    while IFS= read -r -d '' custom; do
+        [[ -d "$custom" ]] || continue
+        for path in "$custom"/*.{vws,comp}; do
+            [[ -f "$path" ]] || continue
+            name=${path##*/}
+            case "$name" in
+                *.frag.comp) name=${name%.frag.comp} ;;
+                *.farg.comp) name=${name%.farg.comp} ;;
+                *) name=${name%.*} ;;
+            esac
+            printf '%s\n' "$name"
+        done
+    done < <(python3 - <<'PYDIR'
+import os, sys, tomllib
+from pathlib import Path
+root = Path.home() / ".config/JES"
+try:
+    with (root / "config.toml").open("rb") as f:
+        paths = tomllib.load(f).get("wallpaper-engine", {}).get("shader-dirs")
+except (OSError, ValueError, AttributeError):
+    paths = None
+if paths is None:
+    try:
+        with (root / "wallpaper.toml").open("rb") as f:
+            paths = [tomllib.load(f).get("dirs", {}).get("shader_dir")]
+    except (OSError, ValueError, AttributeError):
+        paths = []
+if isinstance(paths, list):
+    for path in paths:
+        if isinstance(path, str) and path and "\0" not in path:
+            sys.stdout.buffer.write(os.fsencode(root / Path(path).expanduser()) + b"\0")
+PYDIR
+)
+}
+
+completion_candidates() {
+    local subcmd="${1:-}" prev="${2:-}" name uuid
+    case "$#" in
+        0|1)
+            show_help | awk '/^  [[:alpha:]]/ { print $1 }'
+            printf '%s\n' -h --help -v --version toggleLauncher
+            ;;
+        2)
+            case "$subcmd" in
+                start-daemon|reload-daemon) printf '%s\n' -l --log ;;
+                getPlugin) printf '%s\n' --json ;;
+                pluginBuild) printf '%s\n' --force ;;
+                editConf|configRef) printf '%s\n' config wallpaper plugins ;;
+                trustTemplate) printf '%s\n' --all ;;
+                lockPreview) printf '%s\n' aod edit ;;
+                toggleJwindow) printf '%s\n' about lock close ;;
+                wallType) printf '%s\n' 1 2 3 ;;
+                wallShader) completion_shaders ;;
+                brightness-up|brightness-down|brightness-get)
+                    "$BRIGHTNESS_SCRIPT" list-monitors ;;
+                brightness-set) printf '%s\n' {0..100} ;;
+                makePlugin) completion_plugin_paths folders ;;
+                debuildPlugin) completion_plugin_paths archives ;;
+                blacklistRemove)
+                    [[ ! -r "$BLACKLIST_FILE" ]] || cat -- "$BLACKLIST_FILE"
+                    ;;
+                blacklistAdd)
+                    while IFS=$'\t' read -r name uuid; do
+                        if [[ ! -r "$BLACKLIST_FILE" ]] || { ! grep -Fxq -- "$name" "$BLACKLIST_FILE" &&
+                            { [[ -z "$uuid" ]] || ! grep -Fxq -- "$uuid" "$BLACKLIST_FILE"; }; }; then
+                            printf '%s\n' "$name"
+                        fi
+                    done < <(completion_plugin_ids)
+                    ;;
+            esac
+            ;;
+        3)
+            case "$subcmd" in
+                makePlugin) [[ -n "$prev" ]] && printf '%s\n' {0..9} ;;
+                brightness-set)
+                    if [[ "$prev" =~ ^([0-9]{1,2}|100)$ ]]; then "$BRIGHTNESS_SCRIPT" list-monitors; fi ;;
+            esac
+            ;;
+    esac
+    return 0
+}
+
+complete_cli() {
+    local prefix="" item
+    if (( $# )); then prefix="${!#}"; fi
+    while IFS= read -r item || [[ -n "$item" ]]; do
+        [[ -n "$item" && "$item" != *[[:cntrl:]]* && "$item" == "$prefix"* ]] && printf '%s\n' "$item"
+    done < <(completion_candidates "$@" | LC_ALL=C sort -u)
+    return 0
+}
+
+# ---------- help ----------
+
+show_help() {
+    cat << 'EOF'
+Usage: jes-cli <command> [attributes]
+
+Available commands:
+  start-daemon [-l|--log]      - Start the background Just Enough Shell daemon (show startup logs)
+  reload-daemon                - Restart the daemon (apply UI code changes)
+  stop-daemon                  - Fully stop the shell execution
+  ping                         - test runtime qs
+
+  wallShader <name>            - Set the specified shader for live wallpapers
+  toggleWallPicker             - Open/close the wallpaper picker menu
+  wallType <number>            - Switch the wallpaper type (static, live, etc.)
+
+  toggleNetwork                - Toggle the network panel
+  toggleBluetooth              - Toggle the Bluetooth panel
+  togglePlugin                 - Toggle the plugin center
+  toggleAudio                  - Toggle the audio panel
+  toggleWeather                - Toggle the weather panel
+  testCoreAura                 - Test the CoreAura effect
+  togglePlayer                 - Toggle the rmpc media player widget visibility
+  toggleCal                    - Toggle the calendar widget visibility
+  togglePower                  - Toggle the power menu overlay visibility
+  toggleLaunch                 - Toggle the application launcher menu visibility
+  toggleMap                    - Toggle the mini-map overlay visibility
+  toggleJwindow [tab]          - Toggle the adaptive for content JES window visibility
+  lockPreview [aod|edit]       - Open the non-locking Facet preview
+
+  lockScreen                   - Lock the Wayland session (requires jes-lock)
+  screenpicker                 - Trigger the screenshot utility tool
+
+  getLog                       - Print the JES logs
+
+  initConf                     - Create missing JES configs without overwriting existing files
+  editConf [config|wallpaper|plugins]   - Edit a JES config using VISUAL or EDITOR
+  configRef [config|plugins|wallpaper] - Print the path to an installed reference config
+  trustTemplate <folder|--all>  - Approve one revision or confirm a batch
+  revokeTemplate <folder>       - Drop its approval
+  refreshTemplates             - Render active templates again
+
+  brightness-up [monitor]      - Increase brightness by 5% (default: all)
+  brightness-down [monitor]    - Decrease brightness by 5% (default: all)
+  brightness-set <v> [monitor] - Set brightness 0-100 (default: all)
+  brightness-get [monitor]     - Get current brightness values
+
+  play-pause                   - play-pause current player
+  next                         - take next music in current player
+  prev                         - take prev music in current player
+  next-player                  - take next player
+  prev-player                  - take prev player
+
+  getPlugin [--json]           - List plugins (name, status, warning). --json for machine output
+  initPlugin [name]            - Create base for plugin (uses directory from config.toml)
+  makePlugin <name> [0-9]      - Pack a plugin into .jes.pb (default compression: 6)
+  debuildPlugin <name>         - Unpack a .jes.pb back into a plugin directory
+  pluginBuild [--force]        - Rebuild plugin list JSON + refresh cache
+  pluginCache                  - Force rebuild plugin cache
+  pluginClearCache             - Wipe plugin cache
+
+  blacklistAdd <name>          - Add plugin to blacklist (status=broken)
+  blacklistRemove <name>       - Remove plugin from blacklist
+  blacklistList                - Show blacklisted plugins
+  blacklistClear               - Wipe the whole blacklist
+
+  coreaura-status              - Show whether JES (with integrated CoreAura) is running
+
+  -h, --help                   - Show this help manual
+EOF
+}
+
+if [ $# -gt 0 ]; then
+    cmd="$1"
+    shift
+    case "$cmd" in
+        __complete)       complete_cli "$@" ;;
+        start-daemon)
+            case "${1:-}" in
+                -l|--log) start_daemon -l ;;
+                *)        start_daemon ;;
+            esac
+            ;;
+        reload-daemon)    reload_daemon "${1:-}" ;;
+        stop-daemon)      stop_daemon ;;
+        wallShader)       wallShader "$1" ;;
+        toggleWallPicker) toggleWallPicker ;;
+        wallType)         wallType "$1" ;;
+        fixWalls) echo "Use the JES wallpaper picker or run fixWalls from your Quickshell checkout." >&2; exit 1 ;;
+
+        togglePlayer)     togglePlayer ;;
+        toggleNetwork) toggleNetwork ;;
+        toggleBluetooth) toggleBluetooth ;;
+        togglePlugin) togglePlugin ;;
+        toggleAudio) toggleAudio ;;
+        toggleWeather) toggleWeather ;;
+        toggleCal)        toggleCal ;;
+        togglePower)      togglePower ;;
+        toggleLaunch|toggleLauncher) toggleLaunch ;;
+        toggleJwindow)    toggleJwindow "$@" ;;
+        toggleMap)        toggleMap ;;
+        lockPreview)      if [[ $# -gt 0 ]]; then call_method lockPreview "$1"; else call_method lockPreview; fi ;;
+        lockScreen)       lockScreen ;;
+        screenpicker)     screenpicker ;;
+        testCoreAura)     call_method "testCoreAura" ;;
+        getLog)           getLog ;;
+        initConf)         init_config ;;
+        editConf)         edit_config "${1:-}" ;;
+        configRef)        config_reference "$@" ;;
+        trustTemplate|revokeTemplate)
+            [[ $# -eq 1 ]] || { printf 'Usage: jes-cli %s <folder>\n' "$cmd" >&2; exit 2; }
+            template_daemon=$(find_shell_binary) || exit 1
+            if [[ "$cmd" == trustTemplate ]]; then "$template_daemon" --trust-template "$1"
+            else "$template_daemon" --revoke-template "$1"; fi ;;
+        refreshTemplates) call_method refreshTemplates ;;
+        ping)             ping ;;
+
+        play-pause)       exec "$MUSIC_SCRIPT" play-pause ;;
+        next)             exec "$MUSIC_SCRIPT" next ;;
+        prev)             exec "$MUSIC_SCRIPT" previous ;;
+        next-player)      exec "$MUSIC_SCRIPT" next-player ;;
+        prev-player)      exec "$MUSIC_SCRIPT" prev-player ;;
+
+        brightness-up)    exec "$BRIGHTNESS_SCRIPT" brightness-up "${1:-}" ;;
+        brightness-down)  exec "$BRIGHTNESS_SCRIPT" brightness-down "${1:-}" ;;
+        brightness-set)
+            if [[ -z "${1:-}" ]]; then
+                echo "Использование: jes-cli brightness-set <0-100> [monitor]" >&2
+                exit 1
+            fi
+            exec "$BRIGHTNESS_SCRIPT" brightness-set "$1" "${2:-}"
+            ;;
+        brightness-get)   exec "$BRIGHTNESS_SCRIPT" brightness-get "${1:-}" ;;
+
+        getPlugin)        getPlugin "$1" ;;
+        initPlugin)       init_plugin "$1" ;;
+        makePlugin)       make_plugin "$1" "$2" ;;
+        debuildPlugin)    debuild_plugin "$1" ;;
+
+        pluginBuild)      exec "$PLUGIN_LIST_SCRIPT" "$JES_PLUGIN_API_VERSION" build "${1:-}" ;;
+        pluginCache)      exec "$PLUGIN_LIST_SCRIPT" "$JES_PLUGIN_API_VERSION" cache ;;
+        pluginClearCache) exec "$PLUGIN_LIST_SCRIPT" "$JES_PLUGIN_API_VERSION" clear ;;
+
+        blacklistAdd)     blacklist_add "$1" ;;
+        blacklistRemove)  blacklist_remove "$1" ;;
+        blacklistList)    blacklist_list ;;
+        blacklistClear)   blacklist_clear ;;
+
+        coreaura-start) echo "CoreAura is built in; use jes-cli start-daemon." ;;
+        coreaura-stop) stop_legacy_coreaura; echo "The built-in module is controlled by [CoreAura] enabled." ;;
+        coreaura-status)
+            if ping >/dev/null 2>&1; then
+                echo "JES running; CoreAura is built in (see [CoreAura] in config.toml)."
+            else
+                echo "JES is not running."
+            fi ;;
+
+        "--help"|"-h")    show_help ;;
+        "--version"|"-v") echo "v19.12.2026" ;;
+        *) echo "Unknown command: $cmd"; show_help; exit 1 ;;
+    esac
+fi

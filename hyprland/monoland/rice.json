@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-monoland-a6264913",
+  "wm": "Hyprland",
+  "author": "AdiKsOn",
+  "title": "MonoLand",
+  "description": "A Monochromatic themed Hyprland rice with Quickshell widgets. Sleek animations, MaterialUI-style components, dynamic color-detection based on the selected Wallpaper.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/AdiKsOnDev/Monoland",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/adikson-monoland-b40ff4",
+  "configs": "configs"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-hyprmat-648a4a83",
+  "wm": "Hyprland",
+  "author": "Grey-007",
+  "title": "Hyprmat",
+  "description": "Dotfiles for the Hyprland desktop running on Arch. Inside you will find the configs that shape the look and the workflow shown in the screenshot, a good starting point to study, remix and make your own.",
+  "fallbackDescription": true,
+  "repoUrl": "https://github.com/Grey-007/Hyprmat-dots",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/grey-007-hyprmat-59d33f",
+  "configs": "configs"
+}

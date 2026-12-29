@@ -1,0 +1,21 @@
+/* solarized-light: generated from [theme.solarized-light] in themes.toml */
+* {
+    bg0: #FDF6E3;
+    bg1: #DDD6C1;
+    fg0: #657B83;
+    fg1: #9AA6A5;
+    red: #DC322F;
+    red-trans: #DC322F15;
+    green: #859900;
+    green-trans: #85990015;
+    yellow: #B58900;
+    yellow-trans: #B5890015;
+    blue: #268BD2;
+    blue-trans: #268BD215;
+    purple: #D33682;
+    purple-trans: #D3368215;
+    aqua: #2AA198;
+    aqua-trans: #2AA19815;
+    accent: #268BD2;
+    accent-trans: #268BD215;
+}

@@ -1,0 +1,165 @@
+@import "colors.css";
+
+* {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  border: none;
+  filter: none;
+}
+
+window.background {
+  margin: 3px 3px 3px 3px;
+  border-radius: 10px;
+  background: transparent;
+}
+
+#bar {
+  border-radius: 10px;
+  margin: 5px 5px 5px 5px;
+  font-family: "JetBrains Mono Nerd Font", monospace;
+  font-size: 12;
+  font-weight: 500;
+  color: @on_surface;
+}
+
+#bar label {
+  font-family: inherit;
+}
+
+scale.slider trough {
+  background: mix(@on_primary, transparent, 0.1);
+}
+
+scale.slider trough slider {
+  min-width: 12px;
+  min-height: 12px;
+  background: @primary_container;
+}
+
+scale.slider.horizontal trough slider {
+  margin: -5px 0px -5px 0px;
+}
+
+scale.slider.vertical trough slider {
+  margin: 0px -5px 0px -5px;
+}
+
+scale.slider.horizontal trough highlight {
+  background: linear-gradient(to right, @primary, @on_primary_container);
+}
+
+scale.slider.vertical trough highlight {
+  background: linear-gradient(to top, @primary, @on_primary_container);
+}
+
+.popup {
+  background: @surface_container_low;
+  color: @on_surface;
+  border: 2px solid @primary;
+  border-radius: 10px;
+}
+
+popover {
+  background: @surface_container_low;
+  color: @on_surface;
+  border: 2px solid @primary;
+  border-radius: 10px;
+}
+
+.workspaces {
+  margin: 0px 0px 2px 2px;
+}
+
+.workspaces .item.focused {
+  background: @surface_container_low;
+  border: 2px solid @primary;
+}
+
+.workspaces .item {
+  background: @surface_container_low;
+  border: 2px solid @primary_container;
+  margin: 0px 0px 2px 2px;
+}
+
+.music {
+  border: 2px solid @primary;
+  background: @surface_container_low;
+  margin: 0px 0px 2px 2px;
+}
+
+.popup-music {
+  background: @surface_container_low;
+  color: @on_surface;
+  border: none;
+}
+
+.popup-music .volume {
+  border: none;
+}
+
+.popup-music popover {
+  background: transparent;
+  border: none;
+}
+
+.tray .item {
+  border: 2px solid @primary;
+  background: @surface_container_low;
+  margin: 0px 0px 2px 2px;
+}
+
+.popup-tray {
+  background: @surface_container_low;
+  color: @on_surface;
+}
+
+.volume {
+  border: 2px solid @primary;
+  border-radius: 10px;
+  background: @surface_container_low;
+  margin: 0px 0px 2px 2px;
+}
+
+.battery {
+  border: 2px solid @primary;
+  border-radius: 10px;
+  background: @surface_container_low;
+  margin: 0px 0px 2px 2px;
+}
+
+.popup-volume {
+  border: none;
+}
+
+.keyboard {
+  background: @surface_container_low;
+  border: 2px solid @primary;
+  border-radius: 10px;
+  margin: 0px 0px 2px 2px;
+}
+
+.clock {
+  background: @surface_container_low;
+  border: 2px solid @primary;
+  bordedr-radius: 10px;
+  margin: 0px 0px 2px 2px;
+}
+
+.popup-clock {
+  border: none;
+}
+
+.notifications {
+  background: @surface_container_low;
+  border: 2px solid @primary;
+  border-radius: 10px;
+  margin: 0px 0px 2px 2px;
+}
+
+.wlogout {
+  background: @surface_container_low;
+  border: 2px solid @primary;
+  border-radius: 10;
+  margin: 0px 0px 2px 2px;
+}

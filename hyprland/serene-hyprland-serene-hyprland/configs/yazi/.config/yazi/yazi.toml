@@ -1,0 +1,43 @@
+[mgr]
+sort_by = "natural"
+sort_sensitive = true
+sort_dir_first = true
+show_symlink = true
+title_format = "Yazi"
+
+[preview]
+wrap = "yes"
+max_width = 800
+max_height = 600
+
+[opener]
+music = [
+  { run = "fooyin %s", orphan = true, for = "linux" }
+]
+text = [
+  { run = "nvim-qt %s", block = true, for = "linux" }
+]
+code = [
+  { run = "zeditor %s", block = true, for = "linux" }
+]
+video = [
+  { run = "mpc-qt %s", orphan = true, for = "linux" }
+]
+image = [
+  { run = "qview %s", orphan = true, for = "linux" }
+]
+document = [
+  { run = "xreader %s", orphan = true, for = "linux" }
+]
+archive = [
+  { run = "ark %s", orphan = true, for = "linux" }
+]
+
+[open]
+rules = [
+  { mime = "text/*", use = "text" },
+  { mime = "video/*", use = "video" },
+  { mime = "audio/*", use = "music" },
+  { mime = "application/json", use = "code" },
+  { mime = "application/pdf", use = "document" },
+]

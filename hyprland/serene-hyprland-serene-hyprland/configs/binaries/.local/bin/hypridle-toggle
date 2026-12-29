@@ -1,0 +1,7 @@
+#!/usr/bin/bash
+
+if pidof hypridle; then
+  pkill hypridle
+else
+  hypridle
+fi

@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-blacknode-is-coffe-26b3de78",
+  "wm": "Hyprland",
+  "author": "zhaleff — BlackNode Is Coffe",
+  "title": "BlackNode Is Coffe",
+  "description": "A classic dotfile built with the traditional dotfile staples of the past, featuring dynamic colors and a touch of Material You 3.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/zhaleff/BlackNode",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/zhaleff-blacknode-is-coffe-qaxx2n",
+  "configs": "configs"
+}

@@ -1,0 +1,139 @@
+{
+  "bar": {
+    "centerAnchor": "esh.clock",
+    "layout": {
+      "center": [
+        {
+          "id": "omarchy.indicators"
+        },
+        {
+          "id": "omarchy.weather"
+        },
+        {
+          "format": "hh:mm:ss AP",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "esh.clock",
+          "verticalFormat": "HH\n—\nmm"
+        },
+        {
+          "id": "omarchy.keyboard-layout"
+        },
+        {
+          "id": "omarchy.system-update"
+        },
+        {
+          "id": "gennaro.updater"
+        }
+      ],
+      "left": [
+        {
+          "id": "esh.menu"
+        },
+        {
+          "id": "esh.workspaces"
+        }
+      ],
+      "right": [
+        {
+          "id": "clouddown.cobalt"
+        },
+        {
+          "id": "esh.omicon"
+        },
+        {
+          "id": "esh.ollama"
+        },
+        {
+          "id": "omarchy.agents"
+        },
+        {
+          "id": "omarchy.tailscale"
+        },
+        {
+          "id": "io.github.iamfitsum.omarchy-proton-vpn"
+        },
+        {
+          "id": "reidenxerx.keyboard-cleaner"
+        },
+        {
+          "id": "io.github.terrifiedbug.omaice"
+        },
+        {
+          "id": "esh.hide-icons",
+          "items": [
+            "esh.ajazz-keyboard",
+            "io.github.fernandomenolli.sill",
+            "omarchy.agents",
+            "omarchy.tailscale"
+          ]
+        },
+        {
+          "id": "omarchy.bluetooth"
+        },
+        {
+          "id": "omarchy.network"
+        },
+        {
+          "id": "rtome85.audio-plus"
+        },
+        {
+          "id": "omarchy.monitor"
+        },
+        {
+          "id": "omarchy.power",
+          "showPercentage": false
+        },
+        {
+          "id": "b.omanote"
+        },
+        {
+          "id": "esh.notification-center"
+        },
+        {
+          "id": "wijet.widgets"
+        }
+      ]
+    },
+    "position": "top",
+    "transparent": false
+  },
+  "cloneSourceRestores": [
+    "esh.lock",
+    "esh.osd",
+    "esh.menu"
+  ],
+  "disabledPlugins": [
+    "omarchy.lock",
+    "omarchy.menu",
+    "omarchy.osd",
+    "omarchy.notifications"
+  ],
+  "idle": {
+    "lock": 300,
+    "screensaver": 150
+  },
+  "lock": {
+    "blank": false
+  },
+  "plugins": [
+    {
+      "id": "esh.lock"
+    },
+    {
+      "id": "esh.osd"
+    },
+    {
+      "id": "esh.media-idle"
+    },
+    {
+      "id": "esh.voxtype-hud"
+    },
+    {
+      "id": "esh.notification-center"
+    },
+    {
+      "id": "io.github.andyweiboan.missioncontrol"
+    }
+  ],
+  "version": 1
+}

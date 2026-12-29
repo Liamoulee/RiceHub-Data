@@ -1,0 +1,41 @@
+#!/bin/bash
+
+FORCE=0
+
+if [ "$1" = "-f" ]; then
+    shift
+    FORCE=1
+fi
+
+if [ "$#" -lt 1 ]; then
+    echo "At least one argument should be given" >&2
+    exit 1
+fi
+
+if ! which powerprofilesctl >/dev/null 2>&1; then
+    echo "You don't have powerprofilesctl." >&2
+    echo "Power profiles are not supported" >&2
+    exit 1
+fi
+
+ollama ps | tail -n +2 | awk 'NF {print $1}' |
+while IFS= read -r model; do
+    ollama stop "$model"
+done
+
+PREVIOUS_PROFILE=$(powerprofilesctl get)
+PROFILE_CHANGED=0
+
+if [ "$PREVIOUS_PROFILE" != "performance" ]; then
+    if [ "$(cat /sys/class/power_supply/BAT0/status)" != "Discharging" ] || [ $FORCE = 1 ]; then
+        powerprofilesctl set performance
+        PROFILE_CHANGED=1
+    fi
+fi
+
+printf -v CMD '%q ' "$@"
+systemd-inhibit --what=idle -- "$SHELL" -ic "$CMD"
+
+if [ "$PROFILE_CHANGED" = 1 ]; then
+    powerprofilesctl set "$PREVIOUS_PROFILE"
+fi

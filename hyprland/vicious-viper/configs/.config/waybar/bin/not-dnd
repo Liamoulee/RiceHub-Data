@@ -1,0 +1,90 @@
+#!/bin/sh
+############################################################################################################
+##   ______  __      __  _______   ________  _______    ______   __    __   ______   __    __  ________   ##
+##  /      \|  \    /  \|       \ |        \|       \  /      \ |  \  |  \ /      \ |  \  /  \|        \  ##
+## |  $$$$$$\\$$\  /  $$| $$$$$$$\| $$$$$$$$| $$$$$$$\|  $$$$$$\| $$\ | $$|  $$$$$$\| $$ /  $$| $$$$$$$$  ##
+## | $$   \$$ \$$\/  $$ | $$__/ $$| $$__    | $$__| $$| $$___\$$| $$$\| $$| $$__| $$| $$/  $$ | $$__      ##
+## | $$        \$$  $$  | $$    $$| $$  \   | $$    $$ \$$    \ | $$$$\ $$| $$    $$| $$  $$  | $$  \     ##
+## | $$   __    \$$$$   | $$$$$$$\| $$$$$   | $$$$$$$\ _\$$$$$$\| $$\$$ $$| $$$$$$$$| $$$$$\  | $$$$$     ##
+## | $$__/  \   | $$    | $$__/ $$| $$_____ | $$  | $$|  \__| $$| $$ \$$$$| $$  | $$| $$ \$$\ | $$_____   ##
+##  \$$    $$   | $$    | $$    $$| $$     \| $$  | $$ \$$    $$| $$  \$$$| $$  | $$| $$  \$$\| $$     \  ##
+##   \$$$$$$     \$$     \$$$$$$$  \$$$$$$$$ \$$   \$$  \$$$$$$  \$$   \$$ \$$   \$$ \$$   \$$ \$$$$$$$$  ##
+##                                                                                                        ##
+## Notification Toggle                                                                                    ##
+## Created by Cybersnake                                                                                  ##
+############################################################################################################
+
+
+check() {
+	command -v "$1" 1>/dev/null
+}
+
+check makoctl || exit
+
+notify() {
+	check notify-send && {
+		notify-send "$@"
+		return
+	}
+	echo "$@"
+}
+
+state="$(makoctl mode | sed -z 's/\n/ /g')"
+
+toggle() {
+	case "$state" in
+	"default silent ") notify "DND Enabled" && makoctl mode -a "do-not-disturb" ;;
+	*"disturb"*) makoctl mode -r "silent" -r "do-not-disturb" && notify "DND Disabled" ;;
+	*) makoctl mode -a "silent" && notify "Silent Mode" ;;
+	esac
+}
+
+set_mode() {
+	case "$1" in
+	"Silent")
+		makoctl mode -r "silent" -r "do-not-disturb"
+		makoctl mode -a "silent" && notify "Silent Mode"
+		;;
+	"DND")
+		makoctl mode -r "silent" -r "do-not-disturb"
+		makoctl mode -a "do-not-disturb" && notify "DND Enabled"
+		;;
+	"Notification")
+		makoctl mode -r "silent" -r "do-not-disturb"
+		notify "Notifications Enabled"
+		;;
+	esac
+	pkill -SIGRTMIN+2 waybar
+}
+
+output_json() {
+	case "$state" in
+	"default silent ")  printf '{"text":"","tooltip":"Silent","class":"dnd"}\n' ;;
+	*"disturb"*)        printf '{"text":"","tooltip":"DND","class":"dnd"}\n' ;;
+	*)                  printf '{"text":"󰂞","tooltip":"Notification Enabled","class":""}\n' ;;
+	esac
+}
+
+# --- Main dispatch ---
+case "$1" in
+	"toggle")
+		toggle
+		pkill -SIGRTMIN+2 waybar
+		;;
+	"rofi")
+		case "$state" in
+		"default silent ") str=" Silent\nDND\nNotification" ;;
+		*"disturb"*) str="Silent\n DND\nNotification" ;;
+		*) str="Silent\nDND\n Notification" ;;
+		esac
+
+		choice=$(echo -e "$str" | rofi -dmenu -i -l 3 -config ~/.config/rofi/config.rasi)
+		case $choice in
+		Silent|DND|Notification) set_mode "$choice" ;;
+		*) notify "No option selected" ;;
+		esac
+		;;
+	"")
+		output_json
+		;;
+esac

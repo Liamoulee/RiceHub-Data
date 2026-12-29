@@ -1,0 +1,45 @@
+#!/bin/bash
+############################################################################################################
+
+set -euo pipefail
+
+term="${TERMINAL:-kitty}"
+
+declare -A configs=(
+    [aliases]="$HOME/.config/zsh/.zsh_aliases"
+    [anyrun]="$HOME/.config/anyrun/config.ron"
+    [cava]="$HOME/.config/cava/config"
+    [foot]="$HOME/.config/foot/foot.ini"
+    [hyprland]="$HOME/.config/hypr/hyprland.lua"
+    [hyprlock]="$HOME/.config/hypr/hyprlock.conf"
+    [hyprpaper]="$HOME/.config/hypr/hyprpaper.conf"
+    [kitty]="$HOME/.config/kitty/kitty.conf"
+    [mako]="$HOME/.config/mako/config"
+    [matugen]="$HOME/.config/matugen/config.toml"
+    [mpv]="$HOME/.config/mpv/mpv.conf"
+    [mpv-input]="$HOME/.config/mpv/input.conf"
+    [nvim]="$HOME/.config/nvim/init.lua"
+    [rofi]="$HOME/.config/rofi/config.rasi"
+    [awww]="$HOME/.config/awww/config"
+    [waybar]="$HOME/.config/waybar/config.jsonc"
+    [waybar-style]="$HOME/.config/waybar/style.css"
+    [yay]="$HOME/.config/yay/config.json"
+    [yazi]="$HOME/.config/yazi/yazi.toml"
+    [yt-dlp]="$HOME/.config/yt-dlp/config"
+    [zsh]="$HOME/.config/zsh/.zshrc"
+)
+
+choice=$(printf '%s\n' "${!configs[@]}" | sort | rofi -dmenu -i -p 'Edit config file: ')
+[[ -z "$choice" ]] && exit 0
+
+config_path="${configs[$choice]:-}"
+[[ -z "$config_path" ]] && { notify-send "Config Editor" "Unknown: $choice"; exit 1; }
+
+if [[ ! -f "$config_path" ]]; then
+    confirm=$(printf "Create\nCancel" | rofi -dmenu -p "File not found: $config_path")
+    [[ "$confirm" != "Create" ]] && exit 0
+    mkdir -p "$(dirname "$config_path")"
+    touch "$config_path"
+fi
+
+exec "$term" -e nvim "$config_path"

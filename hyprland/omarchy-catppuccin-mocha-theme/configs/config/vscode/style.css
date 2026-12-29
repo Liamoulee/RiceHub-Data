@@ -1,0 +1,119 @@
+.monaco-workbench,
+.monaco-workbench input,
+.monaco-workbench textarea,
+.monaco-workbench select,
+.monaco-workbench button,
+.monaco-workbench .monaco-list,
+.monaco-workbench .monaco-tree,
+.monaco-workbench .monaco-table,
+.monaco-workbench .monaco-menu,
+.monaco-workbench .monaco-action-bar,
+.monaco-workbench .monaco-breadcrumbs,
+.monaco-workbench .quick-input-widget,
+.monaco-workbench .monaco-hover,
+.monaco-workbench .notification-toast,
+.monaco-workbench .notification-list-item,
+.monaco-workbench .notifications-center {
+  font-family:
+    "JetBrainsMono Nerd Font",
+    "JetBrains Mono",
+    Consolas,
+    "Courier New",
+    monospace !important;
+  font-weight: 900 !important;
+}
+
+.codicon,
+.codicon[class*="codicon-"],
+.monaco-workbench .codicon,
+.monaco-workbench .codicon[class*="codicon-"] {
+  font-family: codicon !important;
+}
+
+.monaco-editor,
+.monaco-editor *,
+.monaco-editor textarea,
+.monaco-editor .view-line,
+.monaco-editor .view-line span,
+.monaco-editor .inputarea,
+.monaco-editor .suggest-widget *,
+.monaco-editor-hover *,
+.peekview-widget * {
+  font-family:
+    "Cascadia Code PL",
+    "Cascadia Code",
+    Consolas,
+    "Courier New",
+    monospace !important;
+}
+
+.slider {
+  background: #cba6f740 !important;
+}
+
+.quick-input-widget {
+  transform: translateY(-50%) !important;
+  top: 50% !important;
+}
+
+.notification-toast,
+.notification-list-item,
+.notifications-center,
+.notifications-toasts .monaco-list-row,
+.notifications-list-container .monaco-list-row {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+.monaco-list-rows {
+  background: transparent !important;
+}
+
+.lightBulbWidget {
+  font-family: codicon !important;
+}
+
+#command-blur {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background: rgba(17, 17, 27, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.letterpress {
+  background-image: url("data:image/svg+xml,%3Csvg width='14' height='7' viewBox='0 0 14 7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='1' fill='%23cba6f7'/%3E%3Crect y='2' width='3' height='1' fill='%23cba6f7'/%3E%3Crect width='1' height='5' fill='%23cba6f7'/%3E%3Crect y='4' width='4' height='1' fill='%23cba6f7'/%3E%3Crect y='6' width='14' height='1' fill='%23cba6f7'/%3E%3Crect x='5' width='4' height='1' fill='%23cba6f7'/%3E%3Crect x='5' width='1' height='3' fill='%23cba6f7'/%3E%3Crect x='5' y='2' width='4' height='1' fill='%23cba6f7'/%3E%3Crect x='8' y='2' width='1' height='3' fill='%23cba6f7'/%3E%3Crect x='5' y='4' width='4' height='1' fill='%23cba6f7'/%3E%3Crect x='10' width='1' height='5' fill='%23cba6f7'/%3E%3Crect x='13' width='1' height='5' fill='%23cba6f7'/%3E%3Crect x='10' y='2' width='4' height='1' fill='%23cba6f7'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat no-repeat !important;
+  background-position: center center !important;
+  background-size: contain !important;
+  width: 100% !important;
+  opacity: 0.1 !important;
+}
+
+.watermark-box {
+  display: none !important;
+}
+
+.monaco-workbench .part.titlebar,
+.monaco-workbench .titlebar,
+.monaco-workbench .window-title,
+.monaco-workbench .window-controls-container,
+.monaco-workbench .command-center-center,
+.monaco-workbench .menubar {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+.monaco-workbench,
+.monaco-workbench .part,
+.monaco-workbench .part.editor {
+  --window-title-bar-height: 0px !important;
+  --title-bar-height: 0px !important;
+}

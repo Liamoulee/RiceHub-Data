@@ -1,0 +1,14 @@
+## Nuevo
+
+sudo apt install shim-signed mokutil openssl sbsigntool
+openssl req -new -x509 -newkey rsa:4096 -keyout MOK.key -out MOK.crt -nodes -days 36500 -subj "/CN=Cr1ogen SecureBoot/"
+openssl x509 -outform DER -in MOK.crt -out MOK.der
+#mokutil --import MOK.der
+# mv vmlinuz-7.0.0 vmlinuz-7.0.0-no-sign
+sbsign --key /home/cr1ogen/MOK.key --cert /home/cr1ogen/MOK.crt --output vmlinuz-7.0.0  vmlinuz-7.0.0-no-sign
+
+rm no-sign entry
+
+## Extra
+
+

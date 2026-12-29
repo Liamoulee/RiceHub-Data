@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-hyprcraft-7d97c7ff",
+  "wm": "Hyprland",
+  "author": "Zhaleff — HyprCraft",
+  "title": "HyprCraft",
+  "description": "Dotfile minimal yet beautiful, simple yet fast, so you can build your own dotfile",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/zhaleff/hyprcraft",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/zhaleff-hyprcraft-f095fd",
+  "configs": "configs"
+}

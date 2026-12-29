@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-hyprland-endeavouros-bb0deac7",
+  "wm": "Hyprland",
+  "author": "Beyonder",
+  "title": "Hyprland + EndeavourOS",
+  "description": "My very first rice. I combined bunch of config from bunch of people. Even tho I copied and tweaked different things it was very good first experience. It was first time in my life that i didn't sleep for 32 hrs. Enjoyed it alot. And gonna learn and make more because this is real…",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/AdhikariKapil/dotfiles",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/beyonder-hyprland-endeavouros-e0bg1e",
+  "configs": "configs"
+}

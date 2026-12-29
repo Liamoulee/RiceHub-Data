@@ -1,0 +1,156 @@
+-- zwwm for the blxshell session.
+--
+-- Runix runs the "blxshell" session from a copy of this in the Nix store
+-- (ZWWM_CONFIG), with the shaders beside it, so it follows every rebuild.
+-- It never reads or writes ~/.config/zwwm: the plain "zwwm" session is yours
+-- to set up as you like. `blxshell help` lists the shell's commands.
+
+TERMINAL = "@terminal@"
+MOD = "Mod4"
+RADIUS = "20"
+ROUNDING_POWER = "2"
+
+-- The shell: bar, launcher, notifications, wallpaper and lock screen.
+exec-sh-on-startup = ["blxshell"]
+
+-- Applications and windows.
+bind = $MOD, Return, exec, $TERMINAL
+bind = $MOD, Q, killactive, ""
+bind = $MOD, F, togglefloating, ""
+bind = $MOD, M, toggle-fullscreen, ""
+bind = $MOD, Tab, focus, ""
+bind = $MOD, Left, focus, "left"
+bind = $MOD, Right, focus, "right"
+bind = $MOD, Up, focus, "up"
+bind = $MOD, Down, focus, "down"
+bind = $MOD, scrollback, zoomin, ""
+bind = $MOD, scrollforward, zoomout, ""
+bind = $MOD, R, reload, ""
+bind = "Mod4+Shift", Escape, exit, ""
+
+-- blxshell.
+bind = $MOD, Space, exec, "blxshell launcher"
+bind = $MOD, D, exec, "blxshell launcher"
+bind = $MOD, L, exec, "blxshell lock"
+bind = $MOD, P, exec, "blxshell powermenu"
+bind = $MOD, W, exec, "blxshell wallpapers"
+bind = $MOD, S, exec, "blxshell settings"
+bind = $MOD, B, exec, "blxshell sidebar"
+
+-- Media keys: volume and brightness.
+bind = , XF86AudioRaiseVolume, exec, "@wpctl@ set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"
+bind = , XF86AudioLowerVolume, exec, "@wpctl@ set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+bind = , XF86AudioMute, exec, "@wpctl@ set-mute @DEFAULT_AUDIO_SINK@ toggle"
+bind = , XF86AudioMicMute, exec, "@wpctl@ set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+bind = , XF86MonBrightnessUp, exec, "@brightnessctl@ set 5%+"
+bind = , XF86MonBrightnessDown, exec, "@brightnessctl@ set 5%-"
+
+-- Tags, zwwm's workspaces.
+bind = $MOD, "1", tag, "1"
+bind = $MOD, "2", tag, "2"
+bind = $MOD, "3", tag, "3"
+bind = $MOD, "4", tag, "4"
+bind = $MOD, "5", tag, "5"
+bind = $MOD, "6", tag, "6"
+bind = $MOD, "7", tag, "7"
+bind = $MOD, "8", tag, "8"
+bind = $MOD, "9", tag, "9"
+bind = "Mod4+Shift", "1", movetotag, "1"
+bind = "Mod4+Shift", "2", movetotag, "2"
+bind = "Mod4+Shift", "3", movetotag, "3"
+bind = "Mod4+Shift", "4", movetotag, "4"
+bind = "Mod4+Shift", "5", movetotag, "5"
+bind = "Mod4+Shift", "6", movetotag, "6"
+bind = "Mod4+Shift", "7", movetotag, "7"
+bind = "Mod4+Shift", "8", movetotag, "8"
+bind = "Mod4+Shift", "9", movetotag, "9"
+
+-- blxshell draws one full-screen surface. ignore-alpha keeps the desktop
+-- behind its transparent middle sharp instead of blurring all of it.
+layer-rule = {
+   match = { namespace = "blxshell" }
+   set = { blur = true blur-radius = 4 ignore-alpha = 50 }
+}
+
+-- Rounded windows and borders, and soft shadows, from shaders/ beside this file.
+shaders = {
+  glass = {
+    role = "window"
+    source = "shaders/glass.frag"
+    values = {
+      radius = $RADIUS
+      rounding_power = $ROUNDING_POWER
+      blur_radius = 0
+      blur_passes = 0
+      blur_brightness = 100
+      blur_contrast = 100
+      blur_saturation = 100
+      blur_noise = 0
+      glass_width = 0
+      glass_height = 0
+      glass_radius = $RADIUS
+      distortion_depth_per_mille = 250
+      distortion_strength_per_mille = 150
+      chromatic_shift = 5
+      glass_tint_per_mille = 1000
+      client_opacity = 100
+    }
+  }
+  border = {
+    role = "border"
+    source = "shaders/border.frag"
+    values = {
+      width = 2
+      radius = $RADIUS
+      rounding_power = $ROUNDING_POWER
+      gradient_colors = ["#0e0e0d"]
+      focused_gradient_colors = ["#9dd1c5"]
+    }
+  }
+  shadow = {
+    role = "shadow"
+    source = "shaders/shadow.frag"
+    values = {
+      strength = 200
+      size = 20
+      offset_x = 5
+      offset_y = 5
+      rounding_power = $ROUNDING_POWER
+      color = "#0000005a"
+      focused_color = "#0000008c"
+    }
+  }
+}
+
+animations = {
+  enabled = true
+  duration-ms = 320
+  open-duration-ms = 50
+  close-duration-ms = 180
+  move-duration-ms = 280
+  fade-duration-ms = 160
+  tag-duration-ms = 260
+  cubic-bezier = { x1 = 220 y1 = 0 x2 = 300 y2 = 1000 }
+  open-window = true
+  resize = true
+  close = true
+  open-scale-per-mille = 900
+  close-scale-per-mille = 800
+  open-offset-px = 0
+  close-offset-px = 0
+  tag-scale-per-mille = 1000
+  tag-parallax-per-mille = 1000
+  tag-fade-per-mille = 0
+}
+
+layout = {
+  outer-gap = 10
+  inner-gap = 10
+}
+
+environment = {
+  XCURSOR_PATH = "/run/current-system/sw/share/icons"
+  XCURSOR_THEME = "@cursorName@"
+  XCURSOR_SIZE = "@cursorSize@"
+  TERMINAL = $TERMINAL
+}

@@ -1,0 +1,5 @@
+@theme "matugen"
+
+configuration {
+  fuzzy: true;
+}

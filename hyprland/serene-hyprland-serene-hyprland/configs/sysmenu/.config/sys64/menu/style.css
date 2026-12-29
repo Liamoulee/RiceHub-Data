@@ -1,0 +1,53 @@
+@import "colors.css";
+
+#sysmenu .flowbox_recent {
+	border-bottom: 2px solid @primary;
+	padding-bottom: 8px;
+	margin-bottom: 4px;
+}
+
+#sysmenu.fullscreen:not(.dock) {
+	background: alpha(@surface_container_low, 0.9);
+}
+
+#sysmenu.window {
+	border-radius: 0px;
+	border: none;
+	box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+	margin: 10px;
+}
+#sysmenu.window .box_layout_inner {
+	margin: 8px;
+}
+
+#sysmenu.window .flowbox_recent {
+	border-bottom: 2px solid @primary;
+	padding-bottom: 4px;
+}
+
+#sysmenu.dock .revealer_search,
+#sysmenu.dock .box_layout_inner {
+	background: alpha(@surface_container_low, 0.85);
+}
+
+#sysmenu.dock .dock {
+	background: alpha(@surface_container_low, 0.75);
+	border: 2px solid @primary;
+	border-radius: 10px;
+	margin: 10px;
+	box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.25);
+}
+#sysmenu.dock .dock_item {
+	border-radius: 20px;
+	margin: 5px 2px 5px 2px;
+	padding: 5px;
+}
+#sysmenu.dock .dock_item:hover {
+	background: alpha(CurrentColor, 0.1);
+}
+#sysmenu.dock .dock_item:nth-child(1) {
+	margin-left: 5px;
+}
+#sysmenu.dock .dock_item:nth-last-child(1) {
+	margin-right: 5px;
+}

@@ -1,0 +1,94 @@
+@import "colors/colors.css";
+
+* {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+window {
+    border-radius: 29px;
+    background: transparent;
+}
+
+#box {
+	padding: 8px 4px;
+    background: @background;
+    border-radius: 29px;
+    border: 1px solid @border;
+}
+
+button, image {
+	background: none;
+	box-shadow: none;
+}
+
+button {
+    border-radius: 100%;
+    padding: 6px;
+    background: @button-bg;
+    margin: 2px; 
+}
+
+button:hover {
+	background: @button-highlight;
+}
+
+button:focus {
+    background: @button-bg;
+}
+
+button.minimized image {
+    -gtk-icon-effect: dim;
+}
+
+tooltip {
+    border-radius: 15px;
+    background: @background;
+    outline: none;
+    box-shadow: none;
+    border: 1px solid @border;
+}
+
+tooltip label {
+    padding: 2px 10px;
+	font-weight: bold;
+    color: @fg;
+    border: none;
+    outline: none;
+}
+
+menu {
+    border: 1px solid @border;
+    border-radius: 14px;
+    font-weight: 700;
+    background: @menu-bg;
+    color: @fg;
+    padding: 0;
+}
+
+menu > * {
+    padding: 3px 0px;
+    min-width: 5px;
+    border-radius: 6px;
+}
+
+menu > *:last-child {
+    border-radius: 0 0 14px 14px;
+}
+
+menu > *:first-child {
+    border-radius: 14px 14px 0 0;
+}
+
+menu > *:last-child:first-child {
+    border-radius: 14px;
+}
+
+menu > *:hover {
+    background-color: @highlight;
+    color: @fg;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}

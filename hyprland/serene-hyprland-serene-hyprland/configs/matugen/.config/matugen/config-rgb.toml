@@ -1,0 +1,11 @@
+[config]
+prefer = "value"
+
+[config.wallpaper]
+command = "awww"
+arguments = ["img", "--transition-type", "center", "--resize=cut"]
+set = false
+
+[templates.fresh]
+input_path = "fresh.json"
+output_path = "~.dotfiles/fresh/.config/fresh/themes/matugen.json"

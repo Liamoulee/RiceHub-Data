@@ -1,0 +1,24 @@
+# Ghostty template for wallust
+background = #04000F
+foreground = #B2EBFE
+cursor-color = #B08BB9
+selection-background = 
+
+# ANSI colors
+palette = 0=#04000F
+palette = 1=#5B158F
+palette = 2=#822057
+palette = 3=#2A4599
+palette = 4=#1A6984
+palette = 5=#1678B5
+palette = 6=#1A95BD
+palette = 7=#88DBF5
+palette = 8=#5F99AC
+palette = 9=#7A1CBF
+palette = 10=#AE2A74
+palette = 11=#385CCD
+palette = 12=#228CB0
+palette = 13=#1DA0F1
+palette = 14=#22C7FD
+palette = 15=#88DBF5
+

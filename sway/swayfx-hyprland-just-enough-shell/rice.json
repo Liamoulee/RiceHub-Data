@@ -1,0 +1,12 @@
+{
+  "id": "sway-swayfx-hyprland-just-enough-shell-a1518517",
+  "wm": "Sway",
+  "author": "_ORFLEM_",
+  "title": "[SwayFX/Hyprland] Just Enough Shell",
+  "description": "Built for everyday practicality, not trends. Designed fro Desktop PC Based on Quickshell JES have a simple plugin system: just drop a folder with QML, import in shell.qml, and you're good. I've documented the process in the repo.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/ORFLEM/just_enough_shell/tree/main",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/-orflem-swayfx-hyprland-just-enough-shell-d8ec85",
+  "configs": "configs"
+}

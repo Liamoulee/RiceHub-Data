@@ -1,0 +1,15 @@
+{
+"hyprland/workspaces": {
+    "format": "{icon}",
+    "all-outputs": true,
+    "active-only": false,
+    "format-icons": {
+        "active": "󰮯",
+        "default": "󰊠",
+        "urgent": "*"
+    },
+    "persistent-workspaces": {
+        "*": 3
+    }
+}
+}

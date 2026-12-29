@@ -1,0 +1,144 @@
+// This configuration is merged with the default vicinae configuration file, which you can obtain by running the `vicinae config default` command.
+// Every item defined in this file takes precedence over the values defined in the default config or any other imported file.
+//
+// You can make manual edits to this file, however you should keep in mind that this file may be written to by vicinae when a configuration change is made through the GUI.
+// When that happens, any custom comments or formatting will be lost.
+//
+// If you want to maintain a configuration file with your own comments and formatting, you should create a separate file and add it to the 'imports' array.
+//
+// Learn more about configuration at https://docs.vicinae.com/config
+
+{
+   "$schema": "https://vicinae.com/schemas/config.json",
+   "close_on_focus_loss": false,
+   "pop_to_root_on_close": true,
+   "activate_on_single_click": true,
+   "escape_key_behavior": "",
+   "global_shortcuts": {
+      "toggle": ""
+   },
+   "font": {
+      "rendering": "qt",
+      "normal": {
+         "family": "Adwaita Sans"
+      }
+   },
+   "theme": {
+      "dark": {
+         "name": "catppuccin-mocha"
+      }
+   },
+   "launcher_window": {
+      "opacity": 0.7,
+      "client_side_decorations": {
+         "rounding": 16
+      },
+      "compact_mode": {
+         "enabled": false
+      }
+   },
+   "keybinds": {
+      "action.dangerous-remove": "control+shift+D",
+      "action.duplicate": "control+X",
+      "action.remove": "control+D"
+   },
+   "favorites": [
+      "@codingcodax/store.vicinae.omarchy-menu:index",
+      "core:search-emojis",
+      "@csigritz/store.raycast.f1-standings:schedule",
+      "@csigritz/store.raycast.f1-standings:driver",
+      "@csigritz/store.raycast.f1-standings:constructor"
+   ],
+   "providers": {
+      "applications": {
+         "entrypoints": {
+            "OpenWebUI": {
+               "alias": "ai"
+            },
+            "Xenon": {
+               "alias": "xe"
+            },
+            "t3code": {
+               "alias": "t"
+            },
+            "t3code-nightly": {
+               "alias": "t3"
+            }
+         }
+      },
+      "clipboard": {
+         "enabled": false,
+         "preferences": {
+            "monitoring": false,
+            "eraseOnStartup": false,
+            "ignorePasswords": true
+         },
+         "entrypoints": {
+            "clear": {
+               "enabled": true
+            },
+            "clear-history": {
+               "enabled": true
+            },
+            "history": {
+               "enabled": true
+            }
+         }
+      },
+      "shortcuts": {
+         "entrypoints": {
+            "sct-0cba0cc5f8bc": {
+               "alias": "ph"
+            },
+            "sct-2719339ba63f": {
+               "alias": "s"
+            },
+            "sct-2b6b484231db": {
+               "alias": "y"
+            },
+            "sct-2dcd6229f2de": {
+               "alias": "r"
+            },
+            "sct-40ca9a2a1130": {
+               "alias": "dd"
+            },
+            "sct-4517ee47190d": {
+               "alias": "ml"
+            },
+            "sct-49d5e5de35cb": {
+               "alias": "fb"
+            },
+            "sct-5ee76edb6992": {
+               "alias": "wa"
+            },
+            "sct-64540e303656": {
+               "alias": "bs"
+            },
+            "sct-6f356f1c018d": {
+               "alias": "gh"
+            },
+            "sct-73fdfae6bfe8": {
+               "alias": "ig"
+            },
+            "sct-8f7718613cc1": {
+               "alias": "x"
+            },
+            "sct-a0d9aefdf4e3": {
+               "alias": "dm"
+            },
+            "sct-b64f7c7e24e6": {
+               "alias": "sc"
+            },
+            "sct-e13cbf3be065": {
+               "alias": "b"
+            },
+            "sct-f3d7b01d382b": {
+               "alias": "mt"
+            },
+            "sct-ffb76f066bf1": {
+               "alias": "ms"
+            }
+         }
+      }
+   }
+}

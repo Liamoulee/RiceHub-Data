@@ -1,0 +1,169 @@
+/* 
+ * SwayNC - Matugen Template
+ */
+
+:root {
+  /* ============================================
+     BACKGROUND COLORS
+     ============================================ */
+  
+  /* Primary background (main notification bg, control center) */
+  --bg-primary: #111318;
+  
+  /* Secondary background (widgets, alternate sections) */
+  --bg-secondary: #1e1f25;
+  
+  /* Tertiary background (deepest level) */
+  --bg-tertiary: #1a1b20;
+  
+  /* Notification card background */
+  --bg-notification: #111318;
+  
+  /* Hover state background */
+  --bg-hover: #282a2f;
+  
+  /* Active/pressed state background */
+  --bg-active: #33353a;
+  
+  
+  /* ============================================
+     TEXT COLORS
+     ============================================ */
+  
+  /* Primary text (headings, important text) */
+   --text-primary: #f1f1f4;
+  
+  /* Secondary text (body text, descriptions) */
+  --text-secondary: #c4c6d0;
+  
+  /* Tertiary text (less important text) */
+  --text-tertiary: #8e9099;
+  
+  /* Dimmed text (timestamps, subtle info) */
+  --text-dim: #44474f;
+  
+  
+  /* ============================================
+     ACCENT COLORS
+     ============================================ */
+  
+  /* Primary accent (normal priority, toggles, links) */
+  --accent-primary: #adc6ff;
+  
+  /* Secondary accent (low priority, info) */
+  --accent-secondary: #debcdf;
+  
+  /* Success/positive actions */
+  --accent-success: #debcdf;
+  
+  /* Warning/caution */
+  --accent-warning: #bfc6dc;
+  
+  /* Error/critical/destructive actions */
+  --accent-error: #ffb4ab;
+  
+  
+  /* ============================================
+     BORDER COLORS
+     ============================================ */
+  
+  /* Primary border (main borders, separators) */
+  --border-primary: #44474f;
+  
+  /* Secondary border (subtle borders) */
+  --border-secondary: #8e9099;
+  
+  /* Subtle border (barely visible) */
+  --border-subtle: #33353a;
+  
+  
+  /* ============================================
+     SHADOW COLORS
+     ============================================ */
+  
+  /* Standard shadow color */
+  --shadow-color: #000000;
+  
+  /* Stronger shadow for emphasis */
+  --shadow-color-strong: #000000;
+  
+  
+  /* ============================================
+     SURFACE/OVERLAY COLORS
+     ============================================ */
+  
+  /* Overlay surfaces (semi-transparent) */
+  --surface-overlay: #111318;
+  
+  /* Tooltip backgrounds */
+  --surface-tooltip: #282a2f;
+  
+  
+  /* ============================================
+     BUTTON COLORS
+     ============================================ */
+  
+  /* Button background (default state) */
+  --button-bg: #282a2f;
+  
+  /* Button background (hover state) */
+  --button-bg-hover: #33353a;
+  
+  /* Button text color */
+  --button-text: #e2e2e9;
+  
+  
+  /* ============================================
+     CLOSE BUTTON COLORS
+     ============================================ */
+  
+  /* Close button background (default) */
+  --close-button-bg: transparent;
+  
+  /* Close button background (hover) */
+  --close-button-hover: #ffb4ab;
+  
+  /* Close button text/icon color */
+  --close-button-text: #8e9099;
+  
+  
+  /* ============================================
+     SPACING & SIZING
+     ============================================ */
+  
+  /* Border radius for main elements */
+  --border-radius: 8px;
+  
+  /* Border radius for small elements */
+  --border-radius-small: 6px;
+  
+  /* Small spacing */
+  --spacing-small: 8px;
+  
+  /* Medium spacing */
+  --spacing-medium: 12px;
+  
+  /* Large spacing */
+  --spacing-large: 16px;
+  
+  
+  /* ============================================
+     TRANSITIONS
+     ============================================ */
+  
+  /* Fast transitions (hover effects) */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Normal transitions (most animations) */
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   SOURCE COLOR INFO (for reference)
+   ============================================
+   
+   Wallpaper: /home/Grey2/Wallpaper/Bg294.JPG
+   Source Color: #4285f4
+   Mode: dark
+   
+   ============================================ */

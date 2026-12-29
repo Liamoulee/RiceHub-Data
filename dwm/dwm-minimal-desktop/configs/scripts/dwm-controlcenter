@@ -1,0 +1,709 @@
+#!/bin/bash
+# dwm-controlcenter - Control Center for dwm-tudor (SUPER+F1).
+# Without arguments it opens/closes the GTK window (scripts/dwm-controlcenter-ui).
+# The window gets its content from "page <name>" and runs "do <id>".
+# Rows are: id <TAB> label <TAB> detail <TAB> state (on | bad | empty)
+set -euo pipefail
+
+# dwm-controlcenter [section|wallpaper]: open straight on that page (SUPER+/ -> keys, bar buttons ...)
+case "${1:-}" in health|actions|display|input|network|bluetooth|audio|power|appearance|defaults|keys|update|info|wallpaper)
+    export DWM_CC_PAGE="$1"
+    set -- ;;
+esac
+if [ $# -eq 0 ]; then
+    command -v dwm-controlcenter-ui >/dev/null || { notify-send "dwm-controlcenter-ui is not installed"; exit 1; }
+    python3 -c "import gi; gi.require_version('Gtk', '3.0')" 2>/dev/null || { notify-send "Control Center needs python3-gobject and GTK 3"; exit 1; }
+    pkill -u "$(id -u)" -f 'python3? .*dwm-controlcenter-ui' && [ -z "${DWM_CC_PAGE:-}" ] && exit 0
+    exec dwm-controlcenter-ui
+fi
+
+CFG="${XDG_CONFIG_HOME:-$HOME/.config}"
+DWM_TITUS_DIR="$HOME/.local/share/dwm-tudor"
+POLYBAR_DIR="$HOME/.config/polybar"
+ROFI_DIR="$HOME/.config/rofi"
+BG_DIR="$HOME/Pictures/backgrounds"
+PICOM_DISABLED_FILE="$CFG/dwm-tudor/picom-disabled"
+TAG_STYLE_FILE="$CFG/dwm-tudor/tag-style"
+BAR_POSITION_FILE="$CFG/dwm-tudor/bar-position"
+
+# Background services started here belong to the same supervised group as autostart.sh.
+managed_spawn() {
+    if [[ -n "${DWM_AUTOSTART_PGID:-}" ]] && command -v dwm-session-spawn &>/dev/null; then
+        dwm-session-spawn "$@" &
+    else
+        "$@" &
+    fi
+}
+
+managed_kill() {
+    local name="$1"
+    if [[ -n "${DWM_AUTOSTART_PGID:-}" ]]; then
+        pkill -g "$DWM_AUTOSTART_PGID" -x "$name" 2>/dev/null
+    else
+        # Never kill a same-named daemon from XFCE or another desktop session.
+        return 1
+    fi
+}
+
+picom_disabled() {
+    [[ -e "$PICOM_DISABLED_FILE" ]]
+}
+
+picom_running_in_session() {
+    [[ -n "${DWM_AUTOSTART_PGID:-}" ]] &&
+        pgrep -g "$DWM_AUTOSTART_PGID" -x picom >/dev/null 2>&1
+}
+
+require_managed_session() {
+    if [[ -z "${DWM_AUTOSTART_PGID:-}" ]] || ! command -v dwm-session-spawn >/dev/null 2>&1; then
+        notify "Cannot manage Picom" "A managed dwm-tudor session is required; other desktop compositors were left untouched."
+        return 1
+    fi
+    return 0
+}
+
+# ── Terminal detection ───────────────────────────────────
+detect_terminal() {
+    for t in ghostty alacritty kitty st xterm; do
+        if command -v "$t" &>/dev/null; then
+            echo "$t"
+            return
+        fi
+    done
+    echo "xterm"
+}
+
+TERM_CMD="$(detect_terminal)"
+
+spawn_terminal() {
+    case "$TERM_CMD" in
+        ghostty)    ghostty -e "$@" &  ;;
+        alacritty)  alacritty -e "$@" & ;;
+        kitty)      kitty "$@" &        ;;
+        *)          "$TERM_CMD" -e "$@" & ;;
+    esac
+}
+
+spawn_terminal() {
+    case "$TERM_CMD" in
+        kitty) setsid kitty "$@" & ;;
+        *)     setsid "$TERM_CMD" -e "$@" & ;;
+    esac
+}
+
+notify() {
+    if command -v notify-send &>/dev/null; then
+        notify-send -a "DWM Control Center" "$@" 2>/dev/null || true
+    fi
+}
+
+# ── Distro detection (/etc/os-release) ───────────────────
+# Sets DISTRO_FAMILY (arch | debian | fedora | suse | unknown) and DISTRO_NAME.
+# Derivatives are matched through ID_LIKE (Ubuntu, Mint, Manjaro, Rocky...).
+DISTRO_FAMILY="unknown"
+DISTRO_NAME="Unknown"
+
+detect_distro() {
+    local osr="" f id="" like="" pretty="" tok
+    for f in /etc/os-release /usr/lib/os-release; do
+        if [ -r "$f" ]; then osr="$f"; break; fi
+    done
+    if [ -n "$osr" ]; then
+        # Read in subshells so os-release variables don't leak into this script
+        id="$(. "$osr" 2>/dev/null; echo "${ID:-}")" || id=""
+        like="$(. "$osr" 2>/dev/null; echo "${ID_LIKE:-}")" || like=""
+        pretty="$(. "$osr" 2>/dev/null; echo "${PRETTY_NAME:-}")" || pretty=""
+    fi
+    DISTRO_NAME="${pretty:-${id:-Unknown}}"
+    DISTRO_FAMILY="unknown"
+    for tok in $id $like; do
+        case "$tok" in
+            arch|archarm|manjaro|endeavouros|cachyos|garuda|artix)
+                DISTRO_FAMILY="arch"; break ;;
+            debian|ubuntu|linuxmint|pop|raspbian|kali|zorin|elementary|neon)
+                DISTRO_FAMILY="debian"; break ;;
+            opensuse*|suse|sles|sled)
+                DISTRO_FAMILY="suse"; break ;;
+            fedora|rhel|centos|rocky|almalinux|nobara)
+                DISTRO_FAMILY="fedora"; break ;;
+        esac
+    done
+    return 0
+}
+detect_distro
+
+# Installer script that matches the detected distro (empty if unsupported)
+installer_script() {
+    case "$DISTRO_FAMILY" in
+        arch)   echo "install-arch.sh"   ;;
+        debian) echo "install-debian.sh" ;;
+        fedora) echo "install-fedora.sh" ;;
+        suse)   echo "install-opensuse.sh" ;;
+    esac
+    return 0
+}
+
+# Print the dwm-tudor directory (install dir or repo checkout) containing $1
+find_repo_file() {
+    local rel="$1" self dir
+    self="$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")"
+    for dir in "$DWM_TITUS_DIR" "$self/.."; do
+        if [ -f "$dir/$rel" ]; then
+            (cd "$dir" && pwd)
+            return 0
+        fi
+    done
+    return 1
+}
+
+run_installer() {
+    local script dir
+    script="$(installer_script)"
+    if [ -z "$script" ]; then
+        notify "No installer for $DISTRO_NAME" "Supported: Arch, Debian/Ubuntu, Fedora, openSUSE" --urgency=critical
+        return 0
+    fi
+    if ! dir="$(find_repo_file "$script")"; then
+        notify "$script not found" "Clone https://github.com/tudorioan1/dwm-tudor first" --urgency=critical
+        return 0
+    fi
+    spawn_terminal bash -c 'cd "$1" && bash "./$2"; echo; echo "Press Enter to close"; read -r' _ "$dir" "$script"
+}
+
+run_check_deps() {
+    local dir
+    if ! dir="$(find_repo_file "scripts/check-deps.sh")"; then
+        notify "scripts/check-deps.sh not found" --urgency=critical
+        return 0
+    fi
+    spawn_terminal bash -c 'cd "$1" && bash scripts/check-deps.sh; echo; echo "Press Enter to close"; read -r' _ "$dir"
+}
+
+# ═════════════════════════════════════════════════════════
+# HEALTH CHECK MODULE
+# ═════════════════════════════════════════════════════════
+
+row() { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "${3:-}" "${4:-}"; }
+
+health_page() {
+    local pass=0 fail=0 passed_lines=() failed_lines=() l
+    # -- helper: check if a command exists --
+    _cmd() {
+        if command -v "$1" &>/dev/null; then
+            passed_lines+=("$1")
+            pass=$((pass + 1))
+        else
+            failed_lines+=("$1  (missing)")
+            fail=$((fail + 1))
+        fi
+    }
+
+    # -- helpers: record a pass / fail --
+    _ok()  { passed_lines+=("$1"); pass=$((pass + 1)); }
+    _bad() { failed_lines+=("$1"); fail=$((fail + 1)); }
+
+    # -- helper: is a package installed? (uses the detected distro's package manager) --
+    _pkg_installed() {
+        case "$DISTRO_FAMILY" in
+            arch)   pacman -Qi "$1" &>/dev/null ;;
+            debian) [[ "$(dpkg-query -W -f='${Status}' "$1" 2>/dev/null)" == "install ok installed" ]] ;;
+            fedora) rpm -q "$1" &>/dev/null ;;
+            suse)   rpm -q "$1" &>/dev/null || rpm -q --whatprovides "$1" &>/dev/null ;;
+            *)      return 1 ;;
+        esac
+    }
+
+    # -- helper: list all installed package names (one per line) --
+    _list_pkgs() {
+        case "$DISTRO_FAMILY" in
+            arch)   pacman -Qq 2>/dev/null ;;
+            debian) dpkg-query -W -f='${Package}\n' 2>/dev/null ;;
+            fedora|suse) rpm -qa --qf '%{NAME}\n' 2>/dev/null ;;
+        esac
+        return 0
+    }
+
+    # -- helper: package check with per-distro names --
+    #    _dep <arch name> <debian name> <fedora name> [pkg-config module]
+    #    "a|b" = alternative names (first found wins), "-" = not needed on that distro.
+    #    Unknown distro: falls back to the pkg-config module if one is given.
+    _dep() {
+        local arch_n="$1" deb_n="$2" fed_n="$3" pc="${4:-}" names="" alt found="" alts=()
+        case "$DISTRO_FAMILY" in
+            arch)   names="$arch_n" ;;
+            debian) names="$deb_n"  ;;
+            fedora) names="$fed_n"  ;;
+            suse)   # openSUSE: libraries as pkg-config capabilities (resolved by rpm), others by the Fedora name
+                    if [ -n "$pc" ]; then names="pkgconfig($pc)"; else names="$fed_n"; fi ;;
+            *)
+                if [ -n "$pc" ] && command -v pkg-config &>/dev/null; then
+                    if pkg-config --exists "$pc" 2>/dev/null; then
+                        _ok "$pc  (pkg-config)"
+                    else
+                        _bad "$pc  (not found)"
+                    fi
+                fi
+                return 0
+                ;;
+        esac
+        if [ "$names" = "-" ]; then return 0; fi
+        IFS='|' read -ra alts <<<"$names"
+        for alt in "${alts[@]}"; do
+            if _pkg_installed "$alt"; then found="$alt"; break; fi
+        done
+        if [ -n "$found" ]; then
+            _ok "$found"
+        else
+            _bad "${alts[0]}  (not installed)"
+        fi
+        return 0
+    }
+
+    # -- helper: any of several commands satisfies the check --
+    _cmd_any() {
+        local label="$1" c
+        shift
+        for c in "$@"; do
+            if command -v "$c" &>/dev/null; then _ok "$label"; return 0; fi
+        done
+        _bad "$label  (missing)"
+        return 0
+    }
+
+    # -- helper: check if a font is present --
+    _font() {
+        local result
+        result=$(fc-list : family 2>/dev/null || true)
+        local lower="${result,,}"
+        local query="${1,,}"
+        if [[ "$lower" == *"$query"* ]]; then
+            passed_lines+=("$1")
+            pass=$((pass + 1))
+        else
+            failed_lines+=("$1  (not found)")
+            fail=$((fail + 1))
+        fi
+    }
+
+    # -- helper: check if a process is running --
+    _proc() {
+        if pgrep -x "$1" &>/dev/null; then
+            passed_lines+=("$1  (running)")
+            pass=$((pass + 1))
+        else
+            failed_lines+=("$1  (not running)")
+            fail=$((fail + 1))
+        fi
+    }
+
+    # -- helper: check if a file/dir exists --
+    _path() {
+        if [ -e "$1" ]; then
+            passed_lines+=("$1")
+            pass=$((pass + 1))
+        else
+            failed_lines+=("$1  (missing)")
+            fail=$((fail + 1))
+        fi
+    }
+
+    # ── Build dependencies ───────────────────────────────
+    _cmd cc
+    _cmd make
+    #    arch         debian                                     fedora             pkg-config
+    _dep libx11       libx11-dev                                 libX11-devel       x11
+    _dep libxft      libxft-dev                                 libXft-devel       xft
+    _dep libxinerama libxinerama-dev                            libXinerama-devel  xinerama
+    _dep imlib2      libimlib2-dev                              imlib2-devel       imlib2
+    _dep libxcb      libxcb1-dev                                libxcb-devel       xcb
+    _dep freetype2   "libfreetype-dev|libfreetype6-dev"         freetype-devel     freetype2
+    _dep fontconfig  "libfontconfig-dev|libfontconfig1-dev"     fontconfig-devel   fontconfig
+    # Debian splits these out of libx11/libxcb (dwm.c needs Xlib-xcb.h and xcb/res.h)
+    _dep -           libx11-xcb-dev                             -                  x11-xcb
+    _dep -           libxcb-res0-dev                            -                  xcb-res
+    _dep -           libxcb-util-dev                            xcb-util-devel     xcb-util
+
+    # ── Xorg / Xlibre ─────────────────────────────────────
+    # Detect Xlibre by any installed xlibre* package (server, drivers, etc.)
+    local all_pkgs xlibre_pkg="" xorg_pkg=""
+    all_pkgs="$(_list_pkgs)"
+    xlibre_pkg="$(grep -m1 '^xlibre' <<<"$all_pkgs" || true)"
+    case "$DISTRO_FAMILY" in
+        arch)   xorg_pkg="xorg-server" ;;
+        debian) xorg_pkg="xserver-xorg-core" ;;
+        fedora) xorg_pkg="xorg-x11-server-Xorg" ;;
+        suse)   xorg_pkg="xorg-x11-server" ;;
+    esac
+    if [ -n "$xlibre_pkg" ]; then
+        _ok "Xlibre detected ($xlibre_pkg)"
+    elif [ -n "$xorg_pkg" ] && _pkg_installed "$xorg_pkg"; then
+        _ok "$xorg_pkg"
+    elif command -v Xorg &>/dev/null; then
+        _ok "Xorg"
+    else
+        _bad "xorg server or xlibre  (not installed)"
+    fi
+    # X utilities: checked by command so it works the same on every distro
+    # (Arch: xorg-xinit/xrandr/xset/xsetroot · Debian: xinit, x11-xserver-utils · Fedora: xorg-x11-xinit, xrandr, xset, xsetroot)
+    _cmd xinit
+    _cmd xrandr
+    _cmd xset
+    _cmd xsetroot
+
+    # ── Core Runtime ─────────────────────────────────────
+    _cmd rofi
+    _cmd picom
+    _cmd dunst
+    _cmd feh
+    _cmd xprintidle   # needed by dwm-idle (auto sleep)
+    _cmd flameshot
+    _cmd_any dex dex dex-autostart   # Fedora's package ships the binary as dex-autostart
+    _cmd amixer
+    _cmd polybar
+
+    # ── Terminal Emulators ───────────────────────────────
+    local term_ok=0
+    for t in ghostty alacritty kitty st; do
+        if command -v "$t" &>/dev/null; then
+            passed_lines+=("$t")
+            pass=$((pass + 1)); term_ok=$((term_ok + 1))
+        fi
+    done
+    if [ "$term_ok" -eq 0 ]; then
+        failed_lines+=("No supported terminal found")
+        fail=$((fail + 1))
+    fi
+
+    # ── Fonts ────────────────────────────────────────────
+    _font "JetBrainsMono Nerd"
+    _font "Noto Color Emoji"
+
+    # ── Running Services ─────────────────────────────────
+    _proc picom
+    _proc dunst
+    _proc polybar
+    if systemctl is-active --quiet NetworkManager 2>/dev/null; then
+        passed_lines+=("NetworkManager  (active)")
+        pass=$((pass + 1))
+    else
+        failed_lines+=("NetworkManager  (inactive)")
+        fail=$((fail + 1))
+    fi
+
+    # ── Session & Config Files ───────────────────────────
+    _path /usr/share/xsessions/dwm.desktop
+    _path "$HOME/.xinitrc"
+    _path "$POLYBAR_DIR"
+    _path "$ROFI_DIR"
+    _path "$BG_DIR"
+
+    # First row carries machine-readable totals for the richer QML overview.
+    row health:summary "$DISTRO_NAME" "$pass/$((pass + fail)) checks passed" summary
+    if [ "$fail" -gt 0 ]; then
+        row - "Needs attention" "$fail check(s)" header
+        for l in ${failed_lines[@]+"${failed_lines[@]}"}; do row page:fix "$l" "Open suggested fixes" bad; done
+    fi
+    row - "Healthy checks" "$pass passed" header
+    for l in ${passed_lines[@]+"${passed_lines[@]}"}; do row - "$l" "OK"; done
+}
+
+SLEEP_CONF="${XDG_CONFIG_HOME:-$HOME/.config}/dwm-tudor/sleep-minutes"
+SLEEP_DEFAULT=15
+
+get_sleep_minutes() {
+    local v=""
+    if [ -r "$SLEEP_CONF" ]; then v="$(tr -d '[:space:]' < "$SLEEP_CONF" 2>/dev/null)"; fi
+    case "$v" in
+        ''|*[!0-9]*) v="$SLEEP_DEFAULT" ;;
+    esac
+    echo "$v"
+}
+
+# Saves the timeout and makes sure the dwm-idle daemon is running to apply it.
+set_sleep_minutes() {
+    local m="$1"
+    mkdir -p "$(dirname "$SLEEP_CONF")"
+    printf '%s\n' "$m" > "$SLEEP_CONF"
+    if [ "$m" -eq 0 ]; then
+        notify "Auto sleep disabled"
+    elif [ "$m" -eq 1 ]; then
+        notify "Computer will sleep after 1 minute of inactivity"
+    else
+        notify "Computer will sleep after $m minutes of inactivity"
+    fi
+    if [[ -n "${DWM_AUTOSTART_PGID:-}" ]]; then
+        if ! pgrep -g "$DWM_AUTOSTART_PGID" -x dwm-idle &>/dev/null; then
+            command -v dwm-idle &>/dev/null && managed_spawn dwm-idle
+        fi
+    elif ! pgrep -u "$(id -u)" -x dwm-idle &>/dev/null; then
+        if command -v dwm-idle &>/dev/null; then
+            setsid dwm-idle </dev/null >/dev/null 2>&1 &
+            disown
+        else
+            notify "dwm-idle not found: auto sleep will not run" --urgency=critical
+        fi
+    fi
+}
+
+themes_file() {
+    local f="$CFG/dwm-tudor/themes.toml"
+    [ -f "$f" ] || f="$DWM_TITUS_DIR/config/themes.toml"
+    echo "$f"
+}
+
+set_theme() {
+    local f; f="$(themes_file)"
+    awk -v new="$1" '/^\[active\]/{a=1} a && /^theme[[:space:]]*=/{sub(/"[^"]*"/, "\"" new "\""); a=0} {print}' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+    notify "Theme: $1" "Applying..."
+}
+
+mins() { case "$1" in 0) echo Never ;; 1) echo "1 minute" ;; *) echo "$1 minutes" ;; esac ; }
+
+page() {
+    local m cur t f bar_position bar_position_label
+    case "$1" in
+        health) health_page ;;
+        fix)
+            [ -z "$(installer_script)" ] || row installer "Run $(installer_script)" "Install what is missing"
+            row checkdeps "Run check-deps.sh" "Show details" ;;
+        actions)
+            row apps "Applications" "App launcher"
+            row windows "Window Overview" "Switch between open windows"
+            if picom_disabled; then
+                row picom "Restart Picom" "Currently disabled; enable it below first"
+                row compositor "Turn on rounding and animations (Picom)" "Picom is off; enable it now and at next login"
+            else
+                row picom "Restart Picom"
+                row compositor "Turn off rounding and animations (Picom)" "Disable Picom now and on future logins" on
+            fi
+            row dunst "Restart Dunst"
+            row polybar "Restart Polybar"
+            row randomwall "Reload Wallpaper" "Random image from ~/Pictures/backgrounds"
+            row network "Restart NetworkManager" "Asks for your password"
+            row checkdeps "Run Dependency Check"
+            row installer "Install Missing Deps" ;;
+        keys)
+            f="$CFG/dwm-tudor/hotkeys.toml"
+            sed -nE '/^[[:space:]]*\{.*desc=/{s/^[^{]*\{ *(mod="([^"]*)", *)?.*key="([^"]*)", *desc="([^"]*)".*/\2\t\3\t\4/;p}' "$f" |
+                while IFS= read -r t; do
+                    m="${t%%$'\t'*}"; t="${t#*$'\t'}"
+                    row - "${t#*$'\t'}" "${m:+$m+}${t%%$'\t'*}"
+                done ;;
+        appearance)
+            cur="$(awk -F'"' '/^\[active\]/{a=1} a && /^theme[[:space:]]*=/{print $2; exit}' "$(themes_file)")"
+            row page:themes "Select Theme" "Current: $cur"
+            row page:bar "Bar Widgets" "Show or hide polybar items"
+            bar_position="$(cat "$BAR_POSITION_FILE" 2>/dev/null || echo top)"
+            [ "$bar_position" = bottom ] || bar_position=top
+            [ "$bar_position" = bottom ] && bar_position_label="Bottom" || bar_position_label="Top"
+            row page:barpos "Bar Position" "Current: $bar_position_label"
+            tag_style="$(cat "$TAG_STYLE_FILE" 2>/dev/null || echo classic)"
+            [ "$tag_style" = highlighted ] && tag_style="Highlighted · Roman" || tag_style="Original · Classic"
+            row page:tags "Workspace Tags" "Style: $tag_style"
+            row page:clock "Clock Format"
+            row page:cursor "Cursor Theme and Size"
+            row page:icons "Icon Theme"
+            row picker "Wallpaper Picker"
+            row randomwall "Randomize Wallpaper" "Random image from ~/Pictures/backgrounds"
+            row folder "Open Wallpaper Folder"
+            row polycfg "Edit Polybar Config"
+            row gtk "GTK Theme Settings" ;;
+        tags)
+            tag_style="$(cat "$TAG_STYLE_FILE" 2>/dev/null || echo classic)"
+            [ "$tag_style" = highlighted ] || tag_style=classic
+            if [ "$tag_style" = highlighted ]; then
+                row tagstyle:highlighted "Highlighted · Roman" "Screenshot style: active tag gets a subtle background and accent underline" on
+                row tagstyle:classic "Original · Classic" "Project default: active numeral uses the accent color without a background"
+            else
+                row tagstyle:highlighted "Highlighted · Roman" "Screenshot style: active tag gets a subtle background and accent underline"
+                row tagstyle:classic "Original · Classic" "Project default: active numeral uses the accent color without a background" on
+            fi ;;
+        barpos)
+            bar_position="$(cat "$BAR_POSITION_FILE" 2>/dev/null || echo top)"
+            [ "$bar_position" = bottom ] || bar_position=top
+            if [ "$bar_position" = top ]; then
+                row barpos:top "Top of the screen" "Polybar stays at the top; DWM reserves space below it." on
+                row barpos:bottom "Bottom of the screen" "Polybar stays at the bottom; DWM reserves space above it."
+            else
+                row barpos:top "Top of the screen" "Polybar stays at the top; DWM reserves space below it."
+                row barpos:bottom "Bottom of the screen" "Polybar stays at the bottom; DWM reserves space above it." on
+            fi ;;
+        bar)
+            for t in "pulseaudio:Volume" "cpu:CPU" "memory:Memory" "temperature:CPU Temperature" "keyboard:Keyboard Layout" "controlcenter:Control Center Icon" "seconds:Show Seconds"; do
+                if grep -qx "${t%%:*}" "$CFG/dwm-tudor/bar-hidden" 2>/dev/null; then row "bar:${t%%:*}" "${t#*:}" "Hidden"
+                else row "bar:${t%%:*}" "${t#*:}" "Shown" on; fi
+            done ;;
+        themes)
+            f="$(themes_file)"
+            # name, active flag, then the theme's bar background, text and accent for the swatches
+            awk -F'"' '
+                /^\[/ { active = /^\[active\]/; name = ""; if (/^\[theme\./) { name = $0; sub(/^\[theme\./, "", name); sub(/\].*/, "", name); names[++n] = name } }
+                active && /^theme[[:space:]]*=/ { cur = $2 }
+                name != "" && /^polybar_(bg|fg|accent)[[:space:]]*=/ { k = $0; sub(/[[:space:]]*=.*/, "", k); c[name, k] = $2 }
+                END { for (i = 1; i <= n; i++) { t = names[i]
+                    printf "theme:%s\t%s\t%s\t%s\t%s,%s,%s\n", t, t, (t == cur ? "Active" : ""), (t == cur ? "on" : ""), c[t,"polybar_bg"], c[t,"polybar_fg"], c[t,"polybar_accent"] } }
+            ' "$f" ;;
+        power)
+            t="$(get_sleep_minutes)"
+            row page:sleep "Sleep Timer" "$(mins "$t")"
+            row page:screen "Turn Screen Off" "$(mins "$(cat "$CFG/dwm-tudor/screen-minutes" 2>/dev/null || echo 0)")"
+            row page:lock "Auto Lock" "$(mins "$(cat "$CFG/dwm-tudor/lock-minutes" 2>/dev/null || echo 0)")"
+            if command -v powerprofilesctl >/dev/null; then
+                cur="$(powerprofilesctl get 2>/dev/null || true)"
+                for m in power-saver balanced performance; do
+                    powerprofilesctl list 2>/dev/null | grep -q "$m:" || continue
+                    if [ "$m" = "$cur" ]; then row "profile:$m" "Profile: $m" "Active" on; else row "profile:$m" "Profile: $m"; fi
+                done
+            fi
+            row powermenu "Power Menu" "Shut down, reboot, lock, suspend, log out" ;;
+        screen|lock)
+            cur="$(cat "$CFG/dwm-tudor/$1-minutes" 2>/dev/null || echo 0)"
+            for m in 1 5 10 15 30 60 0; do
+                if [ "$m" = "$cur" ]; then row "$1:$m" "$(mins "$m")" "Selected" on; else row "$1:$m" "$(mins "$m")"; fi
+            done ;;
+        sleep)
+            cur="$(get_sleep_minutes)"
+            for m in 1 5 10 15 30 60 0; do
+                t="$m minutes"; [ "$m" != 1 ] || t="1 minute"; [ "$m" != 0 ] || t="Never"
+                if [ "$m" = "$cur" ]; then row "sleep:$m" "$t" "Selected" on; else row "sleep:$m" "$t"; fi
+            done ;;
+        info)
+            row - "DWM" "$(dwm -v 2>&1 | head -1 || true)"
+            row - "Kernel" "$(uname -sr)"
+            row - "Host" "$(uname -n)"
+            row - "Uptime" "$(uptime -p 2>/dev/null | sed 's/up //' || true)"
+            row - "Terminal" "$TERM_CMD"
+            row - "Compositor" "$(pgrep -x picom >/dev/null && echo 'picom (active)' || echo none)"
+            row - "Audio" "$(pgrep -x pipewire >/dev/null && echo PipeWire || { pgrep -x pulseaudio >/dev/null && echo PulseAudio || echo unknown; })"
+            row - "Wallpaper" "$(basename "$(grep -oP "(?<=').*(?=')" "$HOME/.fehbg" 2>/dev/null | tail -1 || echo unknown)")"
+            row - "Monitors" "$(xrandr --query 2>/dev/null | grep -c ' connected' || true)" ;;
+        defaults) dwm-defaultapps list ;;
+        input|network|bluetooth|audio|clock|cursor|icons|scale) dwm-settings page "$1" ;;
+        display|out:*|res:*|rate:*|pos:*) dwm-display page "$1" ;;
+        apps:*)   dwm-defaultapps apps "${1#apps:}" ;;
+    esac
+}
+
+start_picom() {
+    local i
+    picom_disabled && return 1
+    require_managed_session || return 1
+    command -v picom >/dev/null 2>&1 || { notify "Picom is not installed"; return 1; }
+    managed_spawn picom --config "$CFG/picom/picom.conf"
+    # Wait until the compositor has actually appeared in the DWM service group.
+    for i in {1..30}; do
+        picom_running_in_session && return 0
+        sleep 0.1
+    done
+    notify "Picom did not start" "Check the Picom configuration or system log."
+    return 1
+}
+
+toggle_picom_effects() {
+    local tmp
+    require_managed_session || return 1
+    mkdir -p "${PICOM_DISABLED_FILE%/*}" || return 1
+
+    if picom_disabled; then
+        # Remove the persistent opt-out first, then start Picom inside the
+        # existing DWM-owned process group so it is still cleaned up at logout.
+        rm -f "$PICOM_DISABLED_FILE" || return 1
+        if ! start_picom; then
+            : > "$PICOM_DISABLED_FILE"
+            notify "Could not enable Picom" "The disabled preference was kept."
+            return 1
+        fi
+        notify "Rounding and animations enabled" "Picom is running and will start automatically next login."
+    else
+        # The marker is checked by autostart.sh and resume-hook.sh, so Picom
+        # stays off now, after resume, and on every future DWM login.
+        tmp="${PICOM_DISABLED_FILE}.tmp.$$"
+        printf 'disabled\n' > "$tmp" && mv -f "$tmp" "$PICOM_DISABLED_FILE" || { rm -f "$tmp"; return 1; }
+        if picom_running_in_session; then
+            managed_kill picom || true
+            for _ in {1..20}; do
+                picom_running_in_session || break
+                sleep 0.1
+            done
+            # A compositor that ignores SIGTERM must not leak into another desktop.
+            if picom_running_in_session; then
+                pkill -KILL -g "$DWM_AUTOSTART_PGID" -x picom 2>/dev/null || true
+            fi
+        fi
+        notify "Rounding and animations disabled" "Picom was stopped and removed from DWM autostart."
+    fi
+}
+
+act() {
+    local position tmp
+    case "$1" in
+        apps)       setsid rofi -show drun & ;;
+        windows)    setsid rofi -show window & ;;
+        bar:*)
+            f="$CFG/dwm-tudor/bar-hidden"; t="${1#bar:}"
+            mkdir -p "${f%/*}"; touch "$f"
+            if grep -qx "$t" "$f"; then sed -i "/^$t\$/d" "$f"; else echo "$t" >> "$f"; fi
+            managed_spawn "$POLYBAR_DIR/launch.sh" ;;
+        picom)      if picom_disabled; then notify "Picom is disabled" "Turn it back on in Quick Actions first";
+                    elif require_managed_session; then managed_kill picom || true; sleep 0.3; start_picom && notify "Picom restarted"; fi ;;
+        dunst)      managed_kill dunst || true; sleep 0.3; managed_spawn dunst; sleep 0.3; notify "Dunst restarted" ;;
+        polybar)    managed_spawn "$POLYBAR_DIR/launch.sh" ;;
+        compositor) toggle_picom_effects ;;
+        barpos:*)
+            position="${1#barpos:}"
+            case "$position" in top|bottom) ;; *) exit 2 ;; esac
+            mkdir -p "${BAR_POSITION_FILE%/*}"
+            tmp="${BAR_POSITION_FILE}.tmp.$$"
+            printf '%s\n' "$position" > "$tmp" && mv -f "$tmp" "$BAR_POSITION_FILE" || { rm -f "$tmp"; exit 1; }
+            # SIGUSR2 makes DWM recalculate the usable area before Polybar is relaunched.
+            pkill -USR2 -u "$(id -u)" -x dwm 2>/dev/null || true
+            managed_spawn "$POLYBAR_DIR/launch.sh"
+            if [ "$position" = bottom ]; then
+                notify "Bar moved to bottom" "DWM now reserves the bottom edge for Polybar."
+            else
+                notify "Bar moved to top" "DWM now reserves the top edge for Polybar."
+            fi ;;
+        tagstyle:*)
+            style="${1#tagstyle:}"
+            case "$style" in highlighted|classic) ;; *) exit 2 ;; esac
+            mkdir -p "${TAG_STYLE_FILE%/*}"
+            tmp="${TAG_STYLE_FILE}.tmp.$$"
+            printf '%s\n' "$style" > "$tmp" && mv -f "$tmp" "$TAG_STYLE_FILE" || { rm -f "$tmp"; exit 1; }
+            managed_spawn "$POLYBAR_DIR/launch.sh"
+            if [ "$style" = highlighted ]; then
+                notify "Workspace tags updated" "Roman numerals with highlighted active tag."
+            else
+                notify "Workspace tags updated" "Classic dwm-tudor tag appearance restored."
+            fi ;;
+        randomwall) pick="$(find "$BG_DIR" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.bmp' \) 2>/dev/null | shuf -n 1)"
+                    if [ -n "$pick" ] && feh --bg-fill "$pick"; then notify "Wallpaper changed" "$(basename "$pick")"
+                    else notify "No wallpaper set" "No images found in ~/Pictures/backgrounds"; fi ;;
+        network)    spawn_terminal bash -c "sudo systemctl restart NetworkManager && echo 'NetworkManager restarted'; sleep 2" ;;
+        checkdeps)  run_check_deps ;;
+        installer)  run_installer ;;
+        picker)     setsid dwm-wallpaper-picker & ;;
+        folder)     setsid xdg-open "$BG_DIR" & ;;
+        polycfg)    setsid xdg-open "$POLYBAR_DIR/themes/minimal/config.ini" & ;;
+        gtk)        if command -v nwg-look >/dev/null; then setsid nwg-look & else notify "nwg-look is not installed"; fi ;;
+        set:*|wifi:*|join:*|bt*|pa:*|nmedit|blueman|pavu) dwm-settings do "$1" ;;
+        disp:*)     dwm-display do "${1#disp:}" ;;
+        theme:*)    set_theme "${1#theme:}" ;;
+        screen:*|lock:*)
+            mkdir -p "$CFG/dwm-tudor"; echo "${1#*:}" > "$CFG/dwm-tudor/${1%%:*}-minutes"
+            if [[ -n "${DWM_AUTOSTART_PGID:-}" ]]; then
+                pgrep -g "$DWM_AUTOSTART_PGID" -x dwm-idle >/dev/null || managed_spawn dwm-idle
+            else
+                pgrep -u "$(id -u)" -x dwm-idle >/dev/null || setsid dwm-idle &
+            fi ;;
+        profile:*)  powerprofilesctl set "${1#profile:}" ;;
+        powermenu)  managed_spawn "$CFG/rofi/powermenu.sh" ;;
+        sleep:*)    set_sleep_minutes "${1#sleep:}" ;;
+        app:*)      IFS=: read -r _ cat id <<<"$1"; dwm-defaultapps set "$cat" "$id" ;;
+    esac
+}
+
+case "$1" in
+    page) page "$2" ;;
+    do)   act "$2" </dev/null >/dev/null 2>&1 ;;
+    *)    echo "usage: dwm-controlcenter [page NAME | do ID]" >&2; exit 2 ;;
+esac

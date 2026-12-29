@@ -1,0 +1,21 @@
+/* gruvbox-light: generated from [theme.gruvbox-light] in themes.toml */
+* {
+    bg0: #FBF1C7;
+    bg1: #BDAE93;
+    fg0: #3C3836;
+    fg1: #7F7969;
+    red: #CC241D;
+    red-trans: #CC241D15;
+    green: #98971A;
+    green-trans: #98971A15;
+    yellow: #D79921;
+    yellow-trans: #D7992115;
+    blue: #458588;
+    blue-trans: #45858815;
+    purple: #B16286;
+    purple-trans: #B1628615;
+    aqua: #689D6A;
+    aqua-trans: #689D6A15;
+    accent: #D79921;
+    accent-trans: #D7992115;
+}

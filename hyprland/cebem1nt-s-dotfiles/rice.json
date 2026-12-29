@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-cebem1nt-s-dotfiles-4b3b0a1d",
+  "wm": "Hyprland",
+  "author": "cebem1nt",
+  "title": "cebem1nt's dotfiles",
+  "description": "Modular, well documented hyprland dotfiles built with classic rofi, swaync and waybar. Also incudes a light & dark theme, a collection of wallpapers and scripts.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/cebem1nt/dotfiles",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/cebem1nt-cebem1nt-s-dotfiles-09tvzm",
+  "configs": "configs"
+}

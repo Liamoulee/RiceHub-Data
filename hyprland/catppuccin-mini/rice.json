@@ -1,0 +1,11 @@
+{
+  "id": "hyprland-catppuccin-mini-9c6a998e",
+  "wm": "Hyprland",
+  "author": "ijadux2",
+  "title": "Catppuccin_mini",
+  "description": "Minimal setup",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/ijadux2/Dotfiles",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/ijadux2-catppuccin-mini-814eff"
+}

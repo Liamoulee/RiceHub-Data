@@ -1,0 +1,210 @@
+
+@moz-document url-prefix("about:")
+{
+    :root
+    {
+        --color-accent-primary: #9768b6 !important;
+    }
+}
+
+@-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing")
+{
+    .search-wrapper, #newtab-search-container, .search-inner-wrapper
+    {
+        display: none !important;
+    }
+
+    body
+    {
+        background-color: #0c1315 !important;
+    }
+}
+
+@-moz-document url-prefix("https://discord.com")
+{
+    discordCss
+}
+
+@-moz-document domain("github.com")
+{
+    *
+    {
+        --bgColor-default: #0c1315 !important;
+        --bgColor-inset: #0c1315 !important;
+        --bgColor-muted: #0c1315 !important;
+        --bgColor-danger-muted: #f085331d !important;
+        --bgColor-accent-emphasis: #9768b6 !important;
+        --bgColor-emphasis: #412853 !important;
+        --fgColor-default: #ece3d5 !important;
+        --fgColor-muted: #ece3d4 !important;
+        --fgColor-accent: #bc9ed0 !important;
+        --fgColor-success: #9fd356 !important;
+        --fgColor-danger: #d07271 !important;
+        --button-default-bgColor-rest: #412853 !important;
+        --button-default-bgColor-hover: #9768b5 !important;
+        --button-default-bgColor-active: #9768b6 !important;
+        --button-primary-bgColor-rest: #659226 !important;
+        --button-primary-bgColor-hover: #9fd356 !important;
+        --button-inactive-bgColor: #0c1315 !important;
+        --button-inactive-fgColor: #cfb793 !important;
+        --contribution-default-bgColor-0: #0c1315 !important;
+        --contribution-default-bgColor-1: #412853 !important;
+        --contribution-default-bgColor-2: #9768b5 !important;
+        --contribution-default-bgColor-3: #9768b6 !important;
+        --contribution-default-bgColor-4: #bc9ed0 !important;
+        --bgColor-danger-emphasis: #d07271 !important;
+        --bgColor-success-emphasis: #9fd356 !important;
+        --bgColor-done-emphasis: #9768b6 !important;
+        --overlay-bgColor: #0c1315 !important;
+        --control-bgColor-active: #9768b5 !important;
+        --fontStack-sansSerif: "MonaspiceAr Nerd Font Mono", monospace;
+        --fontStack-monospace: "MonaspiceAr Nerd Font Mono", monospace;
+        --underlineNav-borderColor-active: #9768b6 !important;
+        --control-transparent-bgColor-hover: #412853 !important;
+        --bgColor-neutral-muted: #412853 !important;
+        --prettylights-syntax-markup-heading: #00ffff !important;
+        --prettylights-syntax-string: #cfb793 !important;
+        --prettylights-syntax-keyword: #bc9ed0 !important;
+        --prettylights-syntax-entity: #ff00ff !important;
+        --prettylights-syntax-entityTag: #9fd356 !important;
+        --prettylights-syntax-comment: #ff00ff !important;
+        --diffBlob-additionNum-bgColor: #9fd35673 !important;
+        --diffBlob-deletionNum-bgColor: #f085334d !important;
+
+    }
+
+    .Progress-item
+    {
+        background-color: #9768b6 !important;
+    }
+}
+
+@-moz-document domain("mail.proton.me")
+{
+    *
+    {
+        --background-norm: #0c1315 !important;
+        --background-weak: #412853 !important;
+        --text-norm: #ece3d5 !important;
+        --text-weak: #ece3d4 !important;
+        --interaction-norm: #9768b5 !important;
+        --interaction-norm-major-1: #9768b6 !important;
+        --interaction-norm-major-2: #9768b6 !important;
+        --optional-background-lowered: #0c1315 !important;
+        --border-weak: #0c1315 !important;
+        --setting-font-family: "MonaspiceAr Nerd Font Mono";
+        --optional-font-family: monospace;
+    }
+
+    .bg-promotion
+    {
+        display: none !important;
+    }
+}
+
+@-moz-document domain("reddit.com")
+{
+    *
+    {
+        --color-neutral-background: #0c1315 !important;
+        --color-neutral-background-strong: #412853 !important;
+        --color-neutral-background-weak: #0c1315 !important;
+        --color-neutral-background-hover: #412853 !important;
+        --color-neutral-background-selected: #412853 !important;
+        --color-neutral-background-strong-hover: #9768b5 !important;
+        --color-neutral-background-highlighted-strong: #412853 !important;
+        --color-neutral-content: #ece3d5 !important;
+        --color-neutral-content-weak: #cfb793 !important;
+        --color-neutral-content-strong: #ece3d5 !important;
+        --color-button-secondary-background: #412853 !important;
+        --color-button-secondary-background-focus: #412853 !important;
+        --color-button-secondary-background-activated: #9768b5 !important;
+        --color-button-secondary-background-hover: #9768b5 !important;
+        --color-button-secondary-text: #ece3d5 !important;
+        --color-button-secondary-text-activated: #ece3d5 !important;
+        --color-primary-background: #ece3d5 !important;
+        --color-primary-background-highlighted: #cfb793 !important;
+        --color-secondary-weak: #cfb793 !important;
+        --color-secondary-background: #412853 !important;
+        --color-secondary-background-hover: #412853 !important;
+        --color-secondary-background-activated: #412853 !important;
+        --color-secondary-background-selected: #412853 !important;
+        --color-secondary-plain: #ece3d5 !important;
+        --color-secondary-plain-weak: #cfb793 !important;
+        --color-a-default: #bc9ed0 !important;
+        --color-a-visited: #bc9ed0 !important;
+        --color-a-hover: #9768b6 !important;
+        --color-ui-canvas: #412853 !important;
+        --color-scrim-background: #0c131599 !important;
+        --color-scrim-background-strong: #0c1315cc !important;
+        --color-upvote-background: #d07271 !important;
+        --color-upvote-background-hover: #f08533 !important;
+        --color-upvote-plain-weaker: #d07271 !important;
+        --color-downvote-background: #9fd356 !important;
+        --color-downvote-plain-weaker: #9fd356 !important;
+        --color-downvote-background-hover: #659226 !important;
+        --color-online: #9fd356 !important;
+        --color-success-content: #9fd356 !important;
+
+    }
+
+    /*.shreddit-post-container *, shreddit-post-share-button, span[slot="repost-button"]
+    {
+        --button-border-color: #ff00ff !important;
+        --button-border-width: 0.5px !important;
+    }*/
+
+    games-section-badge-controller, 
+    #subreddit_typeahead_section ~ search-telemetry-tracker,
+    #subreddit_typeahead_section,
+    #section_0_pipeline_1_trending_query,
+    #section_0_pipeline_1_trending_query ~ li
+    {
+        display: none !important;
+    }
+
+    body, p, div, span, a
+    {
+        font-family: "MonaspiceAr Nerd Font Mono", monospace !important;
+        font-size: 15px !important;
+        /*background-color: #412853 !important;
+        color: #ece3d5 !important;*/
+    }
+}
+
+:root
+{
+    --theme-code-font-size: 14px !important;
+    --theme-body-font-size: 13px !important;
+    --theme-highlight-keyword: #bc9ed0 !important;
+    --theme-highlight-blue: #6ba1db !important;
+    --theme-highlight-green: #9fd356 !important;
+    --theme-highlight-red: #d07271 !important;
+    --theme-highlight-purple: #bc9ed0 !important;
+    --console-warning-color: #e0de4b !important;
+    --console-error-color: #d07271 !important;
+    --theme-icon-warning-color: #e0de4b !important;
+    --theme-icon-error-color: #d07271 !important;
+    --theme-toolbar-color: #cfb793 !important;
+    --theme-toolbar-selected-color: #ece3d5 !important;
+    --theme-splitter-color: #245b97 !important;
+    --markup-hidden-tag-color: #cfb793 !important;
+    --markup-hidden-attr-color: #ece3d5 !important;
+    --theme-selection-color: #ece3d5 !important;
+    --theme-selection-background: #9768b6 !important;
+    --theme-icon-dimmed-color: #cfb793 !important;
+    --theme-body-color: #ece3d5 !important;
+    --theme-text-color-inactive: #cfb793 !important;
+    --theme-toolbar-background: #0c1315 !important;
+    --theme-tab-toolbar-background: #0c1315 !important;
+    --theme-sidebar-background: #0c1315 !important;
+    --theme-body-background: #0c1315 !important;
+    --theme-comment: #9768b6 !important;
+}
+
+.devtools-monospace,
+.CodeMirror,
+.prism
+{
+    font-family: "MonaspiceAr Nerd Font Mono", monospace !important;
+}

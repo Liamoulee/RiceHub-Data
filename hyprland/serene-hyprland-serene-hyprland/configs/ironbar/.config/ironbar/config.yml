@@ -1,0 +1,50 @@
+monitors:
+  eDP-1:
+    position: "top"
+    margin.top: 5
+    margin.bottom: 5
+    margin.left: 10
+    margin.right: 10
+    height: 24
+    icon_theme: Breeze
+    start:
+      - type: workspaces
+        all_monitors: true
+        favorites:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+        name_map:
+          1: " "
+          2: " "
+          3: " " 
+          4: " " 
+        hidden: ["special:scratchpad"]
+    center:
+      - type: music
+        player_type: mpris
+    end:
+      - type: tray
+      - type: battery
+      - type: volume
+      - type: keyboard
+        show_scroll: false
+        show_caps: true
+        show_num: true
+        icon_size: 22
+        icons:
+          caps_on: " 󰪛 "
+          num_on: " 󰎤 "
+          layout_map:
+            "English (US)": 🇺🇸
+            Russian: 🇷🇺
+      - type: clock
+        format: "%H:%M"
+      - type: notifications
+      - type: custom
+        bar:
+          - type: button
+            class: wlogout
+            label: "⏻"
+            on_click: "!wlogout -b 2"

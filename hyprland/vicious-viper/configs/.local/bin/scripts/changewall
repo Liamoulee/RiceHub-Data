@@ -1,0 +1,83 @@
+#!/bin/bash
+
+# ── Required Environment Variables ────────────────────────────────────────────
+# DIR                  Directory containing wallpapers
+# HYPR_WALL_DIR        Directory for hyprpaper wallpaper symlink
+# HYPRPAPER_CONF       Path to hyprpaper.conf
+# LAST_WALL            Path to last wallpaper cache file
+# TRANSITION_TYPE      awww transition type (e.g., "random")
+# TRANSITION_FPS       awww transition FPS (e.g., 60)
+# TRANSITION_DURATION  awww transition duration in seconds (e.g., 0.4)
+# TRANSITION_POS       awww transition position (e.g., "center")
+
+# ── Defaults ──────────────────────────────────────────────────────────────────
+DIR="${DIR:-$HOME/Pictures/Wallpapers}"
+HYPR_WALL_DIR="${HYPR_WALL_DIR:-$HOME/.config/hypr/wallpaper}"
+HYPRPAPER_CONF="${HYPRPAPER_CONF:-$HOME/.config/hypr/hyprpaper.conf}"
+LAST_WALL="${LAST_WALL:-$HOME/.cache/last-wallpaper}"
+TRANSITION_TYPE="${TRANSITION_TYPE:-random}"
+TRANSITION_FPS="${TRANSITION_FPS:-60}"
+TRANSITION_DURATION="${TRANSITION_DURATION:-0.4}"
+TRANSITION_POS="${TRANSITION_POS:-center}"
+
+# ── Helpers ───────────────────────────────────────────────────────────────────
+
+die()     { notify-send -u critical -i dialog-error "changewall" "$1"; exit 1; }
+success() { notify-send -i image "changewall" "$1"; }
+
+# ── Preflight Checks ──────────────────────────────────────────────────────────
+
+command -v hyprwat     &>/dev/null || die "hyprwat is not installed."
+command -v awww        &>/dev/null || die "awww is not installed."
+command -v matugen     &>/dev/null || die "matugen is not installed."
+command -v notify-send &>/dev/null || die "libnotify is not installed."
+
+awww query             &>/dev/null || die "awww daemon is not running."
+[[ -d "$DIR" ]]                    || die "Wallpaper directory not found: $DIR"
+
+# ── Launch Hyprwat ────────────────────────────────────────────────────────────
+
+wallpaper=$(hyprwat --wallpaper "$DIR" || true)
+
+[[ -z "$wallpaper" ]] && exit 0
+[[ ! -f "$wallpaper" ]] && die "Could not resolve: $wallpaper"
+
+# ── Copy to Hyprpaper Directory ───────────────────────────────────────────────
+
+ext="${wallpaper##*.}"
+HYPR_WALL="$HYPR_WALL_DIR/current.$ext"
+
+rm -f "$HYPR_WALL_DIR"/current.*
+ln -sf "$wallpaper" "$HYPR_WALL"
+
+cat > "$HYPRPAPER_CONF" <<EOF
+preload = $HYPR_WALL
+wallpaper = ,$HYPR_WALL
+EOF
+
+# Reload hyprpaper live if running
+if pgrep -x hyprpaper &>/dev/null; then
+    hyprctl hyprpaper preload "$HYPR_WALL"
+    hyprctl hyprpaper wallpaper ",$HYPR_WALL"
+fi
+
+
+# ── Apply via awww ────────────────────────────────────────────────────────────
+
+awww img "$wallpaper" \
+    --transition-type     "$TRANSITION_TYPE" \
+    --transition-fps      "$TRANSITION_FPS" \
+    --transition-duration "$TRANSITION_DURATION" \
+    --transition-step     120 \
+    --transition-pos      "$TRANSITION_POS"
+
+mkdir -p "$(dirname "$LAST_WALL")"
+echo "$wallpaper" > "$LAST_WALL"
+
+# ── Generate colors with Matugen ──────────────────────────────────────────────
+
+{
+    matugen image "$wallpaper" -m dark -t scheme-vibrant \
+        --contrast 1.0 --source-color-index 0 \
+    && success "Applied: $(basename "$wallpaper")"
+} &

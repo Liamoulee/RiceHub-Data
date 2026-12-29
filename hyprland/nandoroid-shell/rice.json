@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-nandoroid-shell-696448b3",
+  "wm": "Hyprland",
+  "author": "na-ive",
+  "title": "NAnDoroid-shell",
+  "description": "quickshell based hyprland shell, Android custom ROM inspired.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/na-ive/nandoroid-shell",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/na-ive-nandoroid-shell-1ktcwi",
+  "configs": "configs"
+}

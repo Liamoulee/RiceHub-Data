@@ -1,0 +1,10 @@
+#temporary
+*~
+*.swp
+temp-*
+
+result
+*.qcow2
+
+personal.nix
+TODO.md

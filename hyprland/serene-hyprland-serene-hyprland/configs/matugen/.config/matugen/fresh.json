@@ -1,0 +1,14 @@
+{
+    "name": "matugen",
+    "editor": {
+        "bg": [{{colors.surface_container_low.default.red}}, {{colors.surface_container_low.default.green}}, {{colors.surface_container_low.default.blue}}],
+        "fg": [{{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}],
+        "cursor": [{{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}],
+        "selection_bg": [{{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}]
+    },
+    "syntax": {
+        "keyword": [{{colors.primary_container.default.red}}, {{colors.primary_container.default.green}}, {{colors.primary_container.default.blue}}],
+        "string": [{{colors.on_tertiary.default.red}}, {{colors.on_tertiary.default.green}}, {{colors.on_tertiary.default.blue}}],
+        "comment": [{{colors.on_surface_variant.default.red}}, {{colors.on_surface_variant.default.green}}, {{colors.on_surface.default.blue}}]
+    }
+}

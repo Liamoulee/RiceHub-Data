@@ -1,0 +1,9 @@
+{
+  "custom/packageAur": {
+    "exec": "~/.config/waybar/Scripts/System/packageAur.sh",
+    "return-type": "json",
+    "interval": 1200,
+    "format": "󰣇 {}",
+    "tooltip": true
+  }
+}

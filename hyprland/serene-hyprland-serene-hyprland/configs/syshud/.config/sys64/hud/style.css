@@ -1,0 +1,61 @@
+@import "colors.css";
+
+#syshud {
+	background: transparent;
+}
+
+#syshud .box_layout {
+	background: @surface_container_low;
+	border-radius: 10px;
+	border: 2px solid @primary;
+	margin: 10px;
+}
+
+#syshud scale {
+	margin: 0px;
+	padding: 0px;
+}
+#syshud label {
+	color: alpha(@on_surface, 0.5);
+}
+
+/* Scale */
+#syshud scale {
+	padding: 0px;
+	min-height: 5px;
+	min-width: 5px;
+}
+#syshud scale trough {
+	border-radius: 3px;
+	background: alpha(currentColor, 0.1);
+	min-height: 5px;
+	min-width: 5px;
+	padding: 0px;
+}
+#syshud scale.horizontal highlight {
+	border-radius: 3px;
+	min-height: 5px;
+	min-width: 5px;
+	background: alpha(@on_surface, 0.75);
+	margin: 0px;
+}
+#syshud scale slider {
+	margin: 0px;
+	background: transparent;
+	min-height: 5px;
+	min-width: 5px;
+	box-shadow: none;
+	padding: 0px;
+}
+
+/* Levels */
+#syshud .muted {
+}
+#syshud .low {
+}
+#syshud .medium {
+}
+#syshud .high {
+}
+
+

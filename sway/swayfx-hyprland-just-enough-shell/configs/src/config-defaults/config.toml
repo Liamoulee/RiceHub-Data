@@ -1,0 +1,68 @@
+# JES Config v2 defaults. Edit with jes-cli editConf.
+# initConf never replaces an existing config. Read-only examples: jes-cli configRef.
+
+[window-manager]
+name = "auto"
+type = "auto"
+logout-command = []
+
+[bar]
+position = "top"
+height = 30
+mini = false
+mini-size = 1920
+auto-workspaces = false
+show-workspaces = 5
+max-workspaces = 10
+jwindow-button = false
+cava = true
+cava-type = "stereospec"
+nano-player = false
+nano-player-size = 200
+date-format = "dd.MM.yyyy"
+
+[spectralium]
+font-family = "Mononoki Nerd Font Propo"
+font-size = 17
+radius = 10
+spacing = 3
+margins = 3
+wtw = 6
+animation = 1.0
+
+[dycon]
+monocolor-icons = "" # Optional SVG overrides; empty keeps the built-in pack.
+animated = true     # Weather effects and gear spin.
+transitions = true  # Smooth changes between icon states.
+
+[tengine]
+mode = "dark"
+enable-base16 = false
+user-gen = false
+
+[wallpaper-engine]
+enabled = true
+static-dirs = ["~/Pictures/Wallpapers"]
+video-dirs = ["~/Videos/Wallpapers"]
+
+[launcher]
+picture = false
+change-shader = ""
+
+[notifications]
+do-not-disturb = false
+enable-screenshot-notif = true
+
+[plugins]
+enabled = true
+enable-folders = true     # Also load unpacked folders; .jes.pb packages work either way.
+# directory = "plugins"   # Where JES looks for plugin files (default: XDG config dir).
+config = "plugins.toml"   # The list of enabled plugins, next to this file.
+# name-fallback = false   # Match the UUID instead of the display name.
+
+[other]
+timezone = "" # IANA name (e.g. Asia/Tomsk); empty keeps the session timezone. Restart JES after changing.
+monitor-corners = true
+vsync = true
+tickrate = 60
+remember-ui = true

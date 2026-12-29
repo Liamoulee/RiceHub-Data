@@ -1,0 +1,29 @@
+{
+  "colors": {
+    "AlternateBase": "{{colors.surface_container_highest.dark.hex}}",
+    "Base": "{{colors.surface_container_low.dark.hex}}",
+    "BrightText": "{{colors.on_surface_variant.dark.hex}}",
+    "Button": "{{colors.surface_container.dark.hex}}",
+    "ButtonText": "{{colors.on_surface.dark.hex}}",
+    "Highlight": "{{colors.primary.dark.hex}}",
+    "HighlightedText": "{{colors.on_primary.dark.hex}}",
+    "Link": "{{colors.primary.dark.hex}}",
+    "Text": "{{colors.on_surface.dark.hex}}",
+    "ToolTipBase": "{{colors.surface_container_high.dark.hex}}",
+    "ToolTipText": "{{colors.on_surface.dark.hex}}",
+    "Window": "{{colors.surface.dark.hex}}",
+    "WindowText": "{{colors.on_surface_variant.dark.hex}}",
+    "fadeAmount": 0.5,
+    "fadeColor": "{{colors.outline.dark.hex}}"
+  },
+  "logColors": {
+    "Launcher": "{{colors.tertiary.dark.hex}}",
+    "Error": "{{colors.error.dark.hex}}",
+    "Warning": "{{colors.secondary.dark.hex}}",
+    "Debug": "{{colors.tertiary_container.dark.hex}}",
+    "FatalHighlight": "{{colors.error.dark.hex}}",
+    "Fatal": "{{colors.surface.dark.hex}}"
+  },
+  "name": "Matugen Dynamic",
+  "widgets": "Breeze"
+}

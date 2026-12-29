@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-serene-hyprland-serene-hyprland-757e8d9c",
+  "wm": "Hyprland",
+  "author": "doccnova",
+  "title": "Serene Hyprland (serene-hyprland)",
+  "description": "An Artix-centered Hyprland rice (that can be adapted for vanilla Arch by changing a few config lines) focused on simplicity, user-friendliness and easy install/management thanks to GNU Stow. Features pre-configured \"taskbar/scratchpad\" special workspace (Super+Z), dynamic colors…",
+  "fallbackDescription": false,
+  "repoUrl": "https://codeberg.org/doccnova/serene-hyprland",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/doccnova-serene-hyprland-serene-hyprland--715202",
+  "configs": "configs"
+}

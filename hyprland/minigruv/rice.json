@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-minigruv-33e19d48",
+  "wm": "Hyprland",
+  "author": "michalpielka",
+  "title": "minigruv",
+  "description": "Minimal terminal focused Hyprland setup.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/michal-pielka/dotfiles",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/michalpielka-minigruv-htyyj4",
+  "configs": "configs"
+}

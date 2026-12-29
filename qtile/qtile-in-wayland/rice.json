@@ -1,0 +1,12 @@
+{
+  "id": "qtile-qtile-in-wayland-930e1d4f",
+  "wm": "Qtile",
+  "author": "cr1ogen",
+  "title": "Qtile in Wayland",
+  "description": "Richfetch on Kitty, mpv player and cava.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/cr1ogen/cr1odots",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/cr1ogen-qtile-in-wayland--d60b37",
+  "configs": "configs"
+}

@@ -1,0 +1,15 @@
+return {
+  "stevearc/oil.nvim",
+  lazy = false,
+  dependencies = { "nvim-tree/nvim-web-devicons" },
+  keys = {
+    { "<leader>e", "<CMD>Oil<CR>", desc = "Open Oil" },
+  },
+  opts = {
+    default_file_explorer = true,
+    skip_confirm_for_simple_edits = true,
+    view_options = {
+      sort = { { "name", "asc" } },
+    },
+  },
+}

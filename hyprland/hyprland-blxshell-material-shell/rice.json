@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-hyprland-blxshell-material-shell-78c1aadb",
+  "wm": "Hyprland",
+  "author": "binarylinuxx",
+  "title": "[Hyprland] BLXshell material shell",
+  "description": "built from ground up by single person targeted to be minimal and follow material design",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/binarylinuxx/dots.git",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/binarylinuxx-hyprland-blxshell-material-shell-9i53p0",
+  "configs": "configs"
+}

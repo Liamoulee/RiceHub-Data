@@ -1,0 +1,17 @@
+# Maintainer: Nir Rudov <nrw58886@gmail.com>
+
+pkgname=blxshell-audio
+pkgver=2.0
+pkgrel=1
+pkgdesc='Blxshell Audio Dependencies (pipewire, controls, visualizers)'
+arch=(any)
+url='https://github.com/binarylinuxx/dots'
+license=(BSD-3-Clause)
+depends=(
+  pipewire
+  pipewire-pulse
+  wireplumber
+  # volume right click
+  pavucontrol
+  cava
+)

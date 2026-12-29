@@ -1,0 +1,12 @@
+{
+  "id": "bspwm-colourful-nixos-rice-25334a21",
+  "wm": "bspwm",
+  "author": "LambBread",
+  "title": "Colourful NixOS rice",
+  "description": "Dotfiles for the bspwm desktop running on NixOS. Inside you will find the configs that shape the look and the workflow shown in the screenshot, a good starting point to study, remix and make your own.",
+  "fallbackDescription": true,
+  "repoUrl": "https://github.com/LambBread/my-dotfiles",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/anonymous-colourful-nixos-rice-504fra",
+  "configs": "configs"
+}

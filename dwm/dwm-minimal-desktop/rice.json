@@ -1,0 +1,12 @@
+{
+  "id": "dwm-dwm-minimal-desktop-18c3ccaa",
+  "wm": "dwm",
+  "author": "tudorioan1",
+  "title": "dwm Minimal Desktop",
+  "description": "A complete, pre-configured dwm desktop environment for Linux. Features 15+ themes, Polybar, GTK3 Control Center, wallpaper picker, window animations, power management and automated installers for Arch, Debian, Fedora and openSUSE.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/tudorioan1/dwm-tudor",
+  "image": "screenshot.png",
+  "pageUrl": "https://ricehubx.vercel.app/rice/tudorioan1-dwm-minimal-desktop-riq3bl",
+  "configs": "configs"
+}

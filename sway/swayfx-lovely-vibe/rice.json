@@ -1,0 +1,12 @@
+{
+  "id": "sway-swayfx-lovely-vibe-3a9d362b",
+  "wm": "Sway",
+  "author": "Szorfein",
+  "title": "[SwayFX] Lovely Vibe",
+  "description": "SwayFX and EWW",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/szorfein/dotfiles",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/szorfein-swayfx-lovely-vibe-oda3jm",
+  "configs": "configs"
+}

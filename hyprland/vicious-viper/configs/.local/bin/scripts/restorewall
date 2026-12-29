@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+
+LAST="${LAST_WALL:-$HOME/.cache/last-wallpaper}"
+if [ -s "$LAST" ]; then
+    exec awww img "$(cat "$LAST")"
+fi
+exec changewall

@@ -1,0 +1,21 @@
+/* rosepine: generated from [theme.rosepine] in themes.toml */
+* {
+    bg0: #191724;
+    bg1: #26233A;
+    fg0: #E0DEF4;
+    fg1: #9A98AB;
+    red: #EB6F92;
+    red-trans: #EB6F9215;
+    green: #31748F;
+    green-trans: #31748F15;
+    yellow: #F6C177;
+    yellow-trans: #F6C17715;
+    blue: #9CCFD8;
+    blue-trans: #9CCFD815;
+    purple: #C4A7E7;
+    purple-trans: #C4A7E715;
+    aqua: #EBBCBA;
+    aqua-trans: #EBBCBA15;
+    accent: #C4A7E7;
+    accent-trans: #C4A7E715;
+}

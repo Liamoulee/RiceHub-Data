@@ -1,0 +1,33 @@
+#!/bin/bash
+set -e
+
+WALL="$1"
+
+[ -z "$WALL" ] && exit 1
+
+# wallpaper
+swww img "$WALL" \
+  --transition-type random \
+  --transition-duration 5 \
+  --transition-fps 120 \
+
+# colors
+matugen image "$WALL"  --source-color-index 0
+
+# compositor
+hyprctl reload
+
+# bars
+pkill -SIGUSR2 waybar
+
+# notifications
+swaync-client -R
+
+# spotify
+spicetify apply
+
+# Restart Nautilus
+nautilus -q
+sleep 0.5
+nautilus &
+

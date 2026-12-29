@@ -1,0 +1,12 @@
+{
+  "id": "mangowm-meloworld-bf0fe2fd",
+  "wm": "MangoWM",
+  "author": "melatonia",
+  "title": "🍀 meloworld",
+  "description": "My mangowm and quickshell rice heavily influenced by crylia theme!",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/melatonia/meloworld-dotfiles",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/melatonia-meloworld-zjty3b",
+  "configs": "configs"
+}

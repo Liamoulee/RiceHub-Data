@@ -1,0 +1,12 @@
+{
+  "id": "xfce-my-rice-b69a5119",
+  "wm": "XFCE",
+  "author": "LambBread",
+  "title": "My rice",
+  "description": "XFCE desktop running on Debian. The repository gathers the configuration files, themes and helper scripts behind this setup, so you can see how every piece fits together, borrow the parts you like or adapt the whole thing to your own machine.",
+  "fallbackDescription": true,
+  "repoUrl": "https://github.com/LambBread/my-dotfiles",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/anonymous-my-rice-m3hghk",
+  "configs": "configs"
+}

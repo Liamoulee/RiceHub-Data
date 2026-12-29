@@ -1,0 +1,65 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "vw": "vw"
+      }
+    },
+    "vw": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "zwwm": "zwwm"
+      },
+      "locked": {
+        "lastModified": 1797632797,
+        "narHash": "sha256-3XakRYqmlWp5nhisxTXIdDmAu4pVkXHWJMbyId198Ns=",
+        "owner": "binarylinuxx",
+        "repo": "vw",
+        "rev": "6a2d3134f3743e89ded2e2d7d0bad3ecfb355240",
+        "type": "github"
+      },
+      "original": {
+        "owner": "binarylinuxx",
+        "repo": "vw",
+        "type": "github"
+      }
+    },
+    "zwwm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797631607,
+        "narHash": "sha256-kHvxDODJb7veH6uQkvm9Rr06HvNosW/qkH4RO60gDRo=",
+        "owner": "zwwmWM",
+        "repo": "zwwm",
+        "rev": "c1be1cc5d1ca80de855592d32df7f2d79d43951b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zwwmWM",
+        "repo": "zwwm",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

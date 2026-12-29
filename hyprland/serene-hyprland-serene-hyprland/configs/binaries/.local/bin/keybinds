@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+
+# Функция декодирования масок (исправленная)
+decode_modmask() {
+    local mask=$1
+    local mods=()
+    ((mask & 1)) && mods+=("Shift")
+    ((mask & 4)) && mods+=("Ctrl")
+    ((mask & 8)) && mods+=("Alt")
+    ((mask & 64)) && mods+=("Super")
+    
+    if [ ${#mods[@]} -eq 0 ]; then
+        echo ""
+    else
+        # Соединяем через + и убираем лишний плюс в конце
+        local res=$(printf "%s+" "${mods[@]}")
+        echo "${res%+}"
+    fi
+}
+
+# Получаем данные через jq
+# Мы сразу готовим строку в формате: Ключ ➜ Описание
+raw_data=$(hyprctl binds -j | jq -r '.[] | 
+    "\(.modmask)|\(.key)|\(if .description != "" then .description else "\(.dispatcher): \(.arg)" end)"')
+
+out=""
+while IFS="|" read -r mask key desc; do
+    mod_name=$(decode_modmask "$mask")
+    
+    # Формируем красивое комбо
+    if [ -n "$mod_name" ]; then
+        full_key="${mod_name}+${key}"
+    else
+        full_key="${key}"
+    fi
+
+    # Убираем лишние пробелы из описания
+    clean_desc=$(echo "$desc" | xargs)
+    
+    # Добавляем в общий список
+    out+="${full_key}   ➜   ${clean_desc}\n"
+done <<< "$raw_data"
+
+if [[ "${1:-}" == "--gui" ]]; then
+    if command -v walker >/dev/null; then
+        # Используем walker в режиме dmenu
+        echo -e "$out" | walker --dmenu -s "window { min-width: 800px; min-height: 480px; }"
+    else
+        echo "Walker не найден. Попробуй запустить без --gui."
+        exit 1
+    fi
+else
+    # Оставляем красивый TUI с выравниванием по стрелке
+    echo -e "$out" | column -t -s '➜'
+fi

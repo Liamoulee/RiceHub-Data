@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-blacknode-3ad0e15f",
+  "wm": "Hyprland",
+  "author": "Zhaleff — BlackNode",
+  "title": "BlackNode",
+  "description": "BlackNode a simple, basic dotfile for hyprland, hyprland configurations, nvim, etc",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/zhaleff/BlackNode",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/zhaleff-blacknode-29c52e",
+  "configs": "configs"
+}

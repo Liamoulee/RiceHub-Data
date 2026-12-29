@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-dotfiles-bdc29101",
+  "wm": "Hyprland",
+  "author": "NotAshelf",
+  "title": "Dotfiles",
+  "description": "This is where I periodically throw my configuration files. You might be here for something specific, in that case I recommend that you scroll below for the repository map and find what you are looking for",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/NotAShelf/dotfiles",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/notashelf-dotfiles-y87ooa",
+  "configs": "configs"
+}

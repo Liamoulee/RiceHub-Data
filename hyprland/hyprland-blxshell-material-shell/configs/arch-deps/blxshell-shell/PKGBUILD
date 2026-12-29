@@ -1,0 +1,20 @@
+# Maintainer: Nir Rudov <nrw58886@gmail.com>
+
+pkgname=blxshell-shell
+pkgver=2.0
+pkgrel=1
+pkgdesc='Blxshell shell dependencies (terminal, prompt, fonts, theming)'
+arch=(any)
+url='https://github.com/binarylinuxx/dots'
+license=(BSD-3-Clause)
+depends=(
+	# shell & terminal
+	fish
+	ghostty
+	starship
+	# monospace and emoji
+	ttf-jetbrains-mono-nerd
+	ttf-twemoji
+	# colours from the wallpaper
+	matugen
+)

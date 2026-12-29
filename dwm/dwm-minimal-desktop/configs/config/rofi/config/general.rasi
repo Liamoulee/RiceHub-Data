@@ -1,0 +1,34 @@
+@import "font"
+
+* {
+  background-color: transparent;
+
+  border: 0;
+  margin: 0;
+  padding: 0;
+  spacing: 0;
+}
+
+/* names shown as the title of the popup */
+configuration {
+  drun {
+    display-name: "Applications";
+  }
+
+  run {
+    display-name: "Run";
+  }
+
+  window {
+    display-name: "Windows";
+  }
+}
+
+inputbar {
+  children: [prompt, entry];
+}
+
+prompt {
+  padding: 10px;
+  text-color: @fg0;
+}

@@ -1,0 +1,188 @@
+let [ vw.ui as ui, JES.spectralium as S ] in
+
+view Player(state, actions, max_player_w, target_art_w, art_limit, popup_h, top_attach, right_attach, side_attach, reveal, art) {
+    let gap = S.wtw()
+
+    let animated_art_w = S.animate("player.popup.art_width", target_art_w, 0.25 * S.animations())
+    let art_w = animated_art_w < art_limit ? animated_art_w : art_limit
+    let margin = S.mar(1.0)
+    let block_gap = S.spacing()
+    let controls_w = 172
+    let controls_x = margin + art_w + block_gap
+    let player_w = controls_x + controls_w + margin
+
+    let preferred_h = state.player.show_image ? (518) : (218)
+    let height_limit = popup_h - gap
+    let animated_h = S.animate("player.popup.height", (preferred_h < height_limit ? preferred_h : height_limit), 0.25 * S.animations())
+    let body_h = animated_h < height_limit ? animated_h : height_limit
+
+    let cover_h = body_h - 2 * margin
+    let transport_h = 40
+    let info_h = cover_h - transport_h - block_gap
+    let source_size = 24
+    let source_inset = block_gap < 8 ? block_gap : 8
+    let source_y = info_h - source_size - source_inset
+    let source_x = source_size + source_inset
+    let safely_fits_source = source_y >= 0
+    let meta_h = safely_fits_source ? source_y : info_h
+    let label_h = S.fontSize() + 4
+    let metadata_inset = margin + block_gap
+    let label_w = controls_w - 2 * metadata_inset
+    let title_y = meta_h * 0.24
+    let artist_y = meta_h * 0.60
+    let key_w = controls_w / 3.0
+    let hover_edge = S.mar(1.2) - S.mar(1.0)
+    let hover_seam = hover_edge / 2.0
+    // Round only the visual seams (57 / 115 px in this 172 px row).
+    // The full-size hit targets still split the transport into equal thirds.
+    let hover_snap = key_w - 57.0
+    let hover_outer_seam = hover_seam + hover_snap
+    let hover_center_seam = hover_seam - hover_snap
+
+    // Only the reveal fraction is animated. An animated width/height must
+    // never become the moving target of a second position animation.
+    let hidden = 1.0 - reveal
+    let side_gap = side_attach ? gap : 0.0
+    let pin_x = right_attach ? max_player_w - side_gap - player_w : side_gap
+    let pin_y = top_attach ? gap : popup_h - gap - body_h
+    let slide_x = side_attach ? pin_x + (right_attach ? player_w + gap : -player_w - gap) * hidden : pin_x
+    let slide_y = side_attach ? pin_y : pin_y + (top_attach ? -(body_h + gap) : body_h + gap) * hidden
+    let clearance = side_attach ? (right_attach ? max_player_w - slide_x - player_w : slide_x) : (top_attach ? slide_y : popup_h - slide_y - body_h)
+    let coverRadius = S.slideRadius(S.rad(1), clearance, gap)
+
+    S.Rectangle(color: "transparent", width: player_w, height: body_h, radius: 0, depth: 0,
+        place: { x: slide_x, y: slide_y }) {
+        S.Clip(width: player_w, height: body_h, radius: (S.slideRadius(S.rad(0), clearance, gap)), depth: 0) {
+            S.Rectangle(color: "bg1", type: 1, width: player_w, height: body_h, radius: 0, depth: 0)
+            if (art != "") {
+                S.Image(path: art, width: player_w, height: body_h, fit: "cover", radius: 0, depth: 0, resize_animated: true)
+                S.Rectangle(color: "bg1", opacity: 0.75, width: player_w, height: body_h, radius: 0, depth: 0)
+            }
+        }
+
+        // Обложка слева (плавно меняет размер вместе с art_w и body_h).
+        S.Clip(
+            width: art_w,
+            height: body_h - S.mar(2.0),
+            depth: 1,
+            radius: coverRadius,
+            place: {
+                x: S.mar(1.0),
+                y: S.mar(1.0)
+            }
+        ) {
+            S.Image(path: art, width: art_w, height: cover_h, fit: "cover",
+                radius: 0, depth: 1, media_fallback: true, resize_animated: true)
+            S.Button(
+                id: "player.cover.toggle",
+                radius: coverRadius,
+                variant: "transparent",
+                width: art_w,
+                height: body_h - S.mar(2.0),
+                depth: 1,
+                on_click: () => actions.toggle_player_image()
+            ) {
+                S.Text(text: "", role: "body", color: "font")
+            }
+        }
+
+        // Insets belong inside each block; the two blocks are separated by spacing.
+        if info_h > 1 {
+            S.Rectangle(
+                color: "bg2", type: 1, width: controls_w, radius: coverRadius,
+                height: info_h, depth: 1,
+                place: { x: controls_x, y: margin }
+            ) {
+                if title_y + label_h <= meta_h {
+                    S.MarqueeText(
+                        mid: "popupMarquee", text: state.vars.get_plr_title(),
+                        width: label_w, height: label_h, role: "body", color: "font",
+                        place: { x: metadata_inset, y: title_y }
+                    )
+                }
+                if artist_y + label_h <= meta_h && artist_y >= title_y + label_h {
+                    S.MarqueeText(
+                        mid: "popupArtist", text: state.vars.get_plr_artist_short(),
+                        width: label_w, height: label_h, role: "body", color: "font",
+                        place: { x: metadata_inset, y: artist_y }
+                    )
+                }
+                if safely_fits_source {
+                    S.Button(
+                        id: "player.previous-player", width: source_size, height: source_size,
+                        variant: "transparent", depth: 1,
+                        place: { x: 0, y: source_y },
+                        on_click: () => actions.run_script("music prev-player")
+                    ) {
+                        S.DyconIcon(kind: 52, size: 15, color: "font")
+                    }
+                    S.MarqueeText(
+                        mid: "popupSource", text: state.vars.safe_str(state.vars.plr, "player", "No Player"),
+                        role: "caption", height: source_size, color: "font", width: (controls_w - 2 * source_x),
+                        place: { x: source_x, y: source_y }
+                    )
+                    S.Button(
+                        id: "player.next-player", width: source_size, height: source_size,
+                        variant: "transparent", depth: 1,
+                        place: { x: (controls_w - source_size), y: source_y },
+                        on_click: () => actions.run_script("music next-player")
+                    ) {
+                        S.DyconIcon(kind: 53, size: 15, color: "font")
+                    }
+                }
+            }
+        }
+
+        // Нижняя панель транспортного управления.
+        S.Rectangle(
+            color: "selection",
+            opacity: S.lightMode() ? 0.94 : -1.0,
+            type: 1,
+            width: controls_w,
+            radius: coverRadius,
+            height: transport_h,
+            depth: 1,
+            place: {
+                x: controls_x,
+                y: (body_h - margin - transport_h)
+            }
+        ) {
+            S.Button(
+                id: "player.previous",
+                hover_inset_left: hover_edge, hover_inset_right: hover_outer_seam,
+                width: key_w,
+                height: transport_h,
+                variant: S.lightMode() ? "selection-accent-hover" : "itransparent",
+                depth: 1,
+                on_click: () => actions.run_script("music previous")
+            ) {
+                S.DyconIcon(kind: 50, size: 20, color: "selectionInk")
+            }
+            S.Button(
+                id: "player.play-pause",
+                hover_inset_left: hover_center_seam, hover_inset_right: hover_center_seam,
+                width: key_w,
+                height: transport_h,
+                variant: S.lightMode() ? "selection-accent-hover" : "itransparent",
+                depth: 1,
+                place: { x: key_w, y: 0 },
+                on_click: () => actions.run_script("music play-pause")
+            ) {
+                S.DyconIcon(transport: true, active: state.vars.is_plr_playing(),
+                    size: 20, color: "selectionInk")
+            }
+            S.Button(
+                id: "player.next",
+                hover_inset_left: hover_outer_seam, hover_inset_right: hover_edge,
+                width: key_w,
+                height: transport_h,
+                variant: S.lightMode() ? "selection-accent-hover" : "itransparent",
+                depth: 1,
+                place: { x: 2 * key_w, y: 0 },
+                on_click: () => actions.run_script("music next")
+            ) {
+                S.DyconIcon(kind: 51, size: 20, color: "selectionInk")
+            }
+        }
+    }
+}

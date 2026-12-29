@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+
+pkill waybar 2>/dev/null || true
+sleep 0.3
+
+setsid waybar -l off &
+
+notify-send "Waybar" "Reloaded" -t 1000

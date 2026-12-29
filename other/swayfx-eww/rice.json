@@ -1,0 +1,12 @@
+{
+  "id": "other-swayfx-eww-e2cbfd39",
+  "wm": "Other",
+  "author": "Szorfein",
+  "title": "SwayFX + EWW",
+  "description": "minimalist SwayFX, EWW with my editor Vie",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/szorfein/dotfiles",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/szorfein-swayfx-eww-k65ds5",
+  "configs": "configs"
+}

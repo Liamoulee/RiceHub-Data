@@ -1,0 +1,5 @@
+@import "colors.css";
+
+#window {
+  background: @surface_container_low;
+}

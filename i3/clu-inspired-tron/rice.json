@@ -1,0 +1,12 @@
+{
+  "id": "i3-clu-inspired-tron-fdf768dc",
+  "wm": "i3",
+  "author": "SajidBytes",
+  "title": "CLU inspired TRON",
+  "description": "This is my personal rice of i3wm with a warm orange gruvbox like theme. I've decided to make this after CLU from TRON.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/sajidbytes/CLUNUX",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/sajidbytes-clu-inspired-tron-14otah",
+  "configs": "configs"
+}

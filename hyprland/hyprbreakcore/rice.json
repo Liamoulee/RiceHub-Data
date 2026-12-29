@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-hyprbreakcore-b8d29fc1",
+  "wm": "Hyprland",
+  "author": "raylee",
+  "title": "HyprBreakcore",
+  "description": "Breakcore / alt future styled rice",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/HeroHunterIguess/Darkblue-breakcore-Hyprland/tree/main",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/raylee",
+  "configs": "configs"
+}

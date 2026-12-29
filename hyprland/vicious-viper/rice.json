@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-vicious-viper-1b8aa625",
+  "wm": "Hyprland",
+  "author": "cybersnake223",
+  "title": "Vicious Viper",
+  "description": "A minimal, keyboard-driven Hyprland dotfiles setup for Arch Linux. Laptop-first. Script-heavy. Zero bloat.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/Cybersnake223/Hypr",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/cybersnake223-vicious-viper-a244ca",
+  "configs": "configs"
+}

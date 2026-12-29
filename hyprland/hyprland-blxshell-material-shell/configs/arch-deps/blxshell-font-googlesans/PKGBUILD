@@ -1,0 +1,20 @@
+# Maintainer: Nir Rudov <nrw58886@gmail.com>
+
+pkgname=blxshell-font-googlesans
+_fontname=ttf-google-sans-flex
+pkgver=1.0
+pkgrel=2
+pkgdesc="Blxshell Font: Google Sans Flex variable typeface"
+arch=('any')
+url="https://fonts.google.com/specimen/Google+Sans+Flex"
+license=('OFL')
+depends=('fontconfig')
+provides=("$_fontname")
+conflicts=("$_fontname")
+
+source=("https://github.com/LineageOS/android_external_google-fonts_google-sans-flex/raw/lineage-23.0/GoogleSansFlex-Regular.ttf")
+
+sha256sums=('2510a8b7a24beb1fe8163e9a49813ccfe96b5453444b9443d42665ca4fa320c9')
+package() {
+    install -Dm644 *.ttf -t "$pkgdir/usr/share/fonts/ttf/"
+}

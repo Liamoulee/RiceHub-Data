@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+
+pkill -f xdg-desktop-portal-hyprland 2>/dev/null || true
+pkill -f xdg-desktop-portal           2>/dev/null || true
+sleep 1
+
+/usr/lib/xdg-desktop-portal-hyprland &
+sleep 1
+/usr/lib/xdg-desktop-portal &
+
+notify-send "XDG Portals" "Restarted" -t 1500

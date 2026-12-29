@@ -1,0 +1,12 @@
+{
+  "id": "hyprland-dotfriedrice-b563bea2",
+  "wm": "Hyprland",
+  "author": "nickjj",
+  "title": "dotfriedrice",
+  "description": "An opinionated but customizable set of configs and scripts designed to help you quickly set up your system. It's aimed at anyone who deeply cares about how they use computers (developers, power users, etc.).",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/nickjj/dotfriedrice",
+  "image": "screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/nickjj-dotfriedrice-oor7tw",
+  "configs": "configs"
+}

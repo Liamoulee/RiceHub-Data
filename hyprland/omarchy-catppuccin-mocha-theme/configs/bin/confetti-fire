@@ -1,0 +1,4 @@
+#!/bin/sh
+
+command -v caelestia-confetti >/dev/null 2>&1 || exit 0
+caelestia-confetti fire >/dev/null 2>&1 || true

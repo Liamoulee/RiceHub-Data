@@ -1,0 +1,14 @@
+/build/
+/result
+/result-*
+
+/shaders/bg.vws
+
+# Local configuration, generated catalogs, templates and diagnostics are not source.
+/.env
+/.env.*
+/config/JES/
+/programs_template/
+/wallpaper-index*.json
+/wallpaper-catalog*.json
+*.log

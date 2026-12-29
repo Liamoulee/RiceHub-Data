@@ -1,0 +1,21 @@
+#!/bin/bash
+
+echo -n "¿Quieres actualizar el sistema? [S/n]: "
+read respuesta
+
+case $respuesta in
+    [Ss]* | "" )  # Agregamos | "" para capturar la tecla Enter (cadena vacía)
+        echo "Actualizando el sistema..."
+        su -c "apt update && sudo apt upgrade -y"
+        ;;
+    [Nn]* ) 
+        echo "Operación cancelada por el usuario."
+        exit 0
+        ;;
+    * ) 
+        echo "Respuesta no válida. Por favor, escribe s o n."
+        exit 1
+        ;;
+esac
+
+echo "Su sistema está actualizado."

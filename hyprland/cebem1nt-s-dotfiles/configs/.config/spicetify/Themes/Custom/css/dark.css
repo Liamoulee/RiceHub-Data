@@ -1,0 +1,193 @@
+/* Change default font */
+:root {
+    /* Custom colors */
+    --accent: #787c99;
+    --accent-alternative: #acb0d0;
+    --background: #0a0a0d;
+    --background-elevated: #101014;
+    
+    --background-base: var(--background) !important;
+    --text-bright-accent: var(--accent-alternative) !important;
+    --essential-bright-accent: var(--accent-alternative) !important;
+
+    /* Chevrons colors */
+    --chevrons-button-color: #a1a5c0 !important;
+    --chevrons-button-hover-color: #a1a5c0c4 !important;
+}
+
+@layer fonts {
+    html:root.spotify-mix-non-latin {
+        --encore-body-font-stack: "CaskaydiaCove Nerd Font Propo", sans-serif !important;
+        --encore-variable-font-stack: "CaskaydiaCove Nerd Font Propo", sans-serif !important;
+        --encore-title-font-stack: "CaskaydiaCove Nerd Font Propo", sans-serif !important;
+    }
+}
+
+@layer encore {
+    :root {
+        --encore-body-font-stack: "CaskaydiaCove Nerd Font Propo", sans-serif !important;
+        --encore-variable-font-stack: "CaskaydiaCove Nerd Font Propo", sans-serif !important;
+        --encore-title-font-stack: "CaskaydiaCove Nerd Font Propo", sans-serif !important;
+    }
+}
+
+.encore-dark-theme .encore-bright-accent-set {
+    --background-base: var(--accent) !important;
+    --background-press: var(--accent) !important;
+    --background-highlight: var(--accent-alternative) !important;
+    --background-elevated-base: var(--accent-alternative) !important;
+    --background-elevated-highlight: var(--accent-alternative) !important;
+    --background-elevated-press: var(--accent-alternative) !important;
+    --background-tinted-base: var(--accent-alternative) !important;
+    --background-tinted-highlight: var(--accent-alternative) !important;
+    --background-tinted-press: var(--accent-alternative) !important;
+}
+
+.encore-dark-theme, .encore-dark-theme .encore-base-set  {
+    --text-bright-accent: var(--accent-alternative) !important;
+    --essential-bright-accent: var(--accent) !important;
+    --background-elevated-base: var(--background-elevated) !important;
+    --background-elevated-highlight: #161618 !important;
+    --background-highlight: var(--background-elevated-highlight) !important;
+    --text-positive: var(--accent) !important;
+}
+
+div[data-testid="progress-bar"] {
+    --is-active-fg-color: var(--accent-alternative) !important;
+}
+
+/* Hide spicetify update button */
+#global-nav-bar .main-globalNav-historyButtons button[aria-label="Update Spicetify"],
+div.main-globalNav-historyButtonsWrapper div.spicetify-topbar-button {
+    display: none;
+}
+
+/* Remove annoying big "Create" span inside of the library bar */
+.main-yourLibraryX-header button[aria-label="Create"] > span {
+    display: none;
+}
+
+/* Control buttons: set transparent background but not on hover */
+.main-yourLibraryX-header button:not(:hover) {
+    background: transparent;
+}
+
+/* Fix paddings for buttons in library header */
+.main-yourLibraryX-header .main-useDropTarget-base {
+    padding: 8px;
+}
+
+/* Remove paddings for the search / library layout bar */
+.main-yourLibraryX-rootListHeader .main-yourLibraryX-libraryFilter {
+    padding: 2px 0;
+}
+
+/* Bigger search input width */
+.x-filterBox-expandedOrHasFilter input.x-filterBox-filterInput {
+    width: fit-content;
+    padding: 8px 34px;
+}
+
+/* Remove extra right/left  paddings, margins from top library elements  */
+.YourLibraryX .main-yourLibraryX-header {
+    padding: 16px 0px 8px;
+}
+
+/* Remove extra right/left  paddings, margins from top library elements  */
+.YourLibraryX .main-yourLibraryX-filterArea {
+    margin: var(--encore-spacing-tighter-2) 8px;
+}
+
+/* Fix margin when library is collapsed */
+.main-yourLibraryX-headerIsCollapsed .main-yourLibraryX-collapseButton {
+    margin-inline-end: 0;
+}
+
+/* Hide scrollbar in the library, fullscreen layout */
+.YourLibraryX .os-scrollbar,
+.xT1RZwPYcz7B6Ce7d5_5 .os-scrollbar.os-scrollbar-auto-hide {
+    display: none;
+}
+
+/* Library search bar max width */
+.YourLibraryX input.x-filterBox-filterInput,
+.YourLibraryX input.i8nXoByFAlBVnQwc9hkz[role="searchbox"] {
+    width: 100% !important;
+}
+
+#context-menu .T9PeUdj60NcYqJnOwkUP {
+    background-color: var(--background-elevated);
+}
+
+.fmmygDM45MTS7I35OyLh[role=menuitemradio][aria-checked=true] {
+    color: var(--accent) !important;
+}
+
+/* Make mini equalizers match color scheme */
+.view-homeShortcutsGrid-equaliser img, 
+.main-trackList-rowMarker img,
+img.H70qcBekoGWOlskuON5R, 
+img.X_HqPouENflGygaUXNus,
+img.bUVkyYuHPJ19V664vzfA,
+img.view-homeShortcutsGrid-equaliserImage {
+    filter: invert(85%) 
+            sepia(2%) 
+            saturate(50%) 
+            hue-rotate(290deg) 
+            brightness(98%) 
+            contrast(92%);
+}
+
+/* Colors for additional control elements (lyrics, queue)  */
+aside[data-testid="now-playing-bar"] button[data-testid][aria-pressed="true"],
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"] {
+    color: var(--accent);
+}
+
+/* Dot after additional controls */
+aside[data-testid="now-playing-bar"] button[data-testid]::after,
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"]::after  {
+    background-color: var(--accent);
+}
+
+/* Focus, active and hover colors for control buttons */
+aside[data-testid="now-playing-bar"] button[data-testid]:hover,
+aside[data-testid="now-playing-bar"] button[data-testid]:focus,
+aside[data-testid="now-playing-bar"] button[data-testid]:active:focus,
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"]:hover,
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"]:focus,
+aside[data-testid="now-playing-bar"] button[aria-describedby="connect-message-nudge"]:active:focus {
+    color: var(--accent-alternative);
+}
+
+/* Highlight color for selected text in context menus */
+.main-contextMenu-menuItemButton[aria-checked=true] span,
+.main-contextMenu-menuItemButton[role=menuitemradio][aria-checked=true],
+.encore-internal-color-text-bright-accent {
+    color: var(--accent) !important;
+}
+
+/* Context menu tweaks */
+#context-menu .main-contextMenu-menu {
+    background-color: var(--background-elevated);
+    border-radius: 15px;
+}
+
+/* Settings page */
+input:checked~.x-toggle-indicatorWrapper {
+    background-color: var(--accent) !important;
+}
+
+.x-settings-zoomButtonIcon[data-selected=true] {
+    color: var(--accent) !important;
+    background-color: var(--accent) !important;
+}
+
+div.search-searchCategory-carouselButton svg.e-10180-icon,
+div.YourLibraryX div > svg.e-101040-icon {
+    --text-base: #000;
+}
+
+div.main-yourLibraryX-collapseButton.L8BqvioGh2h_qh1G4CX0 {
+    margin-inline-end: unset;
+}

@@ -1,0 +1,87 @@
+[config]
+prefer = "value"
+
+[config.wallpaper]
+command = "awww"
+arguments = ["img", "--transition-type", "center", "--resize=cut"]
+set = false
+
+[templates.ironbar]
+pre_hook = "killall ironbar"
+input_path = "./colors-nonadw.css"
+output_path = "~/.dotfiles/ironbar/.config/ironbar/colors.css"
+post_hook = "ironbar --config ~/.config/ironbar/config.yml &"
+
+[templates.rofi]
+input_path = "./rofi.rasi"
+output_path = "~/.dotfiles/rofi/.config/rofi/colors.rasi"
+
+[templates.fuzzel]
+input_path = "./colors.ini"
+output_path = "~/.config/fuzzel/colors.ini"
+
+[templates.syshud]
+pre_hook = "killall syshud"
+input_path = "./colors-nonadw.css"
+output_path = "~/.dotfiles/syshud/.config/sys64/hud/colors.css"
+post_hook = "syshud &"
+
+[templates.gtk3]
+input_path = './colors.css'
+output_path = '~/.config/gtk-3.0/colors.css'
+post_hook = 'gsettings set org.gnome.desktop.interface gtk-theme ""; gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark'
+
+[templates.gtk4]
+input_path = "./colors.css"
+output_path = "~/.config/gtk-4.0/colors.css"
+
+[templates.hyprlock]
+input_path = "./colors-hypr.conf"
+output_path = "~/.dotfiles/hyprland/.config/hypr/colors.conf"
+
+[templates.hyprland]
+input_path = "./hyprland.lua"
+output_path = "~/.dotfiles/hyprland/.config/hypr/colors.lua"
+
+[templates.vesktop]
+input_path = "./discord.css"
+output_path = "~/.config/vesktop/themes/midnight.theme.css"
+
+[templates.swaync]
+input_path = "./colors-nonadw.css"
+output_path = "~/.dotfiles/swaync/.config/swaync/colors.css"
+post_hook = "swaync-client -rs"
+
+[templates.zed]
+input_path = "./zed-colors.json"
+output_path = "~/.dotfiles/zed/.config/zed/themes/matugen.json"
+
+[templates.qt5ct]
+input_path = './qt.conf'
+output_path = '~/.config/qt5ct/colors/matugen.conf'
+
+[templates.qt6ct]
+input_path = './qt.conf'
+output_path = '~/.config/qt6ct/colors/matugen.conf'
+
+[templates.color-scheme]
+input_path = '~/.config/matugen/Matugen.colors'
+output_path = '~/.local/share/color-schemes/Matugen.colors'
+
+[templates.walker]
+pre_hook = "killall walker"
+input_path = "./colors-nonadw.css"
+output_path = "~/.dotfiles/walker/.config/walker/themes/matugen/colors.css"
+post_hook = "walker --gapplication-service &"
+
+[templates.wlogout]
+input_path = "./colors-nonadw.css"
+output_path = "~/.dotfiles/wlogout/.config/wlogout/colors.css"
+
+[templates.prism]
+input_path = "./prism-colors.json"
+output_path = "~/.local/share/FjordLauncher/themes/Matugen/theme.json"
+
+[templates.fresh-editor]
+input_path = "./fresh.json"
+output_path = "~/.config/fresh/themes/test.json"
