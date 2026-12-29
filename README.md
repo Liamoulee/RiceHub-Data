@@ -2,7 +2,7 @@
 
 > **Catalogue officiel de rices pour [RiceHub](https://github.com/Liamoulee/RiceHub).**
 
-Ce dépôt contient **tout** ce qui compose le catalogue de RiceHub : chaque rice possède son propre dossier avec ses informations (`rice.json`), sa capture d’écran et une copie de ses fichiers de configuration (dotfiles). L’application RiceHub lit directement ces dossiers depuis GitHub — aucune rice n’est codée en dur dans l’application.
+Ce dépôt contient **tout** ce qui compose le catalogue de RiceHub : chaque rice possède son propre dossier avec ses informations (`rice.json`), sa capture d’écran et une copie de ses fichiers de configuration (dotfiles). Un **index léger `rices.json`**, généré à la racine, permet à l’application de charger le catalogue en **une seule requête** (nom, description, URL des captures) ; les fichiers de configuration ne sont téléchargés que lorsque l’utilisateur clique sur *Télécharger* ou *Appliquer*. Aucune rice n’est codée en dur dans l’application.
 
 **34 rices · 10 window managers · 32 rices avec configs hébergées** (Hyprland : 21 · bspwm : 2 · i3 : 2 · Sway : 2 · dwm : 1 · KDE : 1 · MangoWM : 1 · Niri : 1 · Qtile : 1 · XFCE : 1 · Other : 1)
 
@@ -16,6 +16,9 @@ Les rices sont rangées par window manager puis par nom de rice :
 RiceHub-Data/
 ├── LICENSE
 ├── README.md
+├── rices.json                 ← index léger généré (chargé au démarrage)
+├── scripts/
+│   └── build_index.py         ← régénère rices.json depuis les dossiers
 ├── bspwm/
 │   ├── colourful-nixos-rice/
 │   │   ├── rice.json
@@ -48,33 +51,58 @@ Chaque dossier de rice contient :
 
 | Élément | Rôle |
 | --- | --- |
-| `rice.json` | **Fiche de la rice** : identifiant stable, window manager, auteur, titre, description, dépôt source, capture et dossier de configs. |
+| `rices.json` | **Index léger** généré depuis les dossiers : une entrée par rice avec identifiant, window manager, auteur, titre, description, `imageUrl`, `pageUrl` et `configUrl` (pas de fichiers de config). C’est le seul fichier lu par RiceHub au lancement. |
+| `scripts/build_index.py` | Script (Python standard) qui régénère `rices.json` à partir des dossiers. À lancer après chaque ajout ou modification de rice. |
+| `rice.json` | **Fiche complète de la rice** : identifiant stable, window manager, auteur, titre, description, dépôt source (`repoUrl`), capture et dossier de configs. |
 | `screenshot.webp` (ou `.png`) | Capture d’écran de la rice, affichée dans l’application. Référencée par le champ `image` de `rice.json`. |
 | `configs/` | Copie des fichiers de configuration (dotfiles) de la rice. Optionnel : absent pour les rices dont le dépôt source n’est plus disponible. Référencé par `configs` dans `rice.json`. |
 
-Il n’y a **pas de fichier d’index global à maintenir** : pour ajouter une rice, il suffit de créer son dossier et son `rice.json`. Les noms de dossiers (`bspwm`, `hyprland`, `monoland`…) servent uniquement au classement lisible ; l’identité d’une rice est son champ `id`.
+`rices.json` est **généré automatiquement** : ne le modifie pas à la main. Il est **indispensable** pour RiceHub-Data : l’arborescence complète du dépôt (27 000+ fichiers) dépasse la limite de 4 Mo de l’API GitHub, donc l’application ne peut pas découvrir les dossiers sans cet index. Les noms de dossiers (`bspwm`, `hyprland`, `monoland`…) servent uniquement au classement lisible ; l’identité d’une rice est son champ `id`.
 
-> **Taille du dépôt** : comme les dotfiles complets sont hébergés ici (y compris les wallpapers, polices ou assets de certaines rices), le dépôt pèse environ 1,6 Go. Ce n’est pas un problème pour RiceHub : l’application ne télécharge jamais tout le dépôt, elle interroge l’arborescence et ne récupère que le dossier `configs/` de la rice choisie (clone Git partiel avec filtre de blobs + sparse-checkout).
+> **Taille du dépôt** : comme les dotfiles complets sont hébergés ici (y compris les wallpapers, polices ou assets de certaines rices), le dépôt pèse environ 1,6 Go. Ce n’est pas un problème pour RiceHub : au lancement l’application ne lit que `rices.json` (≈ 21 Ko), puis au clic sur *Télécharger* ou *Appliquer* elle ne récupère que le dossier `configs/` de la rice choisie (clone Git partiel avec filtre de blobs + sparse-checkout). Le reste du dépôt n’est jamais téléchargé.
 
 ---
 
 ## Comment RiceHub lit ce dépôt
 
 1. La source par défaut de l’application est **`Liamoulee/RiceHub-Data`** (modifiable dans *Paramètres → Dépôt GitHub*).
-2. Au lancement (et toutes les 15 minutes), RiceHub récupère l’arborescence du dépôt via l’API GitHub (`GET /repos/Liamoulee/RiceHub-Data/git/trees/HEAD?recursive=1`, avec `ETag`) et repère tous les fichiers `*/rice.json`.
-3. Il lit chaque `rice.json` depuis `raw.githubusercontent.com`, puis résout automatiquement les chemins relatifs :
-   - `image`: `screenshot.webp` → `https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/<dossier>/screenshot.webp` ;
-   - `configs`: `configs` → `https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/<dossier>/configs`.
+2. Au lancement (et toutes les 15 minutes), RiceHub récupère **uniquement `rices.json`** (API GitHub avec `ETag`, repli `raw.githubusercontent.com`) : un seul fichier, sans lister l’arborescence ni lire les `rice.json` des dossiers.
+3. Chaque entrée de `rices.json` fournit le nom, la description et l’URL de la capture (`imageUrl`) : l’application charge les captures directement depuis ces URL. L’URL du dossier de configs (`configUrl`) est conservée pour le téléchargement.
 4. Le catalogue analysé est mis en cache localement (`~/.cache/ricehub/catalog_cache.json`) pour fonctionner hors ligne.
-5. Les étoiles, dates de mise à jour et descriptions GitHub des dépôts sources sont ajoutées séparément (cache 6 h, facultatif) : elles ne figurent pas dans `rice.json`.
+5. L’index léger ne contient pas `repoUrl` : l’application n’interroge pas GitHub pour les étoiles ou les dates de mise à jour des dépôts sources au démarrage (pas de limite d’API consommée).
 6. Au clic sur **Télécharger** ou **Appliquer**, RiceHub récupère le dossier `configs/` de la rice depuis ce dépôt (clone Git partiel limité à ce dossier), puis applique les configurations avec sauvegarde préalable.
-7. Par compatibilité, l’application accepte encore un ancien dépôt contenant un `rices.json` unique ou un `README.md` avec un bloc `<!-- RICES:START --> … <!-- RICES:END -->`.
+7. Par compatibilité, si `rices.json` est absent, l’application retombe sur la découverte des dossiers (`*/rice.json` via l’arborescence GitHub), puis sur un `README.md` avec un bloc `<!-- RICES:START --> … <!-- RICES:END -->`.
+
+---
+
+## Index léger `rices.json`
+
+Généré par `python3 scripts/build_index.py`, il ne contient que le strict nécessaire à l’affichage et au téléchargement ultérieur. Exemple d’entrée :
+
+```json
+{
+  "id": "hyprland-monoland-a6264913",
+  "wm": "Hyprland",
+  "author": "AdiKsOn",
+  "title": "MonoLand",
+  "description": "A Monochromatic themed Hyprland rice with Quickshell widgets…",
+  "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/monoland/screenshot.webp",
+  "pageUrl": "https://ricehubx.vercel.app/rice/adikson-monoland-b40ff4",
+  "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/monoland/configs"
+}
+```
+
+- `title`, `description`, `imageUrl` : nom, description et URL de la capture à charger.
+- `id`, `wm`, `author`, `fallbackDescription` : affichage et classement dans l’application.
+- `configUrl` (absent pour les rices sans configs) : dossier `configs/` à récupérer uniquement lors d’un téléchargement ou d’une application.
+- `pageUrl` : lien vers la galerie en ligne (optionnel).
+- **Pas de `repoUrl`** dans l’index : les étoiles, dates et liens vers les dépôts sources restent dans les `rice.json` des dossiers.
 
 ---
 
 ## Format de `rice.json`
 
-Chaque dossier de rice contient un objet JSON UTF-8. Exemple :
+Chaque dossier de rice contient un objet JSON UTF-8 (source de vérité, avec notamment `repoUrl`). Exemple :
 
 ```json
 {
@@ -135,11 +163,17 @@ Notes :
 ```
 
 5. Vérifie que le JSON est valide et que les chemins `image` / `configs` pointent bien vers des fichiers présents dans le dossier.
-6. Pousse la modification sur `main` (ou ouvre une *pull request*). L’application la récupérera au prochain rafraîchissement (**Actualiser**).
+6. Régénère l’index léger puis vérifie qu’il contient bien la rice :
+   ```bash
+   python3 scripts/build_index.py
+   git diff rices.json
+   ```
+7. Pousse la modification sur `main` (ou ouvre une *pull request*). L’application la récupérera au prochain rafraîchissement (**Actualiser**).
 
 **Bon à savoir**
 
 - Pour une rice existante, conserve son `id` et son dossier : cela garde les favoris, téléchargements et sauvegardes des utilisateurs.
+- Pense à relancer `python3 scripts/build_index.py` après chaque modification d’une rice (métadonnées, capture, ajout ou suppression) : c’est `rices.json` qui est lu en priorité par l’application.
 - Les captures sont désormais hébergées dans ce dépôt (plus de dépendance à un hébergeur d’images externe).
 - Les fichiers de `configs/` sont copiés tels quels depuis le dépôt source. Les scripts d’installation des dépôts ne sont **jamais exécutés** par RiceHub : seuls les fichiers de configuration détectés sont copiés dans `$HOME`, avec sauvegarde préalable.
 - Les liens symboliques et les scripts présents dans `configs/` sont conservés dans le dépôt mais ignorés lors de l’application.
@@ -196,6 +230,6 @@ Notes :
 
 ## Licence et crédits
 
-- **Structure, fiches `rice.json`, captures et miroirs de dotfiles de ce dépôt** : licence [MIT](LICENSE), dans la mesure permise par les licences d’origine.
+- **Structure, index `rices.json`, fiches `rice.json`, captures et miroirs de dotfiles de ce dépôt** : licence [MIT](LICENSE), dans la mesure permise par les licences d’origine.
 - **Dotfiles et captures d’écran** : ils appartiennent à leurs autrices et auteurs respectifs et restent soumis à la licence de leurs dépôts d’origine. Chaque `rice.json` conserve le lien vers le dépôt source (`repoUrl`). Si tu es autrice/auteur d’une rice et souhaites son retrait, ouvre une *issue*.
 - **Catalogue initial** : les 34 rices de départ sont issues de l’index public [`zhaleff/RiceHub`](https://github.com/zhaleff/RiceHub), migrées vers ce dépôt en dossiers autonomes.

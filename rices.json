@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "rices": [
+    {
+      "id": "bspwm-colourful-nixos-rice-25334a21",
+      "wm": "bspwm",
+      "author": "LambBread",
+      "title": "Colourful NixOS rice",
+      "description": "Dotfiles for the bspwm desktop running on NixOS. Inside you will find the configs that shape the look and the workflow shown in the screenshot, a good starting point to study, remix and make your own.",
+      "fallbackDescription": true,
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/colourful-nixos-rice/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/anonymous-colourful-nixos-rice-504fra",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/colourful-nixos-rice/configs"
+    },
+    {
+      "id": "bspwm-hynduf-s-dotfiles-55e2fdb0",
+      "wm": "bspwm",
+      "author": "HynDuf",
+      "title": "HynDuf's dotfiles",
+      "description": "Beautiful, lovely, and warm dotfile, the best dotfile you can find—beautiful, clean, and customizable. Use it now!",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/hynduf-s-dotfiles/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/hynduf-hynduf-s-dotfiles-e33exs",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/hynduf-s-dotfiles/configs"
+    },
+    {
+      "id": "dwm-dwm-minimal-desktop-18c3ccaa",
+      "wm": "dwm",
+      "author": "tudorioan1",
+      "title": "dwm Minimal Desktop",
+      "description": "A complete, pre-configured dwm desktop environment for Linux. Features 15+ themes, Polybar, GTK3 Control Center, wallpaper picker, window animations, power management and automated installers for Arch, Debian, Fedora and openSUSE.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/dwm/dwm-minimal-desktop/screenshot.png",
+      "pageUrl": "https://ricehubx.vercel.app/rice/tudorioan1-dwm-minimal-desktop-riq3bl",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/dwm/dwm-minimal-desktop/configs"
+    },
+    {
+      "id": "hyprland-hyprland-blxshell-material-shell-78c1aadb",
+      "wm": "Hyprland",
+      "author": "binarylinuxx",
+      "title": "[Hyprland] BLXshell material shell",
+      "description": "built from ground up by single person targeted to be minimal and follow material design",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/hyprland-blxshell-material-shell/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/binarylinuxx-hyprland-blxshell-material-shell-9i53p0",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/hyprland-blxshell-material-shell/configs"
+    },
+    {
+      "id": "hyprland-blacknode-3ad0e15f",
+      "wm": "Hyprland",
+      "author": "Zhaleff — BlackNode",
+      "title": "BlackNode",
+      "description": "BlackNode a simple, basic dotfile for hyprland, hyprland configurations, nvim, etc",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/blacknode/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/zhaleff-blacknode-29c52e",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/blacknode/configs"
+    },
+    {
+      "id": "hyprland-blacknode-is-coffe-26b3de78",
+      "wm": "Hyprland",
+      "author": "zhaleff — BlackNode Is Coffe",
+      "title": "BlackNode Is Coffe",
+      "description": "A classic dotfile built with the traditional dotfile staples of the past, featuring dynamic colors and a touch of Material You 3.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/blacknode-is-coffe/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/zhaleff-blacknode-is-coffe-qaxx2n",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/blacknode-is-coffe/configs"
+    },
+    {
+      "id": "hyprland-catppuccin-mini-9c6a998e",
+      "wm": "Hyprland",
+      "author": "ijadux2",
+      "title": "Catppuccin_mini",
+      "description": "Minimal setup",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/catppuccin-mini/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/ijadux2-catppuccin-mini-814eff"
+    },
+    {
+      "id": "hyprland-cebem1nt-s-dotfiles-4b3b0a1d",
+      "wm": "Hyprland",
+      "author": "cebem1nt",
+      "title": "cebem1nt's dotfiles",
+      "description": "Modular, well documented hyprland dotfiles built with classic rofi, swaync and waybar. Also incudes a light & dark theme, a collection of wallpapers and scripts.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/cebem1nt-s-dotfiles/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/cebem1nt-cebem1nt-s-dotfiles-09tvzm",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/cebem1nt-s-dotfiles/configs"
+    },
+    {
+      "id": "hyprland-dotfiles-bdc29101",
+      "wm": "Hyprland",
+      "author": "NotAshelf",
+      "title": "Dotfiles",
+      "description": "This is where I periodically throw my configuration files. You might be here for something specific, in that case I recommend that you scroll below for the repository map and find what you are looking for",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/dotfiles/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/notashelf-dotfiles-y87ooa",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/dotfiles/configs"
+    },
+    {
+      "id": "hyprland-dotfriedrice-b563bea2",
+      "wm": "Hyprland",
+      "author": "nickjj",
+      "title": "dotfriedrice",
+      "description": "An opinionated but customizable set of configs and scripts designed to help you quickly set up your system. It's aimed at anyone who deeply cares about how they use computers (developers, power users, etc.).",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/dotfriedrice/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/nickjj-dotfriedrice-oor7tw",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/dotfriedrice/configs"
+    },
+    {
+      "id": "hyprland-hyprarch-dots-a7a486be",
+      "wm": "Hyprland",
+      "author": "binoymanoj",
+      "title": "HyprArch Dots",
+      "description": "Hyprland desktop running on Arch. The repository gathers the configuration files, themes and helper scripts behind this setup, so you can see how every piece fits together, borrow the parts you like or adapt the whole thing to your own machine.",
+      "fallbackDescription": true,
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/hyprarch-dots/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/anonymous-hyprarch-dots-3f47b1",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/hyprarch-dots/configs"
+    },
+    {
+      "id": "hyprland-hyprbreakcore-b8d29fc1",
+      "wm": "Hyprland",
+      "author": "raylee",
+      "title": "HyprBreakcore",
+      "description": "Breakcore / alt future styled rice",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/hyprbreakcore/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/raylee",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/hyprbreakcore/configs"
+    },
+    {
+      "id": "hyprland-hyprcraft-7d97c7ff",
+      "wm": "Hyprland",
+      "author": "Zhaleff — HyprCraft",
+      "title": "HyprCraft",
+      "description": "Dotfile minimal yet beautiful, simple yet fast, so you can build your own dotfile",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/hyprcraft/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/zhaleff-hyprcraft-f095fd",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/hyprcraft/configs"
+    },
+    {
+      "id": "hyprland-hyprland-endeavouros-bb0deac7",
+      "wm": "Hyprland",
+      "author": "Beyonder",
+      "title": "Hyprland + EndeavourOS",
+      "description": "My very first rice. I combined bunch of config from bunch of people. Even tho I copied and tweaked different things it was very good first experience. It was first time in my life that i didn't sleep for 32 hrs. Enjoyed it alot. And gonna learn and make more because this is real…",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/hyprland-endeavouros/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/beyonder-hyprland-endeavouros-e0bg1e",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/hyprland-endeavouros/configs"
+    },
+    {
+      "id": "hyprland-hyprland-nord-9257292a",
+      "wm": "Hyprland",
+      "author": "berthosefin",
+      "title": "Hyprland + Nord",
+      "description": "Hyprland desktop running on Arch. The repository gathers the configuration files, themes and helper scripts behind this setup, so you can see how every piece fits together, borrow the parts you like or adapt the whole thing to your own machine.",
+      "fallbackDescription": true,
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/hyprland-nord/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/berthosefin-hyprland-nord-c5ede7",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/hyprland-nord/configs"
+    },
+    {
+      "id": "hyprland-hyprmat-648a4a83",
+      "wm": "Hyprland",
+      "author": "Grey-007",
+      "title": "Hyprmat",
+      "description": "Dotfiles for the Hyprland desktop running on Arch. Inside you will find the configs that shape the look and the workflow shown in the screenshot, a good starting point to study, remix and make your own.",
+      "fallbackDescription": true,
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/hyprmat/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/grey-007-hyprmat-59d33f",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/hyprmat/configs"
+    },
+    {
+      "id": "hyprland-lazerbar-41fb8e4f",
+      "wm": "Hyprland",
+      "author": "plutonyumm",
+      "title": "lazerbar",
+      "description": "it's cool, and it has a lot of features",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/lazerbar/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/plutonyumm-lazerbar-dfx4ob",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/lazerbar/configs"
+    },
+    {
+      "id": "hyprland-minigruv-33e19d48",
+      "wm": "Hyprland",
+      "author": "michalpielka",
+      "title": "minigruv",
+      "description": "Minimal terminal focused Hyprland setup.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/minigruv/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/michalpielka-minigruv-htyyj4",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/minigruv/configs"
+    },
+    {
+      "id": "hyprland-monoland-a6264913",
+      "wm": "Hyprland",
+      "author": "AdiKsOn",
+      "title": "MonoLand",
+      "description": "A Monochromatic themed Hyprland rice with Quickshell widgets. Sleek animations, MaterialUI-style components, dynamic color-detection based on the selected Wallpaper.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/monoland/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/adikson-monoland-b40ff4",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/monoland/configs"
+    },
+    {
+      "id": "hyprland-nandoroid-shell-696448b3",
+      "wm": "Hyprland",
+      "author": "na-ive",
+      "title": "NAnDoroid-shell",
+      "description": "quickshell based hyprland shell, Android custom ROM inspired.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/nandoroid-shell/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/na-ive-nandoroid-shell-1ktcwi",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/nandoroid-shell/configs"
+    },
+    {
+      "id": "hyprland-omarchy-catppuccin-mocha-theme-ced2ecfa",
+      "wm": "Hyprland",
+      "author": "Eshayat Al-Wasiu",
+      "title": "Omarchy + Catppuccin Mocha Theme",
+      "description": "Minimal Omarchy rice",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/omarchy-catppuccin-mocha-theme/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/eshayat-al-wasiu-omarchy-catppuccin-mocha-theme-c16705",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/omarchy-catppuccin-mocha-theme/configs"
+    },
+    {
+      "id": "hyprland-practical-hyprland-setup-based-on-end-4-999b6136",
+      "wm": "Hyprland",
+      "author": "Aktyn",
+      "title": "Practical Hyprland setup based on end_4",
+      "description": "It's a comprehensive, feature-rich Hyprland configuration with Quickshell integration, custom SDDM theme, and carefully selected applications for an optimal desktop experience. This project is made for personal use although I'm happy to implement additional features upon request.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/practical-hyprland-setup-based-on-end-4/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/aktyn-practical-hyprland-setup-based-on-end-4-2acc40",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/practical-hyprland-setup-based-on-end-4/configs"
+    },
+    {
+      "id": "hyprland-serene-hyprland-serene-hyprland-757e8d9c",
+      "wm": "Hyprland",
+      "author": "doccnova",
+      "title": "Serene Hyprland (serene-hyprland)",
+      "description": "An Artix-centered Hyprland rice (that can be adapted for vanilla Arch by changing a few config lines) focused on simplicity, user-friendliness and easy install/management thanks to GNU Stow. Features pre-configured \"taskbar/scratchpad\" special workspace (Super+Z), dynamic colors…",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/serene-hyprland-serene-hyprland/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/doccnova-serene-hyprland-serene-hyprland--715202",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/serene-hyprland-serene-hyprland/configs"
+    },
+    {
+      "id": "hyprland-vicious-viper-1b8aa625",
+      "wm": "Hyprland",
+      "author": "cybersnake223",
+      "title": "Vicious Viper",
+      "description": "A minimal, keyboard-driven Hyprland dotfiles setup for Arch Linux. Laptop-first. Script-heavy. Zero bloat.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/vicious-viper/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/cybersnake223-vicious-viper-a244ca",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/vicious-viper/configs"
+    },
+    {
+      "id": "i3-clu-inspired-tron-fdf768dc",
+      "wm": "i3",
+      "author": "SajidBytes",
+      "title": "CLU inspired TRON",
+      "description": "This is my personal rice of i3wm with a warm orange gruvbox like theme. I've decided to make this after CLU from TRON.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/i3/clu-inspired-tron/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/sajidbytes-clu-inspired-tron-14otah",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/i3/clu-inspired-tron/configs"
+    },
+    {
+      "id": "i3-nullscapes-inspired-rice-85a69b9c",
+      "wm": "i3",
+      "author": "Jotalea",
+      "title": "Nullscapes-inspired rice",
+      "description": "this rice is inspired by the Geometry Dash level \"Nullscapes\", with the grayscale low-poly mountains background.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/i3/nullscapes-inspired-rice/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/jotalea-nullscapes-inspired-rice-kqeyhr",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/i3/nullscapes-inspired-rice/configs"
+    },
+    {
+      "id": "kde-i-love-catppuccin-6c127285",
+      "wm": "KDE",
+      "author": "Jotalea",
+      "title": "I love catppuccin",
+      "description": "I applied this theme to KDE Plasma, discord, kitty, and basically every program I use. even games like Minecraft. dotfiles not available.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/kde/i-love-catppuccin/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/jotalea-i-love-catppuccin-e58a62"
+    },
+    {
+      "id": "mangowm-meloworld-bf0fe2fd",
+      "wm": "MangoWM",
+      "author": "melatonia",
+      "title": "🍀 meloworld",
+      "description": "My mangowm and quickshell rice heavily influenced by crylia theme!",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/mangowm/meloworld/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/melatonia-meloworld-zjty3b",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/mangowm/meloworld/configs"
+    },
+    {
+      "id": "niri-niri-worron-ruby-wannabe-7345677d",
+      "wm": "Niri",
+      "author": "TuJluGPaM",
+      "title": "Niri worron/Ruby wannabe",
+      "description": "I tried to replicate one exisiting rice for awesomewm on wayland. It is also heavily vibecoded",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/niri/niri-worron-ruby-wannabe/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/tujlugpam-niri-worron-ruby-wannabe--4b54e5",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/niri/niri-worron-ruby-wannabe/configs"
+    },
+    {
+      "id": "qtile-qtile-in-wayland-930e1d4f",
+      "wm": "Qtile",
+      "author": "cr1ogen",
+      "title": "Qtile in Wayland",
+      "description": "Richfetch on Kitty, mpv player and cava.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/qtile/qtile-in-wayland/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/cr1ogen-qtile-in-wayland--d60b37",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/qtile/qtile-in-wayland/configs"
+    },
+    {
+      "id": "sway-swayfx-hyprland-just-enough-shell-a1518517",
+      "wm": "Sway",
+      "author": "_ORFLEM_",
+      "title": "[SwayFX/Hyprland] Just Enough Shell",
+      "description": "Built for everyday practicality, not trends. Designed fro Desktop PC Based on Quickshell JES have a simple plugin system: just drop a folder with QML, import in shell.qml, and you're good. I've documented the process in the repo.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/sway/swayfx-hyprland-just-enough-shell/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/-orflem-swayfx-hyprland-just-enough-shell-d8ec85",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/sway/swayfx-hyprland-just-enough-shell/configs"
+    },
+    {
+      "id": "sway-swayfx-lovely-vibe-3a9d362b",
+      "wm": "Sway",
+      "author": "Szorfein",
+      "title": "[SwayFX] Lovely Vibe",
+      "description": "SwayFX and EWW",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/sway/swayfx-lovely-vibe/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/szorfein-swayfx-lovely-vibe-oda3jm",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/sway/swayfx-lovely-vibe/configs"
+    },
+    {
+      "id": "xfce-my-rice-b69a5119",
+      "wm": "XFCE",
+      "author": "LambBread",
+      "title": "My rice",
+      "description": "XFCE desktop running on Debian. The repository gathers the configuration files, themes and helper scripts behind this setup, so you can see how every piece fits together, borrow the parts you like or adapt the whole thing to your own machine.",
+      "fallbackDescription": true,
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/xfce/my-rice/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/anonymous-my-rice-m3hghk",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/xfce/my-rice/configs"
+    },
+    {
+      "id": "other-swayfx-eww-e2cbfd39",
+      "wm": "Other",
+      "author": "Szorfein",
+      "title": "SwayFX + EWW",
+      "description": "minimalist SwayFX, EWW with my editor Vie",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/other/swayfx-eww/screenshot.webp",
+      "pageUrl": "https://ricehubx.vercel.app/rice/szorfein-swayfx-eww-k65ds5",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/other/swayfx-eww/configs"
+    }
+  ]
+}
