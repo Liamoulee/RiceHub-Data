@@ -1,0 +1,11 @@
+{
+  "id": "hyprland-glyph-nothing-os-40c24ab2",
+  "wm": "Hyprland",
+  "author": "Nebelung-cloud",
+  "title": "Glyph — Nothing OS rice",
+  "description": "Glyph, a Nothing OS inspired Hyprland + Quickshell rice: black, white dots and one red accent. Custom bar, launcher, 3×3 bento home widgets, Glyph edge OSD, quick settings, deck dashboard, preferences, screenshot editor, clipboard, notes, wallpaper picker and Nothing/CMF earbuds battery support.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/Nebelung-cloud/glyph-rice",
+  "image": "screenshot.webp",
+  "configs": "configs"
+}

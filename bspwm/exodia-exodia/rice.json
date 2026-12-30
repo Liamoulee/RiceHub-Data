@@ -1,0 +1,11 @@
+{
+  "id": "bspwm-exodia-exodia-f1a56df5",
+  "wm": "bspwm",
+  "author": "Liamoulee",
+  "title": "Exodia — Exodia",
+  "description": "Exodia BSPWM theme « Exodia ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/Liamoulee/exodia-bspwm-revived",
+  "image": "screenshot.webp",
+  "configs": "configs"
+}

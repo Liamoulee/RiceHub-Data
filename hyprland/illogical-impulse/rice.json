@@ -1,0 +1,11 @@
+{
+  "id": "hyprland-illogical-impulse-6b18bab0",
+  "wm": "Hyprland",
+  "author": "end-4",
+  "title": "illogical-impulse",
+  "description": "end-4's illogical-impulse dotfiles: a feature-rich Hyprland + Quickshell desktop with live app overview, AI sidebar (Gemini, Ollama…), Material You dynamic themes, screen translation, anti-flashbang, Google Lens, media controls and a polished settings panel. One of the most popular Linux rices on GitHub.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/end-4/dots-hyprland",
+  "image": "screenshot.webp",
+  "configs": "configs"
+}

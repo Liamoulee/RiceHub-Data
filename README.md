@@ -4,7 +4,7 @@
 
 This repository contains **everything** that makes up the RiceHub catalog: each rice has its own folder with its information (`rice.json`), its screenshot and a copy of its configuration files (dotfiles). A **lightweight `rices.json` index**, generated at the root, lets the application load the catalog in **a single request** (name, description, screenshot URLs); configuration files are only downloaded when the user clicks *Download* or *Apply*. No rice is hard-coded in the application.
 
-**34 rices · 10 window managers · 32 rices with hosted configs** (Hyprland: 21 · bspwm: 2 · i3: 2 · Sway: 2 · dwm: 1 · KDE: 1 · MangoWM: 1 · Niri: 1 · Qtile: 1 · XFCE: 1 · Other: 1)
+**60 rices · 10 window managers · 58 rices with hosted configs** (Hyprland: 25 · bspwm: 24 · i3: 2 · Sway: 2 · dwm: 1 · KDE: 1 · MangoWM: 1 · Niri: 1 · Qtile: 1 · XFCE: 1 · Other: 1)
 
 ---
 
@@ -59,7 +59,7 @@ Each rice folder contains:
 
 `rices.json` is **generated automatically**: do not edit it by hand. It is **essential** for RiceHub-Data: the repository's full tree (27,000+ files) exceeds the GitHub API 4 MB limit, so the application cannot discover the folders without this index. Folder names (`bspwm`, `hyprland`, `monoland`…) are only used for readable organization; a rice's identity is its `id` field.
 
-> **Repository size**: because the full dotfiles are hosted here (including wallpapers, fonts or assets of some rices), the repository weighs about 1.6 GB. This is not a problem for RiceHub: on startup the application only reads `rices.json` (≈ 21 KB), then when you click *Download* or *Apply* it only fetches the chosen rice's `configs/` folder (partial Git clone with blob filter + sparse-checkout). The rest of the repository is never downloaded.
+> **Repository size**: because the full dotfiles are hosted here (including wallpapers, fonts or assets of some rices), the repository weighs about 1.7 GB. This is not a problem for RiceHub: on startup the application only reads `rices.json` (≈ 21 KB), then when you click *Download* or *Apply* it only fetches the chosen rice's `configs/` folder (partial Git clone with blob filter + sparse-checkout). The rest of the repository is never downloaded.
 
 ---
 
@@ -187,14 +187,39 @@ Notes:
 | Window manager | Creator | Title | Folder | Configs |
 | --- | --- | --- | --- | --- |
 | bspwm | LambBread | Colourful NixOS rice | [`bspwm/colourful-nixos-rice`](bspwm/colourful-nixos-rice) | yes |
+| bspwm | Liamoulee | Exodia — Acer Predator | [`bspwm/exodia-acer-predator`](bspwm/exodia-acer-predator) | yes |
+| bspwm | Liamoulee | Exodia — Black And Red | [`bspwm/exodia-black-and-red`](bspwm/exodia-black-and-red) | yes |
+| bspwm | Liamoulee | Exodia — BlackArch | [`bspwm/exodia-blackarch`](bspwm/exodia-blackarch) | yes |
+| bspwm | Liamoulee | Exodia — Chad WM | [`bspwm/exodia-chad-wm`](bspwm/exodia-chad-wm) | yes |
+| bspwm | Liamoulee | Exodia — Emilia | [`bspwm/exodia-emilia`](bspwm/exodia-emilia) | yes |
+| bspwm | Liamoulee | Exodia — Ethereum | [`bspwm/exodia-ethereum`](bspwm/exodia-ethereum) | yes |
+| bspwm | Liamoulee | Exodia — Exodia | [`bspwm/exodia-exodia`](bspwm/exodia-exodia) | yes |
+| bspwm | Liamoulee | Exodia — Hack | [`bspwm/exodia-hack`](bspwm/exodia-hack) | yes |
+| bspwm | Liamoulee | Exodia — Hacker Den | [`bspwm/exodia-hacker-den`](bspwm/exodia-hacker-den) | yes |
+| bspwm | Liamoulee | Exodia — ICE Moon | [`bspwm/exodia-ice-moon`](bspwm/exodia-ice-moon) | yes |
+| bspwm | Liamoulee | Exodia — Islamic Knights | [`bspwm/exodia-islamic-knights`](bspwm/exodia-islamic-knights) | yes |
+| bspwm | Liamoulee | Exodia — Japanese City | [`bspwm/exodia-japanese-city`](bspwm/exodia-japanese-city) | yes |
+| bspwm | Liamoulee | Exodia — Japanese Street | [`bspwm/exodia-japanese-street`](bspwm/exodia-japanese-street) | yes |
+| bspwm | Liamoulee | Exodia — Japanese Street 2 | [`bspwm/exodia-japanese-street-2`](bspwm/exodia-japanese-street-2) | yes |
+| bspwm | Liamoulee | Exodia — JS Coffee | [`bspwm/exodia-js-coffee`](bspwm/exodia-js-coffee) | yes |
+| bspwm | Liamoulee | Exodia — MacOS Dark | [`bspwm/exodia-macos-dark`](bspwm/exodia-macos-dark) | yes |
+| bspwm | Liamoulee | Exodia — MacOS Light | [`bspwm/exodia-macos-light`](bspwm/exodia-macos-light) | yes |
+| bspwm | Liamoulee | Exodia — Melissa | [`bspwm/exodia-melissa`](bspwm/exodia-melissa) | yes |
+| bspwm | Liamoulee | Exodia — MoonLight | [`bspwm/exodia-moonlight`](bspwm/exodia-moonlight) | yes |
+| bspwm | Liamoulee | Exodia — Smoke | [`bspwm/exodia-smoke`](bspwm/exodia-smoke) | yes |
+| bspwm | Liamoulee | Exodia — Tokyo City | [`bspwm/exodia-tokyo-city`](bspwm/exodia-tokyo-city) | yes |
+| bspwm | Liamoulee | Exodia — VALORANT | [`bspwm/exodia-valorant`](bspwm/exodia-valorant) | yes |
 | bspwm | HynDuf | HynDuf's dotfiles | [`bspwm/hynduf-s-dotfiles`](bspwm/hynduf-s-dotfiles) | yes |
 | dwm | tudorioan1 | dwm Minimal Desktop | [`dwm/dwm-minimal-desktop`](dwm/dwm-minimal-desktop) | yes |
+| Hyprland | 43PR | 43PR Quickshell Setup | [`hyprland/43pr-dotfiles`](hyprland/43pr-dotfiles) | yes |
 | Hyprland | Zhaleff — BlackNode | BlackNode | [`hyprland/blacknode`](hyprland/blacknode) | yes |
 | Hyprland | zhaleff — BlackNode Is Coffe | BlackNode Is Coffe | [`hyprland/blacknode-is-coffe`](hyprland/blacknode-is-coffe) | yes |
 | Hyprland | ijadux2 | Catppuccin_mini | [`hyprland/catppuccin-mini`](hyprland/catppuccin-mini) | no |
 | Hyprland | cebem1nt | cebem1nt's dotfiles | [`hyprland/cebem1nt-s-dotfiles`](hyprland/cebem1nt-s-dotfiles) | yes |
+| Hyprland | Nebelung-cloud | Demon's Shot — Gothic casino | [`hyprland/demons-shot`](hyprland/demons-shot) | yes |
 | Hyprland | NotAshelf | Dotfiles | [`hyprland/dotfiles`](hyprland/dotfiles) | yes |
 | Hyprland | nickjj | dotfriedrice | [`hyprland/dotfriedrice`](hyprland/dotfriedrice) | yes |
+| Hyprland | Nebelung-cloud | Glyph — Nothing OS rice | [`hyprland/glyph-nothing-os`](hyprland/glyph-nothing-os) | yes |
 | Hyprland | binoymanoj | HyprArch Dots | [`hyprland/hyprarch-dots`](hyprland/hyprarch-dots) | yes |
 | Hyprland | raylee | HyprBreakcore | [`hyprland/hyprbreakcore`](hyprland/hyprbreakcore) | yes |
 | Hyprland | Zhaleff — HyprCraft | HyprCraft | [`hyprland/hyprcraft`](hyprland/hyprcraft) | yes |
@@ -202,6 +227,7 @@ Notes:
 | Hyprland | Beyonder | Hyprland + EndeavourOS | [`hyprland/hyprland-endeavouros`](hyprland/hyprland-endeavouros) | yes |
 | Hyprland | berthosefin | Hyprland + Nord | [`hyprland/hyprland-nord`](hyprland/hyprland-nord) | yes |
 | Hyprland | Grey-007 | Hyprmat | [`hyprland/hyprmat`](hyprland/hyprmat) | yes |
+| Hyprland | end-4 | illogical-impulse | [`hyprland/illogical-impulse`](hyprland/illogical-impulse) | yes |
 | Hyprland | plutonyumm | lazerbar | [`hyprland/lazerbar`](hyprland/lazerbar) | yes |
 | Hyprland | michalpielka | minigruv | [`hyprland/minigruv`](hyprland/minigruv) | yes |
 | Hyprland | AdiKsOn | MonoLand | [`hyprland/monoland`](hyprland/monoland) | yes |

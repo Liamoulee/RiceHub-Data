@@ -13,6 +13,204 @@
       "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/colourful-nixos-rice/configs"
     },
     {
+      "id": "bspwm-exodia-acer-predator-158cbccf",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Acer Predator",
+      "description": "Exodia BSPWM theme « Acer Predator ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-acer-predator/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-acer-predator/configs"
+    },
+    {
+      "id": "bspwm-exodia-black-and-red-2af751e4",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Black And Red",
+      "description": "Exodia BSPWM theme « Black And Red ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-black-and-red/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-black-and-red/configs"
+    },
+    {
+      "id": "bspwm-exodia-blackarch-d0f9a0fa",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — BlackArch",
+      "description": "Exodia BSPWM theme « BlackArch ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-blackarch/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-blackarch/configs"
+    },
+    {
+      "id": "bspwm-exodia-chad-wm-32520e77",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Chad WM",
+      "description": "Exodia BSPWM theme « Chad WM ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-chad-wm/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-chad-wm/configs"
+    },
+    {
+      "id": "bspwm-exodia-emilia-b168096c",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Emilia",
+      "description": "Exodia BSPWM theme « Emilia ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-emilia/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-emilia/configs"
+    },
+    {
+      "id": "bspwm-exodia-ethereum-8314373a",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Ethereum",
+      "description": "Exodia BSPWM theme « Ethereum ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-ethereum/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-ethereum/configs"
+    },
+    {
+      "id": "bspwm-exodia-exodia-f1a56df5",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Exodia",
+      "description": "Exodia BSPWM theme « Exodia ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-exodia/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-exodia/configs"
+    },
+    {
+      "id": "bspwm-exodia-hack-f47c95a0",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Hack",
+      "description": "Exodia BSPWM theme « Hack ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-hack/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-hack/configs"
+    },
+    {
+      "id": "bspwm-exodia-hacker-den-062000ae",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Hacker Den",
+      "description": "Exodia BSPWM theme « Hacker Den ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-hacker-den/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-hacker-den/configs"
+    },
+    {
+      "id": "bspwm-exodia-ice-moon-e1eeaa43",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — ICE Moon",
+      "description": "Exodia BSPWM theme « ICE Moon ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-ice-moon/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-ice-moon/configs"
+    },
+    {
+      "id": "bspwm-exodia-islamic-knights-06a4c31a",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Islamic Knights",
+      "description": "Exodia BSPWM theme « Islamic Knights ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-islamic-knights/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-islamic-knights/configs"
+    },
+    {
+      "id": "bspwm-exodia-japanese-city-037382f1",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Japanese City",
+      "description": "Exodia BSPWM theme « Japanese City ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-japanese-city/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-japanese-city/configs"
+    },
+    {
+      "id": "bspwm-exodia-japanese-street-476db285",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Japanese Street",
+      "description": "Exodia BSPWM theme « Japanese Street ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-japanese-street/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-japanese-street/configs"
+    },
+    {
+      "id": "bspwm-exodia-japanese-street-2-bc5480b2",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Japanese Street 2",
+      "description": "Exodia BSPWM theme « Japanese Street 2 ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-japanese-street-2/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-japanese-street-2/configs"
+    },
+    {
+      "id": "bspwm-exodia-js-coffee-b2f24ce8",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — JS Coffee",
+      "description": "Exodia BSPWM theme « JS Coffee ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-js-coffee/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-js-coffee/configs"
+    },
+    {
+      "id": "bspwm-exodia-macos-dark-c04d7c47",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — MacOS Dark",
+      "description": "Exodia BSPWM theme « MacOS Dark ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-macos-dark/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-macos-dark/configs"
+    },
+    {
+      "id": "bspwm-exodia-macos-light-c6c2d25a",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — MacOS Light",
+      "description": "Exodia BSPWM theme « MacOS Light ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-macos-light/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-macos-light/configs"
+    },
+    {
+      "id": "bspwm-exodia-melissa-db997f8e",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Melissa",
+      "description": "Exodia BSPWM theme « Melissa ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-melissa/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-melissa/configs"
+    },
+    {
+      "id": "bspwm-exodia-moonlight-332ac026",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — MoonLight",
+      "description": "Exodia BSPWM theme « MoonLight ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-moonlight/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-moonlight/configs"
+    },
+    {
+      "id": "bspwm-exodia-smoke-79e13428",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Smoke",
+      "description": "Exodia BSPWM theme « Smoke ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-smoke/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-smoke/configs"
+    },
+    {
+      "id": "bspwm-exodia-tokyo-city-78ecc711",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — Tokyo City",
+      "description": "Exodia BSPWM theme « Tokyo City ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-tokyo-city/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-tokyo-city/configs"
+    },
+    {
+      "id": "bspwm-exodia-valorant-6fe63a50",
+      "wm": "bspwm",
+      "author": "Liamoulee",
+      "title": "Exodia — VALORANT",
+      "description": "Exodia BSPWM theme « VALORANT ». Complete BSPWM X11 desktop configuration (Polybar, Rofi, Picom, Dunst, kitty + fish + Starship terminal) from the Exodia BSPWM Revived fork for Arch Linux / EndeavourOS. The BSPWM, kitty and fish configs are hosted here; GTK themes, icon and cursor packs are installed by the source repository's setup/install.sh.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/bspwm/exodia-valorant/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/bspwm/exodia-valorant/configs"
+    },
+    {
       "id": "bspwm-hynduf-s-dotfiles-55e2fdb0",
       "wm": "bspwm",
       "author": "HynDuf",
@@ -31,6 +229,15 @@
       "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/dwm/dwm-minimal-desktop/screenshot.png",
       "pageUrl": "https://ricehubx.vercel.app/rice/tudorioan1-dwm-minimal-desktop-riq3bl",
       "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/dwm/dwm-minimal-desktop/configs"
+    },
+    {
+      "id": "hyprland-43pr-dotfiles-a377340e",
+      "wm": "Hyprland",
+      "author": "43PR",
+      "title": "43PR Quickshell Setup",
+      "description": "Hyprland + Quickshell desktop with a custom bar, launcher, wallpaper picker, power menu and settings all adjustable from menus. Built-in theme engine (24 themes: Catppuccin, Tokyo Night, Gruvbox, Nord, Everforest, Dracula, Kanagawa…), Matugen dynamic colors and cava/btop/kitty matching themes. Arch-based distributions are the recommended install target.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/43pr-dotfiles/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/43pr-dotfiles/configs"
     },
     {
       "id": "hyprland-hyprland-blxshell-material-shell-78c1aadb",
@@ -82,6 +289,15 @@
       "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/cebem1nt-s-dotfiles/configs"
     },
     {
+      "id": "hyprland-demons-shot-de49ec11",
+      "wm": "Hyprland",
+      "author": "Nebelung-cloud",
+      "title": "Demon's Shot — Gothic casino",
+      "description": "Demon's Shot: a gothic casino Hyprland + Quickshell rice in Void, Wine, Rose and Crimson tones. Animated wallpaper, Altar dashboard, launcher, settings, screenshots with recording, clipboard history, btop/cava/fastfetch themes and bundled fonts.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/demons-shot/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/demons-shot/configs"
+    },
+    {
       "id": "hyprland-dotfiles-bdc29101",
       "wm": "Hyprland",
       "author": "NotAshelf",
@@ -100,6 +316,15 @@
       "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/dotfriedrice/screenshot.webp",
       "pageUrl": "https://ricehubx.vercel.app/rice/nickjj-dotfriedrice-oor7tw",
       "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/dotfriedrice/configs"
+    },
+    {
+      "id": "hyprland-glyph-nothing-os-40c24ab2",
+      "wm": "Hyprland",
+      "author": "Nebelung-cloud",
+      "title": "Glyph — Nothing OS rice",
+      "description": "Glyph, a Nothing OS inspired Hyprland + Quickshell rice: black, white dots and one red accent. Custom bar, launcher, 3×3 bento home widgets, Glyph edge OSD, quick settings, deck dashboard, preferences, screenshot editor, clipboard, notes, wallpaper picker and Nothing/CMF earbuds battery support.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/glyph-nothing-os/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/glyph-nothing-os/configs"
     },
     {
       "id": "hyprland-hyprarch-dots-a7a486be",
@@ -163,6 +388,15 @@
       "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/hyprmat/screenshot.webp",
       "pageUrl": "https://ricehubx.vercel.app/rice/grey-007-hyprmat-59d33f",
       "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/hyprmat/configs"
+    },
+    {
+      "id": "hyprland-illogical-impulse-6b18bab0",
+      "wm": "Hyprland",
+      "author": "end-4",
+      "title": "illogical-impulse",
+      "description": "end-4's illogical-impulse dotfiles: a feature-rich Hyprland + Quickshell desktop with live app overview, AI sidebar (Gemini, Ollama…), Material You dynamic themes, screen translation, anti-flashbang, Google Lens, media controls and a polished settings panel. One of the most popular Linux rices on GitHub.",
+      "imageUrl": "https://raw.githubusercontent.com/Liamoulee/RiceHub-Data/HEAD/hyprland/illogical-impulse/screenshot.webp",
+      "configUrl": "https://github.com/Liamoulee/RiceHub-Data/tree/HEAD/hyprland/illogical-impulse/configs"
     },
     {
       "id": "hyprland-lazerbar-41fb8e4f",

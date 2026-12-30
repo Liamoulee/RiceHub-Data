@@ -1,0 +1,11 @@
+{
+  "id": "hyprland-43pr-dotfiles-a377340e",
+  "wm": "Hyprland",
+  "author": "43PR",
+  "title": "43PR Quickshell Setup",
+  "description": "Hyprland + Quickshell desktop with a custom bar, launcher, wallpaper picker, power menu and settings all adjustable from menus. Built-in theme engine (24 themes: Catppuccin, Tokyo Night, Gruvbox, Nord, Everforest, Dracula, Kanagawa…), Matugen dynamic colors and cava/btop/kitty matching themes. Arch-based distributions are the recommended install target.",
+  "fallbackDescription": false,
+  "repoUrl": "https://github.com/43PR/dotfiles",
+  "image": "screenshot.webp",
+  "configs": "configs"
+}
