@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Génère l'index léger ``rices.json`` à partir des dossiers <wm>/<rice>/.
+"""Generate the lightweight ``rices.json`` index from the <wm>/<rice>/ folders.
 
-L'application RiceHub ne télécharge que ce fichier au lancement : chaque entrée
-contient le nom, la description, l'URL de la capture et l'URL du dossier de
-configurations (téléchargées uniquement quand l'utilisateur le demande).
+The RiceHub application only downloads this file on startup: each entry
+contains the name, description, screenshot URL and configs folder URL
+(downloaded only when the user asks for it).
 
-Usage :
+Usage:
     python3 scripts/build_index.py
     python3 scripts/build_index.py --repo Liamoulee/RiceHub-Data
 """
@@ -47,7 +47,7 @@ def _https_url(value: Any) -> str | None:
         return None
     if candidate.startswith("http://") or candidate.startswith("//") or "://" in candidate:
         if not candidate.startswith("https://"):
-            raise ValueError(f"URL non https refusée : {candidate}")
+            raise ValueError(f"Non-https URL rejected: {candidate}")
         return candidate
     return None
 
@@ -75,13 +75,13 @@ def build_entry(rice_path: Path, root: Path, repo: str) -> dict[str, Any]:
     try:
         data = json.loads(rice_path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        raise ValueError(f"{rice_path}: JSON illisible ({exc})") from exc
+        raise ValueError(f"{rice_path}: unreadable JSON ({exc})") from exc
     if not isinstance(data, dict):
-        raise ValueError(f"{rice_path}: un objet JSON est attendu")
+        raise ValueError(f"{rice_path}: a JSON object is expected")
 
     title = _first_text(data, ("title", "name", "nom"))
     if not title:
-        raise ValueError(f"{rice_path}: champ « title » manquant")
+        raise ValueError(f"{rice_path}: missing ‘title’ field")
     author = _first_text(data, ("author", "creator", "auteur", "createdBy")) or "Anonyme"
     wm = _first_text(data, ("wm", "windowManager", "window_manager")) or "Other"
 
@@ -92,14 +92,14 @@ def build_entry(rice_path: Path, root: Path, repo: str) -> dict[str, Any]:
             image_value = value.strip()
             break
     if image_value is None:
-        raise ValueError(f"{rice_path}: champ « image » manquant")
+        raise ValueError(f"{rice_path}: missing ‘image’ field")
     image_url = _https_url(image_value)
     if image_url is None:
         rel = _safe_relative(image_value)
         if rel is None:
-            raise ValueError(f"{rice_path}: chemin d'image invalide : {image_value}")
+            raise ValueError(f"{rice_path}: invalid image path: {image_value}")
         if not (rice_path.parent / rel).is_file():
-            raise ValueError(f"{rice_path}: image introuvable : {rel}")
+            raise ValueError(f"{rice_path}: image not found: {rel}")
         image_url = _raw_url(repo, f"{folder}/{rel}")
 
     config_url: str | None = None
@@ -116,9 +116,9 @@ def build_entry(rice_path: Path, root: Path, repo: str) -> dict[str, Any]:
         else:
             rel = _safe_relative(raw_config)
             if rel is None:
-                raise ValueError(f"{rice_path}: chemin de configs invalide : {raw_config}")
+                raise ValueError(f"{rice_path}: invalid configs path: {raw_config}")
             if not (rice_path.parent / rel).is_dir():
-                raise ValueError(f"{rice_path}: dossier de configs introuvable : {rel}")
+                raise ValueError(f"{rice_path}: configs folder not found: {rel}")
             config_url = _tree_url(repo, f"{folder}/{rel}")
 
     entry: dict[str, Any] = {
@@ -162,19 +162,19 @@ def build_index(root: Path, repo: str) -> dict[str, Any]:
         rice_id = entry.get("id")
         if isinstance(rice_id, str) and rice_id:
             if rice_id in seen_ids:
-                raise ValueError(f"Identifiant dupliqué : {rice_id} ({rice_path})")
+                raise ValueError(f"Duplicate identifier: {rice_id} ({rice_path})")
             seen_ids.add(rice_id)
         entries.append(entry)
     entries.sort(key=lambda e: (str(e["wm"]).lower() == "other", str(e["wm"]).lower(), e["title"].lower()))
     if not entries:
-        raise ValueError("Aucun fichier <wm>/<rice>/rice.json trouvé.")
+        raise ValueError("No <wm>/<rice>/rice.json file found.")
     return {"version": 1, "rices": entries}
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Génère l'index léger rices.json de RiceHub-Data.")
-    parser.add_argument("--repo", default=DEFAULT_REPO, help=f"dépôt GitHub (défaut : {DEFAULT_REPO})")
-    parser.add_argument("--output", default=None, help="fichier de sortie (défaut : rices.json à la racine)")
+    parser = argparse.ArgumentParser(description="Generate the lightweight rices.json index for RiceHub-Data.")
+    parser.add_argument("--repo", default=DEFAULT_REPO, help=f"GitHub repository (default: {DEFAULT_REPO})")
+    parser.add_argument("--output", default=None, help="output file (default: rices.json at the root)")
     args = parser.parse_args(argv)
 
     root = Path(__file__).resolve().parent.parent
@@ -182,12 +182,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         index = build_index(root, args.repo)
     except ValueError as exc:
-        print(f"Erreur : {exc}", file=sys.stderr)
+        print(f"Error: {exc}", file=sys.stderr)
         return 1
     output.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     rices = index["rices"]
     with_configs = sum(1 for r in rices if r.get("configUrl"))
-    print(f"{len(rices)} rices écrites dans {output} ({with_configs} avec configs).")
+    print(f"{len(rices)} rices written to {output} ({with_configs} with configs).")
     return 0
 
 
